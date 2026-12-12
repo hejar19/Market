@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دکانا مارکێتێ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#dedcd4;--ac:#0f6e56;--acbg:#e1f5ee;--bad:#a32d2d}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b19;--card:#262624;--tx:#f1efe8;--mut:#a9a79d;--bd:#3a3a37;--ac:#5dcaa5;--acbg:#04342c;--bad:#f09595}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:22px;margin:0 0 14px;font-weight:500}
+h2{font-size:17px;margin:0 0 10px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+input{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+label{font-size:14px;color:var(--mut)}
+.b{display:inline-block;background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;margin:0 0 6px 6px}
+.b.o{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.s{background:transparent;color:var(--bad);border:1px solid var(--bd);border-radius:8px;padding:2px 10px;font:inherit}
+#rd{width:100%;max-width:360px;margin:8px auto}
+#msg{min-height:30px;padding:8px 10px;border-radius:8px;background:var(--acbg);margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.tot{font-size:24px;font-weight:500;color:var(--ac);padding-top:10px}
+.neg{color:var(--bad)}
+.em{color:var(--mut)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>دکانا مارکێتێ</h1>
+
+<div class="card">
+<h2>سکانکرنا بارکۆدی</h2>
+<button class="b" id="live">کامێرا ڤەکە</button>
+<button class="b o" id="stop" style="display:none">ڕاوەستاندن</button>
+<label class="b o" for="pic">وێنەیەکێ بگرە</label>
+<input id="pic" type="file" accept="image/*" capture="environment" style="display:none">
+<div id="rd"></div>
+<div id="msg">بارکۆدێ بدە بەر کامێرایێ.</div>
+</div>
+
+<div class="card" id="addc" style="display:none">
+<h2>بەرهەمەکێ نوی</h2>
+<label>بارکۆد</label><input id="bc" inputmode="numeric">
+<label>ناڤ</label><input id="nm">
+<label>نرخ</label><input id="pr" type="number" min="0" inputmode="decimal">
+<button class="b" id="sv">پاشەکەفتکرن</button>
+<button class="b o" id="cn">پاشگەزبوون</button>
+</div>
+
+<div class="card">
+<h2>حسێب</h2>
+<div id="bill"></div>
+<div class="tot" id="tot"></div>
+<button class="b o" id="clr" style="margin-top:10px">حسێبەکا نوی</button>
+</div>
+
+<div class="card">
+<h2>لیستا بەرهەمان</h2>
+<button class="b o" id="man">زێدەکرنا بەرهەمەکێ ب دەستی</button>
+<div id="list"></div>
+</div>
+</div>
+
+<script>
+var PK="sm-products",P={},bill=[],sc=null,last="",lastT=0;
+try{var r=localStorage.getItem(PK);if(r)P=JSON.parse(r)||{}}catch(e){P={}}
+function $(i){return document.getElementById(i)}
+function f(x){return Number(x).toLocaleString("en-US",{maximumFractionDigits:2})}
+function save(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
+function say(t,bad){var m=$("msg");m.textContent=t;m.className=bad?"neg":""}
+function openAdd(code){$("addc").style.display="block";$("bc").value=code||"";$("nm").value="";$("pr").value="";$("nm").focus()}
+function onCode(code){
+var now=Date.now();if(code===last&&now-lastT<2500)return;last=code;lastT=now;
+var p=P[code];
+if(p){bill.push({n:p.n,p:p.p});say(p.n+" — "+f(p.p)+" دینار");renderBill()}
+else{say("ئەڤ بارکۆدە نەهاتیە ناسین: "+code,true);openAdd(code)}}
+function renderBill(){
+var b=$("bill");b.textContent="";var t=0;
+bill.forEach(function(x,k){t+=x.p;var d=document.createElement("div");d.className="row";
+var a=document.createElement("span");a.textContent=x.n;var c=document.createElement("span");c.textContent=f(x.p);
+var h=document.createElement("button");h.className="s";h.textContent="ژێبرن";h.onclick=function(){bill.splice(k,1);renderBill()};
+d.appendChild(a);d.appendChild(c);d.appendChild(h);b.appendChild(d)});
+if(!bill.length){var e=document.createElement("div");e.className="em";e.textContent="چ بەرهەم نینن.";b.appendChild(e)}
+$("tot").textContent="کۆما گشتی: "+f(t)+" دینار"}
+function renderList(){
+var l=$("list");l.textContent="";var ks=Object.keys(P);
+if(!ks.length){var e=document.createElement("div");e.className="em";e.textContent="هێشتا چ بەرهەم نینن.";l.appendChild(e)}
+ks.forEach(function(k){var d=document.createElement("div");d.className="row";
+var a=document.createElement("span");a.textContent=P[k].n+" ("+k+")";var c=document.createElement("span");c.textContent=f(P[k].p);
+var h=document.createElement("button");h.className="s";h.textContent="ژێبرن";h.onclick=function(){delete P[k];save();renderList()};
+d.appendChild(a);d.appendChild(c);d.appendChild(h);l.appendChild(d)})}
+function needLib(){if(typeof Html5Qrcode==="undefined"){say("کتێبخانا سکانێ نەهاتە بارکرن. ئینتەرنێتێ پشکنە.",true);return true}return false}
+$("live").onclick=function(){
+if(needLib())return;
+sc=new Html5Qrcode("rd");
+sc.start({facingMode:"environment"},{fps:10,qrbox:{width:260,height:150}},onCode).then(function(){
+$("stop").style.display="inline-block";say("ئامادەیە، بارکۆدێ بدە بەر کامێرایێ.")}).catch(function(){
+say("کامێرا ڤەنەبوو. دڤێت ماڵپەڕ ب https بیت، یان دەستوور بدەی، یان دوگمەیا وێنەگرتنێ بکاربینە.",true)})};
+$("stop").onclick=function(){if(sc){sc.stop().then(function(){sc.clear();$("stop").style.display="none"}).catch(function(){})}};
+$("pic").onchange=function(e){
+var fl=e.target.files[0];if(!fl||needLib())return;
+var s=new Html5Qrcode("rd");
+s.scanFile(fl,false).then(function(c){last="";onCode(c);s.clear()}).catch(function(){say("بارکۆد نەهاتە خواندن. وێنەکێ نزیکتر و ڕوندتر بگرە.",true)});
+e.target.value=""};
+$("sv").onclick=function(){
+var c=$("bc").value.trim(),n=$("nm").value.trim(),p=parseFloat($("pr").value);
+if(!c||!n||isNaN(p)){say("بارکۆد، ناڤ و نرخی تێبکە.",true);return}
+P[c]={n:n,p:p};save();$("addc").style.display="none";say("پاشەکەفت بوو: "+n);renderList()};
+$("cn").onclick=function(){$("addc").style.display="none"};
+$("man").onclick=function(){openAdd("")};
+$("clr").onclick=function(){bill=[];renderBill()};
+renderBill();renderList();
+</script>
+</body>
+</html>
