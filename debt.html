@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قەرز — Hazhar Phone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1b3d">
+<style>
+:root{--bg:#f5f3ff;--cd:#fff;--tx:#1e1b3a;--ac:#7c3aed;--ab:#f0ecff;--ok:#059669;--okb:#d1fae5;--bad:#e11d48;--badb:#ffe4e9;--bd:#e9e5fb;--mu:#7a7599;--sh:0 10px 30px #7c3aed1f}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a1d;--cd:#17142e;--tx:#f1eeff;--ac:#a78bfa;--ab:#241f4a;--ok:#34d399;--okb:#0f3a2e;--bad:#fb7185;--badb:#43182a;--bd:#2a2550;--mu:#a39cc9;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;line-height:1.6;padding-bottom:120px}
+header{position:relative;overflow:hidden;background:linear-gradient(150deg,#1a1040,#4c1d95 55%,#a21caf);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 22px 64px;border-radius:0 0 36px 36px}
+header::before,header::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+header::before{width:220px;height:220px;background:#f472b6;top:-70px;left:-50px}
+header::after{width:200px;height:200px;background:#38bdf8;bottom:-90px;right:-40px;opacity:.4}
+header>*{position:relative;z-index:1}
+.br{display:flex;align-items:center;gap:8px;font-size:16px;direction:ltr;justify-content:flex-end;opacity:.95}
+.lb{margin-top:12px;font-size:13px;color:#d8c8ff}
+.hm{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+main{max-width:640px;margin:-40px auto 0;padding:0 14px;position:relative;z-index:2}
+section{animation:fi .3s}@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st div{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:12px;box-shadow:var(--sh)}
+.st small{color:var(--mu);font-size:12px;display:block}.st b{font-size:19px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:26px;padding:18px;margin-bottom:12px;box-shadow:var(--sh)}
+h2{font-size:16px;margin:0 0 12px}
+label,.mu{color:var(--mu);font-size:13px;display:block}
+input{width:100%;padding:13px 14px;margin:3px 0 10px;border:1.5px solid transparent;border-radius:16px;background:var(--ab);color:var(--tx);font:inherit;font-size:16px}
+input:focus{outline:0;border-color:var(--ac)}
+button,.b{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;border:0;border-radius:16px;padding:12px 20px;font:inherit;cursor:pointer;display:inline-block;text-decoration:none;box-shadow:0 6px 16px #7c3aed40;transition:transform .12s}
+button:active,.b:active{transform:scale(.96)}
+.o{background:transparent;color:var(--tx);border:1.5px solid var(--bd);box-shadow:none}
+.dg{background:linear-gradient(135deg,#f43f5e,#f97316);box-shadow:0 6px 16px #f43f5e40}
+.gn{background:linear-gradient(135deg,#10b981,#06b6d4);box-shadow:0 6px 16px #10b98140}
+.x{background:var(--badb);color:var(--bad);border:0;padding:3px 12px;border-radius:12px;box-shadow:none}
+.ch{display:flex;gap:8px;margin:0 0 12px}
+.ch button{background:var(--ab);color:var(--tx);border:0;border-radius:22px;padding:6px 16px;font-size:14px;box-shadow:none}
+.ch button.s{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer;transition:transform .12s}
+.row:active{transform:scale(.98)}
+.row:last-child{border:0}
+.gr{flex:1;min-width:0}
+.gr small{display:block;color:var(--mu);font-size:13px}
+.av{width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none;color:#fff;box-shadow:0 4px 10px #0003}
+.tg{border-radius:14px;padding:3px 13px;font-weight:700;font-size:15px;direction:ltr}
+.bd{background:var(--badb);color:var(--bad)}.bo{background:var(--okb);color:var(--ok)}
+.big{font-size:38px;font-weight:800;line-height:1.2}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fab{position:fixed;left:20px;bottom:calc(22px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;font-size:32px;padding:0;box-shadow:0 10px 26px #c026d366}
+#toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#10b981;color:#fff;padding:10px 20px;border-radius:22px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+#bk{background:#fff;color:#6d28d9;border:0;font-weight:700;box-shadow:0 6px 18px #0004;padding:10px 20px}
+.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.ov .c{width:100%;max-width:420px;margin:0}#lk{background:var(--bg);z-index:30}
+pre{white-space:pre-wrap;font-family:inherit;margin:0 0 12px}
+@media print{body>*{display:none!important}#pv{display:flex!important;position:static;background:none}#pv button{display:none}}
+.bw{height:8px;background:var(--ab);border-radius:5px;margin-top:5px;overflow:hidden}.bw i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#c026d3)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="br"><svg width="26" height="26" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="8" fill="#4ade80"/><rect x="10" y="5" width="12" height="22" rx="3" fill="#0f1b3d"/><circle cx="16" cy="23.5" r="1.3" fill="#4ade80"/></svg><b>Hazhar Phone</b></div>
+<div class="lb">کۆما قەرزێن ماینە</div><div class="hm" id="hm">0</div></header>
+<main>
+<section id="v0">
+<div class="st"><div><small>کڕیارێن قەرزدار</small><b id="s1">0</b></div><div><small>دانێن ئەڤ مەهێ</small><b id="s2">0</b></div><div><small>قەرزێن من</small><b id="s3">0</b></div></div>
+<div class="c" id="ac" hidden><h2>کڕیارەکێ نوی</h2><input id="cn" placeholder="ناڤ"><input id="cp" inputmode="tel" placeholder="ژمارا مۆبایلی (ئارەزوومەندانە)"><div class="ch" id="ct"></div><button id="cs">پاشەکەفت</button> <button class="o" id="cx">پاشگەزبوون</button></div>
+<div class="c"><input id="q" placeholder="🔍 گەڕان ب ناڤ یان ژمارە" style="margin-top:0"><div class="ch" id="fl"></div><div id="ls"></div></div>
+<div class="c"><h2>زێدەتر قەرزدار</h2><div id="tp"></div></div>
+<div class="c"><h2>ڕێکخستن</h2><label>نیشانا قەرزێ مەزن 🔥 (دینار)</label><input id="bg" inputmode="numeric"><label>پین بۆ پاراستنێ (٤ ژمارە)</label><input id="pn" inputmode="numeric" maxlength="4" placeholder="ڤالا = بێ گوهۆڕین"><button id="ss">پاشەکەفت</button> <button class="o" id="pr0">پین لابە</button></div>
+<div class="c"><h2>پاشەکەفتکرن</h2><button class="o" id="ex">داگرتن</button> <label class="b o" style="color:var(--tx)">بارکرن<input id="im" type="file" accept=".json" hidden></label></div>
+</section>
+<section id="v1" hidden>
+<button class="o" id="bk" style="margin-bottom:12px">› زڤڕین</button>
+<div class="c"><div style="display:flex;align-items:center;gap:12px"><div class="av" id="da"></div><div class="gr"><b id="dn" style="font-size:19px"></b><small id="dp" class="mu"></small></div><button class="x" id="dd">ژێبرن</button></div>
+<div style="margin:14px 0 4px" class="mu">قەرزێ ماینە</div><div class="big" id="db"></div>
+<div style="margin-top:10px"><a class="b o" id="tl" style="color:var(--tx)">📞 پەیوەندی</a> <a class="b gn" id="wa">WhatsApp</a> <button class="o" id="sh">ناردنا بیرهێنانێ</button> <button class="o" id="pr">کەشفا حسێبی</button></div></div>
+<div class="c"><h2>مامەلەکا نوی</h2><input id="am" inputmode="decimal" placeholder="بڕێ پارەی"><input id="nt" list="pl" placeholder="تێبینی (نموونە: مۆبایل، چاککرن)"><datalist id="pl"></datalist><label>ڕێکەفتا دەمێ دانێ (ئارەزوومەندانە)</label><input type="date" id="du"><div class="g2"><button class="dg" id="ad">＋ قەرز</button><button class="gn" id="ap">− دان</button></div></div>
+<div class="c"><h2>مێژوو</h2><div id="hs"></div></div>
+</section>
+</main>
+<button class="fab" id="fab">+</button>
+<div id="pv" class="ov" hidden><div class="c"><pre id="pt"></pre><button id="ps">ناردن</button> <button class="o" id="pp">چاپ</button> <button class="o" id="pc">داخستن</button></div></div>
+<div id="lk" class="ov" hidden><div class="c"><h2>🔒 پین بنڤیسە</h2><input id="lp" type="password" inputmode="numeric" maxlength="4"><button id="lb">ڤەکرن</button></div></div>
+<div id="toast"></div>
+<script>
+var $=function(i){return document.getElementById(i)},D=[],cur=null,fl="all",COL=["linear-gradient(135deg,#7c3aed,#c026d3)","linear-gradient(135deg,#2563eb,#06b6d4)","linear-gradient(135deg,#f97316,#ec4899)","linear-gradient(135deg,#10b981,#06b6d4)","linear-gradient(135deg,#8b5cf6,#3b82f6)","linear-gradient(135deg,#f43f5e,#f97316)"];
+try{D=JSON.parse(localStorage.getItem("db-d")||"[]")}catch(e){}
+function sv(){try{localStorage.setItem("db-d",JSON.stringify(D))}catch(e){}}
+function f(x){return Number(x).toLocaleString("en-US",{maximumFractionDigits:2})}
+function nm(t){return String(t).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).replace(/\u066B/g,".")}
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function tw(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(tw.k);tw.k=setTimeout(function(){e.className=""},1800)}
+function bal(c){return c.tx.reduce(function(s,x){return s+(x.k=="d"?x.a:-x.a)},0)}
+function dt(t){return new Date(t).toLocaleDateString("en-GB")}
+function col(c){return COL[Math.abs(c.id)%COL.length]}
+var ST={},ty="c",PT="";try{ST=JSON.parse(localStorage.getItem("db-s")||"{}")}catch(e){}
+function hs(p){var h=7;for(var i=0;i<p.length;i++)h=(h*31+p.charCodeAt(i))%1000003;return String(h)}
+function td(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function due(c){var m="";c.tx.forEach(function(x){if(x.k=="d"&&x.du&&(!m||x.du<m))m=x.du});return bal(c)>0?m:""}
+function late(c){return bal(c)>0&&c.tx.length>0&&Date.now()-c.tx[c.tx.length-1].t>2592e6}
+function ds(c){var d=due(c);if(!d)return"";var t=td();if(d<t)return"⏰ دەم بۆری: "+d;var n=(new Date(d)-new Date(t))/864e5;return(n<=3?"⏳ نێزیکە: ":"📅 ")+d}
+function find(){return D.filter(function(c){return c.id==cur})[0]}
+function wa(p){var d=nm(p||"").replace(/\D/g,"");if(d.charAt(0)=="0")d="964"+d.slice(1);return d}
+function show(n){$("v0").hidden=n!=0;$("v1").hidden=n!=1;$("fab").hidden=n!=0;window.scrollTo(0,0)}
+function head(){var t=0,n=0,m=0,tm=0,o=new Date(),k=o.getFullYear()*12+o.getMonth();D.forEach(function(c){var b=bal(c);if(b>0){if(c.ty=="m")tm+=b;else{t+=b;n++}}if(c.ty!="m")c.tx.forEach(function(x){var d=new Date(x.t);if(x.k=="p"&&d.getFullYear()*12+d.getMonth()==k)m+=x.a})});$("hm").textContent=f(t)+" دینار";$("s1").textContent=n;$("s2").textContent=f(m);$("s3").textContent=f(tm)}
+function rl(){head();var l=$("ls"),q=nm($("q").value).trim().toLowerCase(),t=td();l.textContent="";
+D.filter(function(c){var b=bal(c),d=due(c);return(fl=="all"||(fl=="d"&&c.ty!="m"&&b>0)||(fl=="c"&&b<=0)||(fl=="m"&&c.ty=="m")||(fl=="l"&&(late(c)||(d&&d<t))))&&(!q||c.n.toLowerCase().indexOf(q)>=0||(c.ph||"").indexOf(q)>=0)}).sort(function(a,b){return bal(b)-bal(a)}).forEach(function(c){
+var b=bal(c),r=h("div","row"),a=h("div","av",c.n.charAt(0));a.style.background=col(c);r.appendChild(a);var g=h("div","gr");g.appendChild(h("b",0,(ST.big&&b>=ST.big?"🔥 ":"")+(c.ty=="m"?"↙ ":"")+c.n));g.appendChild(h("small",0,ds(c)||(c.tx.length?dt(c.tx[c.tx.length-1].t):(c.ph||""))));r.appendChild(g);
+r.appendChild(h("span","tg "+(b>0?"bd":"bo"),f(b)));r.onclick=function(){cur=c.id;rd();show(1)};l.appendChild(r)});
+if(!l.firstChild)l.appendChild(h("div","mu","چ کڕیار نینن. دوگمەیا + بکە."));
+var tp=$("tp");tp.textContent="";var top=D.filter(function(c){return c.ty!="m"&&bal(c)>0}).sort(function(a,b){return bal(b)-bal(a)}).slice(0,3),mx=top.length?bal(top[0]):1;
+top.forEach(function(c){var r=h("div","row"),g=h("div","gr");g.appendChild(h("span",0,c.n));var w=h("div","bw"),i=h("i");i.style.width=bal(c)/mx*100+"%";w.appendChild(i);g.appendChild(w);r.appendChild(g);r.appendChild(h("b",0,f(bal(c))));r.style.cursor="default";tp.appendChild(r)});if(!top.length)tp.appendChild(h("div","mu","چ قەرز نینن."))}
+function ctc(){var b=$("ct");b.textContent="";[["c","کڕیار"],["m","دابینکەر (من قەرزدارم)"]].forEach(function(x){var c=h("button",ty==x[0]?"s":"",x[1]);c.onclick=function(){ty=x[0];ctc()};b.appendChild(c)})}
+function chips(){var b=$("fl");b.textContent="";[["all","هەمی"],["d","قەرزدار"],["l","درەنگ"],["c","تەمام"],["m","قەرزێن من"]].forEach(function(x){var c=h("button",fl==x[0]?"s":"",x[1]);c.onclick=function(){fl=x[0];chips();rl()};b.appendChild(c)})}
+function rd(){var c=find();if(!c)return;var b=bal(c);$("dn").textContent=c.n;$("dp").textContent=c.ph||"";$("da").textContent=c.n.charAt(0);$("da").style.background=col(c);
+$("db").textContent=f(b)+" دینار";$("db").style.color=b>0?"var(--bad)":"var(--ok)";
+$("tl").hidden=!c.ph;$("wa").hidden=!c.ph;if(c.ph){$("tl").href="tel:"+nm(c.ph);$("wa").href="https://wa.me/"+wa(c.ph)+"?text="+encodeURIComponent(msg(c))}
+var l=$("hs");l.textContent="";c.tx.slice().reverse().forEach(function(x){var r=h("div","row");r.style.cursor="default";var i=h("div","av",x.k=="d"?"↑":"↓");i.style.background=x.k=="d"?"var(--bad)":"var(--ok)";r.appendChild(i);var g=h("div","gr");g.appendChild(h("b",0,x.k=="d"?"قەرز":"دان"));g.appendChild(h("small",0,dt(x.t)+(x.nt?" · "+x.nt:"")));r.appendChild(g);r.appendChild(h("b",0,f(x.a)));
+var d=h("button","x","×");d.onclick=function(){if(confirm("ژێببەم؟")){c.tx=c.tx.filter(function(y){return y.id!=x.id});sv();rd();head()}};r.appendChild(d);l.appendChild(r)});
+if(!c.tx.length)l.appendChild(h("div","mu","هێشتا چ مامەلە نینن."))}
+function msg(c){return"سڵاڤ "+c.n+"، بیرهێنان: قەرزێ ماینە ل نک Hazhar Phone "+f(bal(c))+" دینارە. سوپاس."}
+function tx(k){var c=find(),a=parseFloat(nm($("am").value));if(isNaN(a)||a<=0){tw("بڕێ پارەی بنڤیسە");return}
+c.tx.push({id:Date.now(),t:Date.now(),a:a,k:k,nt:$("nt").value.trim(),du:k=="d"?$("du").value:""});$("du").value="";sv();$("am").value="";$("nt").value="";rd();head();tw(k=="d"?"قەرز زێدە بوو":"دان تۆمار بوو")}
+$("ad").onclick=function(){tx("d")};$("ap").onclick=function(){tx("p")};
+$("sh").onclick=function(){var t=msg(find());if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){tw("کۆپی بوو")})};
+$("bk").onclick=function(){show(0);rl()};
+$("dd").onclick=function(){if(confirm("کڕیار و هەمی مێژووێ وی ژێببەم؟")){D=D.filter(function(c){return c.id!=cur});sv();show(0);rl()}};
+$("fab").onclick=function(){ctc();$("ac").hidden=false;$("cn").focus();window.scrollTo(0,0)};
+$("cx").onclick=function(){$("ac").hidden=true};
+$("cs").onclick=function(){var n=$("cn").value.trim();if(!n){tw("ناڤی بنڤیسە");return}var c={id:Date.now(),n:n,ph:nm($("cp").value).trim(),ty:ty,tx:[]};D.push(c);sv();$("cn").value="";$("cp").value="";$("ac").hidden=true;cur=c.id;rd();show(1)};
+$("q").oninput=rl;
+$("ex").onclick=function(){var b=new Blob([JSON.stringify(D)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="debt-backup.json";a.click()};
+$("im").onchange=function(e){var fl2=e.target.files[0];if(!fl2)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);d.forEach(function(c){if(!D.some(function(x){return x.id==c.id}))D.push(c)});sv();rl();tw("بارکرن تەمام بوو")}catch(x){tw("فایل نەدروستە")}};r.readAsText(fl2)};
+$("pr").onclick=function(){var c=find(),L=["Hazhar Phone — کەشفا حسێبی",c.n,"------------"];c.tx.forEach(function(x){L.push(dt(x.t)+"  "+(x.k=="d"?"قەرز":"دان")+"  "+f(x.a)+(x.nt?"  "+x.nt:""))});L.push("------------","ماینە: "+f(bal(c))+" دینار");PT=L.join("\n");$("pt").textContent=PT;$("pv").hidden=false};
+$("pc").onclick=function(){$("pv").hidden=true};$("pp").onclick=function(){window.print()};
+$("ps").onclick=function(){if(navigator.share)navigator.share({text:PT}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(PT).then(function(){tw("کۆپی بوو")})};
+$("bg").value=ST.big||"";
+function ss(){try{localStorage.setItem("db-s",JSON.stringify(ST))}catch(e){}}
+$("ss").onclick=function(){ST.big=parseFloat(nm($("bg").value))||0;var p=nm($("pn").value).trim();if(p){if(!/^\d{4}$/.test(p)){tw("پین دڤێت ٤ ژمارە بیت");return}ST.pin=hs(p);$("pn").value=""}ss();rl();tw("پاشەکەفت بوو")};
+$("pr0").onclick=function(){ST.pin="";ss();tw("پین هاتە لابرن")};
+$("lb").onclick=function(){if(hs(nm($("lp").value))==ST.pin){$("lk").hidden=true;$("lp").value=""}else{tw("پین نەدروستە");$("lp").value=""}};
+$("lp").onkeydown=function(e){if(e.key=="Enter")$("lb").onclick()};
+if(ST.pin)$("lk").hidden=false;
+try{var PP=JSON.parse(localStorage.getItem("sm-p")||"{}");Object.keys(PP).forEach(function(k){var o=document.createElement("option");o.value=PP[k].n;$("pl").appendChild(o)})}catch(e){}
+chips();rl();
+</script>
+</body>
+</html>
