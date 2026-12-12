@@ -39,6 +39,9 @@ label{font-size:14px;color:var(--mut)}
 <label class="b o" for="pic">وێنەیەکێ بگرە</label>
 <input id="pic" type="file" accept="image/*" capture="environment" style="display:none">
 <div id="rd"></div>
+<label>یان ژمارەیان بنڤیسە</label>
+<input id="mc" inputmode="numeric" placeholder="6944109501904">
+<button class="b o" id="go">بگەڕێ</button>
 <div id="msg">بارکۆدێ بدە بەر کامێرایێ.</div>
 </div>
 
@@ -73,7 +76,8 @@ function f(x){return Number(x).toLocaleString("en-US",{maximumFractionDigits:2})
 function save(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
 function say(t,bad){var m=$("msg");m.textContent=t;m.className=bad?"neg":""}
 function openAdd(code){$("addc").style.display="block";$("bc").value=code||"";$("nm").value="";$("pr").value="";$("nm").focus()}
-function onCode(code){
+function norm(t){return String(t).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[\u066B\u060C]/g,".")}
+function onCode(code){code=norm(code);
 var now=Date.now();if(code===last&&now-lastT<2500)return;last=code;lastT=now;
 var p=P[code];
 if(p){bill.push({n:p.n,p:p.p});say(p.n+" — "+f(p.p)+" دینار");renderBill()}
@@ -94,20 +98,29 @@ var a=document.createElement("span");a.textContent=P[k].n+" ("+k+")";var c=docum
 var h=document.createElement("button");h.className="s";h.textContent="ژێبرن";h.onclick=function(){delete P[k];save();renderList()};
 d.appendChild(a);d.appendChild(c);d.appendChild(h);l.appendChild(d)})}
 function needLib(){if(typeof Html5Qrcode==="undefined"){say("کتێبخانا سکانێ نەهاتە بارکرن. ئینتەرنێتێ پشکنە.",true);return true}return false}
+function cfg(){var F=Html5QrcodeSupportedFormats;return{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39],experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false}}
 $("live").onclick=function(){
 if(needLib())return;
-sc=new Html5Qrcode("rd");
-sc.start({facingMode:"environment"},{fps:10,qrbox:{width:260,height:150}},onCode).then(function(){
-$("stop").style.display="inline-block";say("ئامادەیە، بارکۆدێ بدە بەر کامێرایێ.")}).catch(function(){
-say("کامێرا ڤەنەبوو. دڤێت ماڵپەڕ ب https بیت، یان دەستوور بدەی، یان دوگمەیا وێنەگرتنێ بکاربینە.",true)})};
+sc=new Html5Qrcode("rd",cfg());
+sc.start({facingMode:"environment"},{fps:12,qrbox:function(w,h){return{width:Math.floor(w*0.9),height:Math.floor(Math.min(h*0.45,180))}},videoConstraints:{facingMode:"environment",width:{ideal:1920},height:{ideal:1080}}},onCode).then(function(){
+$("stop").style.display="inline-block";say("ئامادەیە. بارکۆدێ ل ناڤ چوارگۆشێ ڕاگرە، ٨ تا ١٥ سم دویر.")}).catch(function(){
+say("کامێرا ڤەنەبوو. دەستووری بدە یان دوگمەیا وێنەگرتنێ بکاربینە.",true)})};
 $("stop").onclick=function(){if(sc){sc.stop().then(function(){sc.clear();$("stop").style.display="none"}).catch(function(){})}};
 $("pic").onchange=function(e){
-var fl=e.target.files[0];if(!fl||needLib())return;
-var s=new Html5Qrcode("rd");
-s.scanFile(fl,false).then(function(c){last="";onCode(c);s.clear()}).catch(function(){say("بارکۆد نەهاتە خواندن. وێنەکێ نزیکتر و ڕوندتر بگرە.",true)});
-e.target.value=""};
+var fl=e.target.files[0];e.target.value="";if(!fl||needLib())return;
+var img=new Image();
+img.onload=function(){
+var sc2=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement("canvas");
+c.width=Math.round(img.width*sc2);c.height=Math.round(img.height*sc2);
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+c.toBlob(function(bl){
+var s=new Html5Qrcode("rd",cfg());
+s.scanFile(new File([bl],"x.jpg",{type:"image/jpeg"}),false).then(function(code){last="";onCode(code);try{s.clear()}catch(x){}}).catch(function(){say("بارکۆد نەهاتە خواندن. ژمارەیان ب دەستی بنڤیسە.",true)})},"image/jpeg",0.92)};
+img.onerror=function(){say("وێنە نەهاتە ڤەکرن.",true)};
+img.src=URL.createObjectURL(fl)};
+$("go").onclick=function(){var c=norm($("mc").value.trim());if(c){last="";onCode(c);$("mc").value=""}};
 $("sv").onclick=function(){
-var c=$("bc").value.trim(),n=$("nm").value.trim(),p=parseFloat($("pr").value);
+var c=norm($("bc").value.trim()),n=$("nm").value.trim(),p=parseFloat(norm($("pr").value));
 if(!c||!n||isNaN(p)){say("بارکۆد، ناڤ و نرخی تێبکە.",true);return}
 P[c]={n:n,p:p};save();$("addc").style.display="none";say("پاشەکەفت بوو: "+n);renderList()};
 $("cn").onclick=function(){$("addc").style.display="none"};
