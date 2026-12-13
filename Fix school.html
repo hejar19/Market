@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حەلکەرێ پرسیارێن قوتابخانەیێ ب کامێرا و AI</title>
+    <!-- بارکرنا Tailwind CSS بۆ دیزاینەکا مۆدێرن و گونجای بۆ مۆبایلێ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- بارکرنا فۆنتێ گونجای بۆ کوردییا بەهدینی -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Arabic"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'scan-line': 'scanLine 2.4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scanLine: {
+                            '0%, 100%': { transform: 'translateY(0%)', opacity: '0.35' },
+                            '50%': { transform: 'translateY(170px)', opacity: '0.95' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ستایلێن زێدەتر بۆ پاشبنەمایا تاری، کارتان و گونجاندنا مۆبایلێ */
+        body {
+            background-color: #070b14;
+            background-image:
+                radial-gradient(at 10% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.10) 0px, transparent 55%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.76);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-sub {
+            background: rgba(30, 41, 59, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* شریتێ سکڕۆلی یێ جوان */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950 flex flex-col min-h-screen">
+
+    <!-- قوطییا ئاگەهدارکرنێ (Toast Notification) ل جهێ alert() -->
+    <div id="toastArea" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- سەرپەڕێ بەرنامەی -->
+    <header class="w-full max-w-4xl mx-auto px-4 pt-6 pb-4">
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center sm:text-right">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500/20 via-cyan-500/20 to-indigo-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/10">
+                    <!-- ئایکۆنێ کامێرا و پەرتووکێ -->
+                    <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold bg-gradient-to-l from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent">
+                        حەلکەرێ پرسیارێن قوتابخانەیێ ب کامێرا و AI
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        پرسیارێ بێخە بەر کامێرا مۆبایلێ، ژ پۆلا ١ تا ١٢ ب ڕوون و هەنگاڤ ب هەنگاڤ حەل بکە
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    پۆلا ١ — ١٢
+                </span>
+                <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                    Gemini Vision
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ناڤەڕۆکا سەرەکی -->
+    <main class="w-full max-w-4xl mx-auto px-4 pb-10 flex-grow space-y-6">
+
+        <!-- بەشێ هەلبژارتنا پۆلێ و بابەتی -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span>هەلبژارتنا پۆل و بابەتی</span>
+                </h2>
+                <span id="activeSelectionBadge" class="text-xs font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-xl">
+                    پۆلا ٦ • گشتی
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- هەلبژارتنا پۆلێ ژ پۆلا ١ تا ١٢ -->
+                <div>
+                    <label for="gradeSelect" class="block text-xs sm:text-sm font-semibold text-slate-300 mb-2">
+                        پۆلێ هەلبژێرە (پۆلا ١ تا ١٢):
+                    </label>
+                    <select id="gradeSelect" onchange="updateSelectionSummary()" class="w-full bg-slate-900/95 text-white border border-slate-700/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25 rounded-2xl px-4 py-3 text-sm sm:text-base font-medium outline-none transition-all">
+                        <option value="پۆلا ١">پۆلا ١</option>
+                        <option value="پۆلا ٢">پۆلا ٢</option>
+                        <option value="پۆلا ٣">پۆلا ٣</option>
+                        <option value="پۆلا ٤">پۆلا ٤</option>
+                        <option value="پۆلا ٥">پۆلا ٥</option>
+                        <option value="پۆلا ٦" selected>پۆلا ٦</option>
+                        <option value="پۆلا ٧">پۆلا ٧</option>
+                        <option value="پۆلا ٨">پۆلا ٨</option>
+                        <option value="پۆلا ٩">پۆلا ٩</option>
+                        <option value="پۆلا ١٠">پۆلا ١٠</option>
+                        <option value="پۆلا ١١">پۆلا ١١</option>
+                        <option value="پۆلا ١٢">پۆلا ١٢</option>
+                    </select>
+                </div>
+
+                <!-- هەلبژارتنا بابەتی (ئیختیاری) -->
+                <div>
+                    <label for="subjectSelect" class="block text-xs sm:text-sm font-semibold text-slate-300 mb-2">
+                        بابەت (ئیختیاری):
+                    </label>
+                    <select id="subjectSelect" onchange="updateSelectionSummary()" class="w-full bg-slate-900/95 text-white border border-slate-700/80 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/25 rounded-2xl px-4 py-3 text-sm sm:text-base font-medium outline-none transition-all">
+                        <option value="گشتی" selected>گشتی</option>
+                        <option value="بیرکاری">بیرکاری</option>
+                        <option value="فیزیا">فیزیا</option>
+                        <option value="کیمیا">کیمیا</option>
+                        <option value="زیندەوەرزانی">زیندەوەرزانی</option>
+                        <option value="زمانێ کوردی">زمانێ کوردی</option>
+                        <option value="ئینگلیزی">ئینگلیزی</option>
+                        <option value="عەرەبی">عەرەبی</option>
+                        <option value="مێژوو">مێژوو</option>
+                        <option value="جوگرافیا">جوگرافیا</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- بەشێ کامێرایێ و وێنەگرتنێ -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>کامێرایا ڕاستەوخۆ و وێنەگرتن</span>
+                </h2>
+
+                <!-- دوگمەیا Auto-Scan / Live Frame -->
+                <div class="flex items-center gap-2">
+                    <button type="button" id="autoScanToggleBtn" onclick="toggleAutoScan()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer flex items-center gap-2 bg-slate-800/90 text-slate-300 border-slate-700 hover:border-cyan-500/40">
+                        <span id="autoScanDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                        <span>سکانا خۆکار (Auto-Scan)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شاشەیا کامێرایا ڕاستەوخۆ یان وێنەیێ هەلبژارتی -->
+            <div class="relative w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[270px] sm:min-h-[360px] flex items-center justify-center">
+                <!-- ڤیدیۆیا کامێرایا ڕاستەوخۆ -->
+                <video id="cameraVideo" autoplay playsinline muted class="w-full max-h-[440px] object-cover hidden"></video>
+
+                <!-- پێشبینینا وێنەیێ گرتی یان ژ فایلێ هەلبژارتی -->
+                <img id="capturedPreviewImg" alt="وێنەیێ پرسیارێ" class="w-full max-h-[440px] object-contain hidden bg-slate-950">
+
+                <!-- چوارچێوا سکانکرنێ ل سەر کامێرایێ -->
+                <div id="cameraOverlay" class="hidden pointer-events-none absolute inset-0 flex flex-col justify-between p-4">
+                    <div class="flex items-center justify-between">
+                        <span id="cameraModeBadge" class="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-950/75 text-emerald-300 border border-emerald-500/30">
+                            کامێرایا پاش (Back Camera)
+                        </span>
+                        <span id="autoScanStatusPill" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-lg bg-cyan-950/85 text-cyan-300 border border-cyan-500/40">
+                            سکانا خۆکار چالاکە...
+                        </span>
+                    </div>
+
+                    <!-- هێلا سکانکرنێ -->
+                    <div class="relative flex-grow my-3 border-2 border-dashed border-emerald-400/40 rounded-2xl overflow-hidden">
+                        <div class="w-full h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-scan-line"></div>
+                    </div>
+
+                    <p class="text-center text-[11px] sm:text-xs text-slate-200 bg-slate-950/70 py-1.5 px-3 rounded-xl mx-auto">
+                        پرسیارێ د ناڤ چوارچێوەی دا ب ڕوونی ڕاگرە
+                    </p>
+                </div>
+
+                <!-- دەمێ کامێرا هێشتا نەهاتبیتە ڤەکرن یان دەستپێکرنێ پێدڤی بیت -->
+                <div id="cameraPlaceholder" class="text-center p-6 max-w-md space-y-3">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center mx-auto text-emerald-400">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 id="cameraStatusTitle" class="text-sm sm:text-base font-bold text-white">
+                        کامێرایا مۆبایلێ ئامادەیە بۆ ڤەکرنێ
+                    </h3>
+                    <p id="cameraStatusDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        ل سەر «ڤەکرنا کامێرایێ» کلیک بکە دا کامێرایا پاش بێتە کارکرن، یان وێنەیەکێ پرسیارێ ژ مۆبایلێ هەلبژێرە.
+                    </p>
+                </div>
+
+                <!-- Canvasێ ڤەشارتی بۆ گرتنا فرێمێ وێنەی ب کوالێتییا گونجای -->
+                <canvas id="captureCanvas" class="hidden"></canvas>
+            </div>
+
+            <!-- دوگمەیێن کۆنتڕۆلا کامێرایێ و هەلبژارتنا وێنەی -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" id="startCameraBtn" onclick="startCamera()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>ڤەکرنا کامێرایێ</span>
+                </button>
+
+                <button type="button" id="switchCameraBtn" onclick="switchCameraFacing()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>گوهۆڕینا کامێرایێ (پاش / پێش)</span>
+                </button>
+
+                <label for="photoFileInput" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer text-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                    </svg>
+                    <span>هەلبژارتنا وێنەی ژ فایلان</span>
+                </label>
+                <input type="file" id="photoFileInput" accept="image/*" capture="environment" onchange="handleFileSelected(event)" class="hidden">
+            </div>
+
+            <!-- دوگمەیێن سەرەکی یێن وێنەگرتن و حەلکرنێ و دووبارە سکانکرنێ -->
+            <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                <button type="button" id="captureAndSolveBtn" onclick="captureAndSolve()" class="flex-1 bg-gradient-to-l from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-500/20 text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span>وێنەی بگرە و حەل بکە</span>
+                </button>
+
+                <button type="button" id="rescanBtn" onclick="rescanLiveCamera()" class="hidden sm:w-auto bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>دووبارە سکان بکە</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- نیشاندەرێ شیکرن و حەلکرنێ ب AI (Loading State) -->
+        <section id="solvingLoader" class="hidden glass-panel rounded-3xl p-7 text-center shadow-xl animate-fade-in">
+            <div class="w-12 h-12 rounded-full border-4 border-slate-700 border-t-emerald-400 animate-spin mx-auto mb-4"></div>
+            <h3 class="text-base sm:text-lg font-bold text-white">پرسیار دهێتە خاندن و حەلکرن...</h3>
+            <p id="solvingStageText" class="text-xs sm:text-sm text-slate-400 mt-1">
+                زیرەکییا دەستکرد (Gemini Vision) وێنەی دبینیت و حەلێ ب گۆرەی پۆلێ ئامادە دکەت
+            </p>
+        </section>
+
+        <!-- ئەنجامێ حەلکرنا پرسیارێ -->
+        <section id="solutionSection" class="hidden glass-panel rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">ئەنجامێ حەلکرنێ</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="resultGradeBadge" class="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        پۆلا ٦
+                    </span>
+                    <span id="resultSubjectBadge" class="text-xs font-bold px-3 py-1 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                        گشتی
+                    </span>
+                </div>
+            </div>
+
+            <!-- ١. دەقێ پرسیارا هاتیە دیتن -->
+            <div class="glass-sub rounded-2xl p-4 sm:p-5">
+                <h3 class="text-xs sm:text-sm font-bold text-cyan-300 mb-2 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>دەقێ پرسیارا هاتیە دیتن</span>
+                </h3>
+                <p id="detectedQuestionText" class="text-sm sm:text-base text-slate-100 leading-relaxed whitespace-pre-line font-medium"></p>
+            </div>
+
+            <!-- ٢. شڕۆڤەکرن و حەلکرن هەنگاڤ ب هەنگاڤ -->
+            <div class="glass-sub rounded-2xl p-4 sm:p-5">
+                <h3 class="text-xs sm:text-sm font-bold text-emerald-300 mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h6"></path>
+                    </svg>
+                    <span>شڕۆڤەکرن و حەلکرن هەنگاڤ ب هەنگاڤ</span>
+                </h3>
+                <div id="stepByStepContainer" class="space-y-2.5 text-sm sm:text-base text-slate-200 leading-relaxed"></div>
+            </div>
+
+            <!-- ٣. بەرسڤا دوماهیکێ -->
+            <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-l from-emerald-500/15 to-cyan-500/15 border border-emerald-400/35">
+                <h3 class="text-xs sm:text-sm font-extrabold text-emerald-300 mb-1.5 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>بەرسڤا دوماهیکێ</span>
+                </h3>
+                <p id="finalAnswerText" class="text-base sm:text-lg font-extrabold text-white leading-relaxed whitespace-pre-line"></p>
+            </div>
+        </section>
+
+        <!-- مێژوو / لیستا پرسیارێن حەلکری -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>لیستا پرسیارێن حەلکری</span>
+                    <span id="historyBadgeCount" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full border border-slate-700">0</span>
+                </h2>
+
+                <button type="button" id="clearHistoryBtn" onclick="clearSolvedHistory()" class="hidden text-xs font-bold text-rose-300 hover:text-rose-200 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 px-3 py-1.5 rounded-xl transition-all cursor-pointer">
+                    پاقژکرنا لیستێ
+                </button>
+            </div>
+
+            <div id="emptyHistoryState" class="text-center py-7 px-4 rounded-2xl bg-slate-900/45 border border-dashed border-slate-800">
+                <p class="text-xs sm:text-sm text-slate-400">
+                    هێشتا چ پرسیار نەهاتینە حەلکرن. وێنەیەکێ پرسیارێ بگرە یان هەلبژێرە دا ل ڤێرە بهێتە پاشەکەوتکرن.
+                </p>
+            </div>
+
+            <div id="solvedHistoryList" class="space-y-3"></div>
+        </section>
+
+        <!-- تێبینییا گرنگ دەربارەی Gemini API Key -->
+        <aside class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-4 sm:p-5 flex items-start gap-3 text-amber-100/95">
+            <div class="p-2 rounded-xl bg-amber-500/20 text-amber-300 shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed space-y-1">
+                <p class="font-bold text-amber-300">
+                    تێبینی دەربارەی کلیلا Gemini API:
+                </p>
+                <p>
+                    بۆ حەلکرنا ڕاستەقینە ب زیرەکییا دەستکرد (AI Vision)، پێدڤی یە کلیلا دروست یا <strong class="text-amber-200">Gemini API</strong> د ناڤ ژینگەهی یان بەرنامەی دا هاتبیتە دانان (<code dir="ltr" class="bg-amber-950/70 text-amber-200 px-1.5 py-0.5 rounded">GEMINI_API</code>). ئەگەر کلیل هەبیت بێی کێشە دێ پرسیارێ خوینیت و حەل کەت؛ ئەگەر کلیل نەبیت یان پەیوەندی چێنەبیت، بەرنامە دێ ئاگەهدارییەکا ڕوون نیشان ددەت.
+                </p>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- بنپەڕ -->
+    <footer class="text-center py-5 text-xs text-slate-500 border-t border-slate-900/90">
+        حەلکەرێ پرسیارێن قوتابخانەیێ ب کامێرا و AI • کوردییا بەهدینی (پۆلا ١ — ١٢)
+    </footer>
+
+    <script>
+        /**
+         * حالەتێ گشتی یێ بەرنامەی (Application State)
+         */
+        let currentStream = null;
+        let currentFacingMode = 'environment'; // پێشتر کامێرایا پاش هەلبژارتی یە
+        let currentBase64Image = null;
+        let currentMimeType = 'image/jpeg';
+        let isAutoScanEnabled = false;
+        let autoScanTimer = null;
+        let isSolving = false;
+        let solvedHistory = [];
+
+        // کلیلێ API یێ ژینگەهی (ل کاتی ڕەندا دا دێ خۆکار پڕ بیت ئەگەر هەبیت)
+        const GEMINI_API_KEY = "";
+        const GEMINI_MODEL = "gemini-3-flash-preview";
+
+        /**
+         * نیشاندانا پەیاما ئاگەهدارکرنێ ل جهێ alert()
+         */
+        function showToast(message, variant = 'info') {
+            const area = document.getElementById('toastArea');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-100',
+                info: 'bg-slate-900/95 border-cyan-500/50 text-cyan-100'
+            };
+
+            toast.className = `${styles[variant] || styles.info} border backdrop-blur-md px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="text-white/70 hover:text-white text-base leading-none cursor-pointer">&times;</button>
+            `;
+
+            area.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 4000);
+        }
+
+        /**
+         * نویکرنا نیشاندانا پۆل و بابەتی هەلبژارتی
+         */
+        function updateSelectionSummary() {
+            const grade = document.getElementById('gradeSelect').value;
+            const subject = document.getElementById('subjectSelect').value;
+            document.getElementById('activeSelectionBadge').textContent = `${grade} • ${subject}`;
+        }
+
+        /**
+         * ڤەکرنا کامێرایا مۆبایلێ ب ڕێکا getUserMedia
+         */
+        async function startCamera(facingOverride = null) {
+            if (facingOverride) {
+                currentFacingMode = facingOverride;
+            }
+
+            stopCameraStream();
+
+            const videoEl = document.getElementById('cameraVideo');
+            const previewImg = document.getElementById('capturedPreviewImg');
+            const placeholder = document.getElementById('cameraPlaceholder');
+            const overlay = document.getElementById('cameraOverlay');
+            const rescanBtn = document.getElementById('rescanBtn');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                handleCameraFallback("وێبگەڕێ تە پشتگیرییا کامێرایا ڕاستەوخۆ ناکەت. دشێی ب ڕێکا «هەلبژارتنا وێنەی ژ فایلان» وێنەیێ پرسیارێ هەلبژێری.");
+                return;
+            }
+
+            try {
+                const constraints = {
+                    video: {
+                        facingMode: { ideal: currentFacingMode },
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
+                    audio: false
+                };
+
+                const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                currentStream = stream;
+
+                videoEl.srcObject = stream;
+                await videoEl.play();
+
+                previewImg.classList.add('hidden');
+                placeholder.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                overlay.classList.remove('hidden');
+                rescanBtn.classList.add('hidden');
+
+                document.getElementById('cameraModeBadge').textContent =
+                    currentFacingMode === 'environment'
+                        ? 'کامێرایا پاش (Back Camera)'
+                        : 'کامێرایا پێش (Front Camera)';
+
+                showToast('کامێرا ب سەرکەفتیانە هاتە ڤەکرن.', 'success');
+
+                if (isAutoScanEnabled) {
+                    startAutoScanLoop();
+                }
+            } catch (err) {
+                console.error("Camera error:", err);
+                let msg = "ڕێک پێ نەهاتە دان بۆ کامێرایێ یان کامێرا یا بەردەست نینە. دشێی وێنەیەکێ پرسیارێ ژ فایلان هەلبژێری.";
+                if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+                    msg = "مۆلەتا کامێرایێ هاتە ڕەتکرن. دشێی ژ رێکخستنێن وێبگەڕی مۆلەتێ بدەی یان وێنەی ژ فایلان هەلبژێری.";
+                } else if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
+                    msg = "چ کامێرایەک ل سەر ئامێری نەهاتە دیتن. دشێی وێنەیێ پرسیارێ ژ فایلان هەلبژێری.";
+                }
+                handleCameraFallback(msg);
+            }
+        }
+
+        /**
+         * راگرتنا ستریمێ کامێرایێ
+         */
+        function stopCameraStream() {
+            stopAutoScanLoop();
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+        }
+
+        /**
+         * حالەتێ یەدەک (Fallback) دەمێ کامێرا نەهێتە ڤەکرن
+         */
+        function handleCameraFallback(message) {
+            stopCameraStream();
+            document.getElementById('cameraVideo').classList.add('hidden');
+            document.getElementById('cameraOverlay').classList.add('hidden');
+            document.getElementById('cameraPlaceholder').classList.remove('hidden');
+            document.getElementById('cameraStatusTitle').textContent = 'کامێرا نەهاتە ڤەکرن — هەلبژارتنا وێنەی بەردەستە';
+            document.getElementById('cameraStatusDesc').textContent = message;
+            showToast(message, 'error');
+        }
+
+        /**
+         * گوهۆڕینا کامێرایێ د ناڤبەرا کامێرایا پاش و پێش دا
+         */
+        async function switchCameraFacing() {
+            currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+            await startCamera(currentFacingMode);
+        }
+
+        /**
+         * چالاککرن یان راگرتنا سکانا خۆکار (Auto-Scan / Live Frame)
+         */
+        function toggleAutoScan() {
+            isAutoScanEnabled = !isAutoScanEnabled;
+            const btn = document.getElementById('autoScanToggleBtn');
+            const dot = document.getElementById('autoScanDot');
+            const pill = document.getElementById('autoScanStatusPill');
+
+            if (isAutoScanEnabled) {
+                btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer flex items-center gap-2 bg-cyan-500/15 text-cyan-200 border-cyan-400/40";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping";
+                pill.classList.remove('hidden');
+                showToast('سکانا خۆکار هاتە چالاککرن. هەر ٧ چرکەیان فرێمەک دهێتە پشکنین.', 'info');
+
+                if (!currentStream) {
+                    startCamera();
+                } else {
+                    startAutoScanLoop();
+                }
+            } else {
+                btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer flex items-center gap-2 bg-slate-800/90 text-slate-300 border-slate-700 hover:border-cyan-500/40";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+                pill.classList.add('hidden');
+                stopAutoScanLoop();
+                showToast('سکانا خۆکار هاتە راگرتن.', 'info');
+            }
+        }
+
+        function startAutoScanLoop() {
+            stopAutoScanLoop();
+            if (!isAutoScanEnabled) return;
+            autoScanTimer = setInterval(() => {
+                if (!isSolving && currentStream) {
+                    captureAndSolve(true);
+                }
+            }, 7000);
+        }
+
+        function stopAutoScanLoop() {
+            if (autoScanTimer) {
+                clearInterval(autoScanTimer);
+                autoScanTimer = null;
+            }
+        }
+
+        /**
+         * هەلبژارتنا وێنەی ژ فایلێن مۆبایلێ / کۆمپیوتەری
+         */
+        function handleFileSelected(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('هیڤیە فایلەکێ وێنەی هەلبژێرە.', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                const commaIdx = dataUrl.indexOf(',');
+                currentMimeType = file.type || 'image/jpeg';
+                currentBase64Image = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+
+                stopCameraStream();
+
+                const videoEl = document.getElementById('cameraVideo');
+                const overlay = document.getElementById('cameraOverlay');
+                const placeholder = document.getElementById('cameraPlaceholder');
+                const previewImg = document.getElementById('capturedPreviewImg');
+                const rescanBtn = document.getElementById('rescanBtn');
+
+                videoEl.classList.add('hidden');
+                overlay.classList.add('hidden');
+                placeholder.classList.add('hidden');
+                previewImg.src = dataUrl;
+                previewImg.classList.remove('hidden');
+                rescanBtn.classList.remove('hidden');
+
+                solveCurrentImage();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /**
+         * گرتنا وێنەی ژ کامێرایا ڕاستەوخۆ و حەلکرنا وی
+         */
+        function captureAndSolve(isFromAutoScan = false) {
+            const videoEl = document.getElementById('cameraVideo');
+            const previewImg = document.getElementById('capturedPreviewImg');
+            const overlay = document.getElementById('cameraOverlay');
+            const rescanBtn = document.getElementById('rescanBtn');
+
+            if (currentStream && videoEl.readyState >= 2) {
+                const canvas = document.getElementById('captureCanvas');
+                const targetWidth = Math.min(videoEl.videoWidth || 1024, 1280);
+                const ratio = (videoEl.videoHeight || 720) / (videoEl.videoWidth || 1280);
+                canvas.width = targetWidth;
+                canvas.height = Math.round(targetWidth * ratio);
+
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                currentMimeType = 'image/jpeg';
+                currentBase64Image = dataUrl.split(',')[1];
+
+                if (!isFromAutoScan) {
+                    stopCameraStream();
+                    videoEl.classList.add('hidden');
+                    overlay.classList.add('hidden');
+                    previewImg.src = dataUrl;
+                    previewImg.classList.remove('hidden');
+                    rescanBtn.classList.remove('hidden');
+                }
+
+                solveCurrentImage();
+            } else if (currentBase64Image && !isFromAutoScan) {
+                solveCurrentImage();
+            } else if (!isFromAutoScan) {
+                showToast('بەری وێنەگرتنێ، کامێرایێ ڤەکە یان وێنەیەکێ ژ فایلان هەلبژێرە.', 'info');
+                startCamera();
+            }
+        }
+
+        /**
+         * ڤەگەڕیان بۆ سکانکرنا ڕاستەوخۆ ب کامێرایێ
+         */
+        function rescanLiveCamera() {
+            document.getElementById('capturedPreviewImg').classList.add('hidden');
+            document.getElementById('rescanBtn').classList.add('hidden');
+            startCamera(currentFacingMode);
+        }
+
+        /**
+         * ناردنا وێنەی + پۆل + بابەت بۆ GEMINI_API ب exponential backoff
+         */
+        async function solveCurrentImage() {
+            if (!currentBase64Image) {
+                showToast('چ وێنەیەک نەهاتییە هەلبژارتن.', 'error');
+                return;
+            }
+
+            if (isSolving) {
+                return;
+            }
+
+            isSolving = true;
+            const grade = document.getElementById('gradeSelect').value;
+            const subject = document.getElementById('subjectSelect').value;
+
+            document.getElementById('solvingLoader').classList.remove('hidden');
+            document.getElementById('solvingStageText').textContent =
+                `پرسیارا (${grade} — ${subject}) دهێتە خاندن و شڕۆڤەکرن...`;
+
+            const systemInstruction = `تۆ مامۆستایەکێ زیرەک و هاریکار یێ قوتابخانەیێ ب کوردییا بەهدینی (کوردییا لاتینی/عەرەبی یا بەهدینی وەکو د پرۆگرامێ خوێندنی دا دهێتە بکارئینان).
+ئەرکێ تە خاندنا دەق یان هەڤکێشە یان پرسیارێن د ناڤ وێنەی دا یە، و حەلکرنا وان ب شێوەیەکێ ڕوون، دروست و گونجای بۆ ئاستێ (${grade}) د بابەتێ (${subject}) دا.
+هەمی نڤیسینێن تە دڤێت ب کوردییا بەهدینی بن (بێجگە ژ هێما یان زاراوەیێن زانستی/بیرکاری یێن پێدڤی کو ب ڕوونی بهێنە دیارکرن).
+بەرسڤێ ب شێوەیێ JSON یێ ڕێکخستی بدە ل گۆرەی شێمایێ داواکری.`;
+
+            const userPrompt = `ل ڤی وێنەی بنێڕە کو پرسیارەکا قوتابخانەیێ یا (${grade}) د بابەتێ (${subject}) دا تێدایە.
+١. دەقێ پرسیارێ ب دروستی بنڤیسە.
+٢. هەنگاڤ ب هەنگاڤ حەل بکە ب زمانەکێ سادە و گونجای بۆ قوتابییێ (${grade}).
+٣. بەرسڤا دوماهیکێ ب ڕوونی دیار بکە.`;
+
+            const payload = {
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            { text: userPrompt },
+                            {
+                                inlineData: {
+                                    mimeType: currentMimeType,
+                                    data: currentBase64Image
+                                }
+                            }
+                        ]
+                    }
+                ],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            detected_question: {
+                                type: "STRING"
+                            },
+                            steps: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "STRING"
+                                }
+                            },
+                            final_answer: {
+                                type: "STRING"
+                            }
+                        },
+                        required: ["detected_question", "steps", "final_answer"]
+                    }
+                }
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+
+            try {
+                const rawJsonText = await fetchGeminiWithBackoff(apiUrl, payload);
+                const parsed = JSON.parse(rawJsonText);
+
+                const resultData = {
+                    grade,
+                    subject,
+                    detectedQuestion: parsed.detected_question || "دەقێ پرسیارێ نەهاتە دیارکرن.",
+                    steps: Array.isArray(parsed.steps) && parsed.steps.length > 0
+                        ? parsed.steps
+                        : ["حەلکرن ب شێوەیەکێ گشتی هاتە ئەنجامدان."],
+                    finalAnswer: parsed.final_answer || "بەرسڤ نەهاتە دیارکرن.",
+                    timestamp: new Date().toLocaleTimeString('ku-IQ', { hour: '2-digit', minute: '2-digit' })
+                };
+
+                renderSolution(resultData);
+                addSolvedToHistory(resultData);
+                showToast('پرسیار ب سەرکەفتیانە هاتە حەلکرن!', 'success');
+            } catch (error) {
+                console.error("Solve error:", error);
+                showToast(
+                    'نەشیا پرسیار بهێتە حەلکرن. پشتڕاست بە کو کلیلا دروست یا Gemini API هەیە و ئینتەرنێت یا کارایە.',
+                    'error'
+                );
+            } finally {
+                isSolving = false;
+                document.getElementById('solvingLoader').classList.add('hidden');
+            }
+        }
+
+        /**
+         * بانگکرنا Gemini API ب exponential backoff بۆ رێگری ژ throttling
+         */
+        async function fetchGeminiWithBackoff(url, payload, maxRetries = 4) {
+            let delayMs = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const isRetryable = response.status === 429 || response.status >= 500;
+                        if (isRetryable && attempt < maxRetries) {
+                            await sleep(delayMs);
+                            delayMs *= 2;
+                            continue;
+                        }
+                        const errBody = await response.text().catch(() => "");
+                        throw new Error(`HTTP ${response.status}: ${errBody}`);
+                    }
+
+                    const data = await response.json();
+                    const textPart = data?.candidates?.[0]?.content?.parts?.find(p => typeof p.text === 'string')?.text;
+
+                    if (!textPart) {
+                        throw new Error("وەڵاما مۆدێلی ڤالا بوو یان تێکستی تێدا نەبوو.");
+                    }
+
+                    return textPart;
+                } catch (err) {
+                    if (attempt < maxRetries) {
+                        await sleep(delayMs);
+                        delayMs *= 2;
+                    } else {
+                        throw err;
+                    }
+                }
+            }
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        /**
+         * نیشاندانا ئەنجامێ حەلکرنێ د ڕووکاری دا
+         */
+        function renderSolution(data) {
+            const section = document.getElementById('solutionSection');
+            document.getElementById('resultGradeBadge').textContent = data.grade;
+            document.getElementById('resultSubjectBadge').textContent = data.subject;
+            document.getElementById('detectedQuestionText').textContent = data.detectedQuestion;
+
+            const stepsContainer = document.getElementById('stepByStepContainer');
+            stepsContainer.innerHTML = data.steps.map((step, index) => `
+                <div class="flex items-start gap-3 bg-slate-900/75 border border-slate-800/80 rounded-xl p-3">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                        ${index + 1}
+                    </span>
+                    <p class="flex-grow text-slate-200">${escapeHtml(step)}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('finalAnswerText').textContent = data.finalAnswer;
+
+            section.classList.remove('hidden');
+            section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /**
+         * زێدەکرنا پرسیارا حەلکری بۆ لیستا مێژوویێ
+         */
+        function addSolvedToHistory(item) {
+            solvedHistory.unshift(item);
+            renderSolvedHistory();
+        }
+
+        /**
+         * نیشاندانا لیستا پرسیارێن حەلکری
+         */
+        function renderSolvedHistory() {
+            const listEl = document.getElementById('solvedHistoryList');
+            const emptyEl = document.getElementById('emptyHistoryState');
+            const badgeEl = document.getElementById('historyBadgeCount');
+            const clearBtn = document.getElementById('clearHistoryBtn');
+
+            badgeEl.textContent = solvedHistory.length;
+
+            if (solvedHistory.length === 0) {
+                emptyEl.classList.remove('hidden');
+                clearBtn.classList.add('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            clearBtn.classList.remove('hidden');
+
+            listEl.innerHTML = solvedHistory.map((entry, idx) => `
+                <div onclick="openHistoryItem(${idx})" class="glass-sub hover:border-emerald-500/40 rounded-2xl p-4 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                                ${escapeHtml(entry.grade)}
+                            </span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
+                                ${escapeHtml(entry.subject)}
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">${escapeHtml(entry.timestamp)}</span>
+                    </div>
+                    <p class="text-sm font-bold text-white line-clamp-2 mb-1">
+                        ${escapeHtml(entry.detectedQuestion)}
+                    </p>
+                    <p class="text-xs text-emerald-300 font-semibold truncate">
+                        بەرسڤ: ${escapeHtml(entry.finalAnswer)}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * ڤەکرنا بڕگەیەکی ژ لیستا مێژوویێ بۆ بینینا تەمامیا حەلی
+         */
+        function openHistoryItem(index) {
+            const item = solvedHistory[index];
+            if (!item) return;
+            renderSolution(item);
+            showToast('حەلا پرسیارا هەلبژارتی هاتە پیشاندان.', 'info');
+        }
+
+        /**
+         * پاقژکرنا لیستا پرسیارێن حەلکری
+         */
+        function clearSolvedHistory() {
+            solvedHistory = [];
+            renderSolvedHistory();
+            showToast('لیستا پرسیارێن حەلکری هاتە پاقژکرن.', 'info');
+        }
+
+        /**
+         * پاراستنا تێکستی ژ کاراکتەرێن HTML یێن نەخوازراو
+         */
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // راگرتنا ستریمێ کامێرایێ دەمێ بکارهێنەر ژ لاپەڕەی دەردکەڤیت
+        window.addEventListener('beforeunload', () => {
+            stopCameraStream();
+        });
+    </script>
+</body>
+</html>
