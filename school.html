@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قوتابخانا ئوناس</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#064e3b">
+<style>
+:root{--bg:#f2f6f4;--cd:#fff;--tx:#10231d;--ac:#0f766e;--ab:#d9f2ec;--gd:#d97706;--bd:#e0e9e5;--mu:#6b8079;--ok:#16a34a;--bad:#dc2626;--sh:0 8px 24px #0f766e1a}
+@media(prefers-color-scheme:dark){:root{--bg:#09120f;--cd:#12201b;--tx:#e8f5f0;--ac:#2dd4bf;--ab:#133a33;--gd:#fbbf24;--bd:#21352e;--mu:#8fb0a6;--ok:#4ade80;--bad:#f87171;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;line-height:1.6;padding-bottom:104px}
+header{background:linear-gradient(150deg,#022c22,#0f766e);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 44px;border-radius:0 0 32px 32px;display:flex;justify-content:space-between;align-items:flex-start}
+header small{color:#fcd34d;font-size:12px;display:block}header b{font-size:20px}
+header button{background:#ffffff26;box-shadow:none;padding:8px 12px}
+main{max-width:680px;margin:-28px auto 0;padding:0 12px}
+section{animation:fi .25s}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+h2{font-size:16px;margin:0 0 10px}
+label,.mu{color:var(--mu);font-size:13px;display:block}
+input,select{width:100%;padding:12px 14px;margin:3px 0 10px;border:1.5px solid transparent;border-radius:14px;background:var(--ab);color:var(--tx);font:inherit;font-size:16px}
+input:focus,select:focus{outline:0;border-color:var(--ac)}
+button,.b{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:11px 18px;font:inherit;cursor:pointer;display:inline-block;text-decoration:none;transition:transform .12s}
+html:not(.x) button:active{transform:scale(.96)}
+@media(prefers-color-scheme:dark){button,.b{color:#022c22}header button{color:#fff}}
+.o{background:transparent;color:var(--tx);border:1.5px solid var(--bd)}
+.x{background:#fee2e2;color:var(--bad);padding:3px 11px;border-radius:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:12px;text-align:center;box-shadow:var(--sh)}
+.st b{font-size:26px;color:var(--ac);display:block;line-height:1.2}.st small{color:var(--mu);font-size:12px}
+.ch{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.ch button{background:var(--ab);color:var(--tx);border-radius:20px;padding:5px 13px;font-size:14px}
+.ch button.s{background:var(--ac);color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}.gr{flex:1;min-width:0}.gr small{display:block;color:var(--mu);font-size:13px}
+.av{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#d97706);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.tg{border-radius:10px;padding:2px 10px;font-size:13px;font-weight:700}
+.s0{background:#fef3c7;color:#b45309}.s1{background:#dcfce7;color:#15803d}.s2{background:#fee2e2;color:#b91c1c}
+.tw{overflow-x:auto}table{border-collapse:separate;border-spacing:4px;width:100%;min-width:480px}
+th{font-size:12px;color:var(--mu);font-weight:600}
+td button{width:100%;min-height:54px;padding:4px;font-size:12px;line-height:1.3;background:var(--ab);color:var(--tx);border-radius:12px}
+td button.f{background:var(--ac);color:#fff}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:2px;background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:5px;box-shadow:0 8px 26px #0003}
+nav button{flex:1;background:none;color:var(--mu);border-radius:16px;padding:6px 0;font-size:11px;line-height:1.3}
+nav button i{display:block;font-style:normal;font-size:19px}nav button.on{background:var(--ab);color:var(--ac)}
+.ov{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}.ov .c{width:100%;max-width:360px;text-align:center}
+#toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:9px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+@media print{header,nav,.np{display:none!important}main{margin:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><small>بەڕێوەبەرا قوتابخانەیێ</small><b id="sn"></b></div><button id="gs">⚙️</button></header>
+<main>
+<section id="v0"><div class="g3" id="ds"></div><div class="c"><h2>🏖️ ئەڤرۆ ب مولەت</h2><div id="dl"></div></div><div class="c"><h2>📝 ئەزموونێن ٧ ڕۆژێن داهاتی</h2><div id="de"></div></div></section>
+
+<section id="v1" hidden><div class="c np"><h2>مامۆستایەکێ نوی</h2><input id="tn" placeholder="ناڤ"><input id="ts" placeholder="بابەت (نموونە: بیرکاری)"><input id="tp" inputmode="tel" placeholder="ژمارا مۆبایلی"><button id="ta" style="width:100%">زێدەکرن</button></div><div class="c"><h2>مامۆستا</h2><div id="tl"></div></div></section>
+
+<section id="v2" hidden><div class="c np"><h2>صف</h2><div class="ch" id="cc"></div><div style="display:flex;gap:8px"><input id="cn" placeholder="صفەکێ نوی (نموونە: ٣ - ا)" style="margin:0"><button id="ca">+</button></div></div>
+<div class="c" id="ge" hidden><h2 id="gh"></h2><label>مامۆستا</label><select id="gt"></select><label>بابەت</label><input id="gs2"><button id="gv">پاشەکەفت</button> <button class="o" id="gc">ڤالاکرن</button> <button class="o" id="gx">داخستن</button></div>
+<div class="c"><div style="display:flex;justify-content:space-between"><h2 id="th2">خشتەیا وانان</h2><button class="o np" id="pt" style="padding:4px 12px">🖨</button></div><div class="tw" id="tt"></div></div></section>
+
+<section id="v3" hidden><div class="c np"><h2>مولەتەکا نوی</h2><label>مامۆستا</label><select id="lt"></select><label>جۆر</label><div class="ch" id="lk"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>ژ ڕێکەفتێ</label><input type="date" id="lf"></div><div><label>تا ڕێکەفتێ</label><input type="date" id="le"></div></div><input id="lr" placeholder="هۆکار (ئارەزوومەندانە)"><button id="la" style="width:100%">تۆمارکرن</button></div><div class="c"><h2>لیستا مولەتان</h2><div id="ll"></div></div></section>
+
+<section id="v4" hidden><div class="c np"><h2>ئەزمونەکا نوی</h2><input id="es" placeholder="بابەت"><label>صف</label><select id="ec"></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>ڕێکەفت</label><input type="date" id="ed"></div><div><label>دەم</label><input type="time" id="et"></div></div><label>چاڤدێر</label><select id="ev"></select><button id="ea" style="width:100%">زێدەکرن</button></div><div class="c"><h2>خشتەیا ئەزمونان</h2><div id="el"></div></div></section>
+
+<section id="v5" hidden><div class="c"><h2>ناڤێ قوتابخانەیێ</h2><input id="sm"><button id="ss">پاشەکەفت</button></div>
+<div class="c"><h2>🔒 ڕەمزا نھێنی</h2><label>ڕەمزەکا ٤ ژمارەیی دانە</label><input id="pn" type="password" inputmode="numeric" maxlength="4"><button id="ps">دانان</button> <button class="o" id="pr">لابرن</button></div>
+<div class="c"><h2>پاشەکەفتکرن</h2><button class="o" id="ex">داگرتن</button> <label class="b o" style="color:var(--tx)">بارکرن<input id="im" type="file" accept=".json" hidden></label></div></section>
+</main>
+<nav id="nv"><button class="on"><i>🏠</i>سەرەکی</button><button><i>👩‍🏫</i>مامۆستا</button><button><i>🗓️</i>خشتە</button><button><i>🏖️</i>مولەت</button><button><i>📝</i>ئەزمون</button></nav>
+<div class="ov" id="lk2" hidden><div class="c"><h2>🔒 ڕەمزێ بنڤیسە</h2><input id="lp" type="password" inputmode="numeric" maxlength="4" style="text-align:center;font-size:24px"><button id="lb" style="width:100%">ڤەکرن</button></div></div>
+<div id="toast"></div>
+<script>
+var $=function(i){return document.getElementById(i)},S={t:[],c:[],tt:{},lv:[],ex:[],pin:"",nm:"قوتابخانا ئوناس"},cls=null,sl=null,lty="ئاسایی",DY=["یەکشەمب","دووشەمب","سێشەمب","چوارشەمب","پێنجشەمب"],LT=["ئاسایی","نەخۆشی","تایبەت"],ST=["چاوەڕێ","پەسەندکرا","ڕەتکرا"];
+try{var d0=JSON.parse(localStorage.getItem("sc-d")||"null");if(d0)Object.assign(S,d0)}catch(e){}
+if(S.nm=="قوتابخانا من")S.nm="قوتابخانا ئوناس";
+function sv(){try{localStorage.setItem("sc-d",JSON.stringify(S))}catch(e){}}
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function tw(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(tw.k);tw.k=setTimeout(function(){e.className=""},2200)}
+function nm(t){return String(t).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632})}
+function hs(p){var x=7;for(var i=0;i<p.length;i++)x=(x*31+p.charCodeAt(i))%1000003;return String(x)}
+function td(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function tn(id){var t=S.t.filter(function(x){return x.id==id})[0];return t?t.n:"—"}
+function dd(a,b){return Math.round((new Date(b)-new Date(a))/864e5)+1}
+function opt(s,items,ph){s.textContent="";if(ph!=null){var o=h("option",0,ph);o.value="";s.appendChild(o)}items.forEach(function(x){var o=h("option",0,x[1]);o.value=x[0];s.appendChild(o)})}
+function chips(id,list,cur,cb){var b=$(id);b.textContent="";list.forEach(function(x){var c=h("button",x==cur?"s":"",x);c.onclick=function(){cb(x)};b.appendChild(c)})}
+function show(n){for(var i=0;i<6;i++)$("v"+i).hidden=i!=n;[].forEach.call($("nv").children,function(b,i){b.className=i==n?"on":""});window.scrollTo(0,0);[rD,rT,rG,rL,rE,rS][n]()}
+[].forEach.call($("nv").children,function(b,i){b.onclick=function(){show(i)}});$("gs").onclick=function(){show(5)};
+function onLeave(l,d){return l.st==1&&l.f<=d&&d<=l.e}
+function rD(){$("sn").textContent=S.nm;var t=td(),a=S.lv.filter(function(l){return onLeave(l,t)}),w=new Date(Date.now()+7*864e5).toISOString().slice(0,10),e=S.ex.filter(function(x){return x.d>=t&&x.d<=w});
+var g=$("ds");g.textContent="";[[S.t.length,"مامۆستا"],[a.length,"ئەڤرۆ ب مولەت"],[e.length,"ئەزمونێن ٧ ڕۆژان"]].forEach(function(x){var c=h("div","st");c.appendChild(h("b",0,x[0]));c.appendChild(h("small",0,x[1]));g.appendChild(c)});
+var l=$("dl");l.textContent="";a.forEach(function(x){var r=h("div","row"),q=h("div","gr");q.appendChild(h("b",0,tn(x.t)));q.appendChild(h("small",0,x.ty+" · تا "+x.e));r.appendChild(q);l.appendChild(r)});if(!a.length)l.appendChild(h("div","mu","چ کەس ب مولەت نینە."));
+var m=$("de");m.textContent="";e.sort(function(a,b){return a.d<b.d?-1:1}).forEach(function(x){var r=h("div","row"),q=h("div","gr");q.appendChild(h("b",0,x.s+" — "+x.c));q.appendChild(h("small",0,x.d+" "+(x.tm||"")));r.appendChild(q);m.appendChild(r)});if(!e.length)m.appendChild(h("div","mu","چ ئەزمون نینن."))}
+function per(id){var n=0;Object.keys(S.tt).forEach(function(c){Object.keys(S.tt[c]).forEach(function(k){if(S.tt[c][k].t==id)n++})});return n}
+function lvd(id){var n=0;S.lv.forEach(function(l){if(l.t==id&&l.st==1)n+=dd(l.f,l.e)});return n}
+function rT(){var l=$("tl");l.textContent="";S.t.forEach(function(t){var r=h("div","row"),a=h("div","av",t.n.charAt(0)),g=h("div","gr");g.appendChild(h("b",0,t.n));g.appendChild(h("small",0,(t.s||"—")+" · "+per(t.id)+" وانە ل هەفتێ · "+lvd(t.id)+" ڕۆژ مولەت"));r.appendChild(a);r.appendChild(g);
+if(t.p){var c=h("a","b o","📞");c.href="tel:"+t.p;c.style.padding="6px 10px";r.appendChild(c)}
+var x=h("button","x","×");x.onclick=function(){if(confirm("مامۆستای ژێببەم؟")){S.t=S.t.filter(function(y){return y.id!=t.id});sv();rT()}};r.appendChild(x);l.appendChild(r)});if(!S.t.length)l.appendChild(h("div","mu","هێشتا چ مامۆستا نینن."))}
+$("ta").onclick=function(){var n=$("tn").value.trim();if(!n){tw("ناڤی بنڤیسە");return}S.t.push({id:Date.now(),n:n,s:$("ts").value.trim(),p:nm($("tp").value).trim()});sv();$("tn").value=$("ts").value=$("tp").value="";rT();tw("زێدە بوو")};
+function rG(){if(!cls&&S.c.length)cls=S.c[0];$("ge").hidden=true;
+chips("cc",S.c,cls,function(c){cls=c;rG()});var x=$("cc"),b=h("button","x","🗑");if(cls){b.onclick=function(){if(confirm("صفی ژێببەم؟")){S.c=S.c.filter(function(y){return y!=cls});delete S.tt[cls];cls=null;sv();rG()}};x.appendChild(b)}
+$("th2").textContent="خشتەیا وانان"+(cls?" — "+cls:"");var w=$("tt");w.textContent="";if(!cls){w.appendChild(h("div","mu","صفەکێ زێدە بکە."));return}
+var T=S.tt[cls]||{},tb=h("table"),r0=h("tr");r0.appendChild(h("th"));DY.forEach(function(d){r0.appendChild(h("th",0,d))});tb.appendChild(r0);
+for(let p=1;p<=7;p++){var r=h("tr");r.appendChild(h("th",0,p));DY.forEach(function(d,di){var k=di+"-"+p,v=T[k],td2=h("td"),b=h("button",v?"f":"",v?tn(v.t).split(" ")[0]+"\n"+(v.s||""):"+");b.style.whiteSpace="pre-line";b.onclick=function(){sl=k;oe(di,p,v)};td2.appendChild(b);r.appendChild(td2)});tb.appendChild(r)}w.appendChild(tb)}
+function oe(d,p,v){$("ge").hidden=false;$("gh").textContent=DY[d]+" — وانا "+p;opt($("gt"),S.t.map(function(t){return[t.id,t.n]}),"— مامۆستا —");$("gt").value=v?v.t:"";$("gs2").value=v?v.s:"";$("ge").scrollIntoView()}
+$("gt").onchange=function(){var t=S.t.filter(function(x){return x.id==$("gt").value})[0];if(t&&!$("gs2").value)$("gs2").value=t.s||""};
+$("gv").onclick=function(){var t=$("gt").value;if(!t){tw("مامۆستایەکی هەلبژێرە");return}
+for(var c in S.tt){if(c!=cls&&S.tt[c][sl]&&S.tt[c][sl].t==t){tw("ئەڤ مامۆستایە د هەمان دەمی دا ل صفەکێ دی یە ("+c+")");return}}
+(S.tt[cls]=S.tt[cls]||{})[sl]={t:+t,s:$("gs2").value.trim()};sv();rG();tw("پاشەکەفت بوو")};
+$("gc").onclick=function(){if(S.tt[cls])delete S.tt[cls][sl];sv();rG()};$("gx").onclick=function(){$("ge").hidden=true};
+$("ca").onclick=function(){var n=$("cn").value.trim();if(n&&S.c.indexOf(n)<0){S.c.push(n);cls=n;sv();$("cn").value="";rG()}};
+$("pt").onclick=function(){window.print()};
+function rL(){opt($("lt"),S.t.map(function(t){return[t.id,t.n]}),"— مامۆستا —");chips("lk",LT,lty,function(x){lty=x;rL()});var l=$("ll");l.textContent="";
+S.lv.slice().sort(function(a,b){return a.f<b.f?1:-1}).forEach(function(v){var r=h("div","row"),g=h("div","gr");g.appendChild(h("b",0,tn(v.t)));g.appendChild(h("small",0,v.ty+" · "+v.f+" ← "+v.e+" ("+dd(v.f,v.e)+" ڕۆژ)"+(v.r?" · "+v.r:"")));r.appendChild(g);
+var s=h("button","tg s"+v.st,ST[v.st]);s.onclick=function(){v.st=(v.st+1)%3;sv();rL()};r.appendChild(s);var x=h("button","x","×");x.onclick=function(){if(confirm("ژێببەم؟")){S.lv=S.lv.filter(function(y){return y!=v});sv();rL()}};r.appendChild(x);l.appendChild(r)});if(!S.lv.length)l.appendChild(h("div","mu","چ مولەت نینن."))}
+$("la").onclick=function(){var t=$("lt").value,f=$("lf").value,e=$("le").value||f;if(!t||!f){tw("مامۆستا و ڕێکەفتێ هەلبژێرە");return}if(e<f){tw("ڕێکەفتا دویماهیێ بەری دەستپێکێ یە");return}
+S.lv.push({id:Date.now(),t:+t,ty:lty,f:f,e:e,r:$("lr").value.trim(),st:0});sv();$("lr").value="";rL();tw("تۆمار بوو. دۆخ: چاوەڕێ (بکە بۆ پەسەندکرنێ)")};
+function rE(){opt($("ec"),S.c.map(function(c){return[c,c]}),"— صف —");opt($("ev"),S.t.map(function(t){return[t.id,t.n]}),"— چاڤدێر —");var l=$("el"),t=td();l.textContent="";
+S.ex.slice().sort(function(a,b){return a.d<b.d?-1:1}).forEach(function(x){var r=h("div","row"),g=h("div","gr");g.appendChild(h("b",0,x.s+" — "+x.c));g.appendChild(h("small",0,x.d+" "+(x.tm||"")+(x.v?" · چاڤدێر: "+tn(x.v):"")));r.appendChild(g);if(x.d<t)r.style.opacity=.5;var d=h("button","x","×");d.onclick=function(){S.ex=S.ex.filter(function(y){return y!=x});sv();rE()};r.appendChild(d);l.appendChild(r)});if(!S.ex.length)l.appendChild(h("div","mu","چ ئەزمون نینن."))}
+$("ea").onclick=function(){var s=$("es").value.trim(),c=$("ec").value,d=$("ed").value;if(!s||!c||!d){tw("بابەت، صف و ڕێکەفتێ تێبکە");return}S.ex.push({id:Date.now(),s:s,c:c,d:d,tm:$("et").value,v:$("ev").value?+$("ev").value:0});sv();$("es").value="";rE();tw("زێدە بوو")};
+function rS(){$("sm").value=S.nm}
+$("ss").onclick=function(){S.nm=$("sm").value.trim()||S.nm;sv();tw("پاشەکەفت بوو")};
+$("ps").onclick=function(){var p=nm($("pn").value).trim();if(!/^\d{4}$/.test(p)){tw("دڤێت ٤ ژمارە بیت");return}S.pin=hs(p);sv();$("pn").value="";tw("ڕەمز هاتە دانان")};
+$("pr").onclick=function(){S.pin="";sv();tw("ڕەمز هاتە لابرن")};
+function lock(){if(S.pin){$("lk2").hidden=false;$("lp").value=""}}
+$("lb").onclick=function(){if(hs(nm($("lp").value))==S.pin)$("lk2").hidden=true;else{tw("ڕەمز نەدروستە");$("lp").value=""}};
+$("lp").onkeydown=function(e){if(e.key=="Enter")$("lb").onclick()};
+document.addEventListener("visibilitychange",function(){if(document.hidden)lock()});
+$("ex").onclick=function(){var b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="school-backup.json";a.click()};
+$("im").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(confirm("داتایێن نوکە ب یێن فایلی بهێنە گوهۆڕین؟")){Object.assign(S,d);sv();show(0);tw("بارکرن تەمام بوو")}}catch(x){tw("فایل نەدروستە")}};r.readAsText(f)};
+lock();show(0);
+</script>
+</body>
+</html>
