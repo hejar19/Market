@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>HAZHAR FIX POS</title>
+<style>
+:root{--bg:#081426;--panel:#101f35;--panel2:#152944;--line:#29415f;--blue:#22a7ff;--cyan:#55d8ff;--text:#eef6ff;--muted:#9fb2ca;--green:#29c58a;--red:#ff647c;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071222,#0b1d34 60%,#071222);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#031426;font-weight:750}button:hover{filter:brightness(1.1)}button.secondary{background:#243b58;color:var(--text);border:1px solid var(--line)}button.danger{background:#642b3a;color:#fff}button.success{background:#14684f;color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:#071323eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--blue),#1652a0);display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 0 24px #168bdf55}.brand h1{font-size:18px;margin:0;letter-spacing:1px}.brand small{color:var(--muted)}
+.header-actions{display:flex;gap:8px;align-items:center}select,.field,input,textarea{background:#09182a;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}select:focus,input:focus,textarea:focus{outline:1px solid var(--blue);border-color:var(--blue)}
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 76px)}aside{padding:18px 12px;border-inline-end:1px solid var(--line);background:#09182b99}.nav{display:grid;gap:7px}.nav button{text-align:start;background:transparent;color:var(--muted);border:1px solid transparent}.nav button.active,.nav button:hover{background:#153456;color:white;border-color:#245b8d}.nav .ico{display:inline-block;width:26px}
+main{padding:22px;max-width:1500px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.page-title h2{margin:0;font-size:24px}.muted{color:var(--muted)}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat,.card{background:linear-gradient(145deg,#122641,#0d1c30);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 8px 30px #0002}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.stat .hint{font-size:12px;color:var(--muted)}
+.pos-grid{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);align-items:start}.products{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));margin-top:12px}.product{padding:14px;background:#10233b;border:1px solid var(--line);border-radius:13px;text-align:start;min-height:118px}.product b{display:block;margin:8px 0}.product small{color:var(--muted)}.price{color:var(--cyan);font-weight:800}.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:6px}.qty button{padding:4px 9px}.totals{display:grid;gap:8px;margin-top:14px}.total-row{display:flex;justify-content:space-between}.total-row.grand{font-size:20px;font-weight:850;color:var(--cyan);padding-top:10px;border-top:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid label{display:grid;gap:6px;color:var(--muted);font-size:13px}.form-grid .wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:12px 10px;text-align:start;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;font-weight:650}td{font-size:14px}.table-wrap{overflow:auto}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#173e5d;color:#aee6ff;font-size:12px}
+.search{width:100%;margin:6px 0 10px}.empty{text-align:center;padding:30px;color:var(--muted)}.notice{background:#102c45;border:1px solid #245b83;padding:12px;border-radius:10px;color:#c9eaff;margin-bottom:14px;font-size:13px}
+footer{padding:20px;text-align:center;color:#7289a5;font-size:12px}
+#receipt{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-inline-end:0;border-bottom:1px solid var(--line);padding:8px;overflow:auto}.nav{display:flex;min-width:max-content}.nav button{white-space:nowrap;padding:9px 12px}main{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.pos-grid{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:11px}.brand h1{font-size:15px}.brand small{display:none}.logo{width:38px;height:38px}.header-actions select{max-width:105px;padding:8px}.page-title h2{font-size:20px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+@media print{body{background:#fff;color:#000}body *{visibility:hidden}#receipt,#receipt *{visibility:visible}#receipt{display:block;position:absolute;inset:0;width:100%;padding:12mm;color:#000;font-family:Arial,sans-serif}#receipt h2{text-align:center}#receipt table{min-width:0}#receipt th,#receipt td{color:#000;border-bottom:1px solid #bbb;padding:6px}#receipt .rline{display:flex;justify-content:space-between;margin:6px 0}.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">HF</div><div><h1>HAZHAR FIX POS</h1><small data-i18n="subtitle">سیستەمی کاشێر و بەڕێوەبردنی دوکان</small></div></div>
+ <div class="header-actions"><select id="language" aria-label="Language"><option value="ku">کوردی</option><option value="ar">العربية</option><option value="en">English</option></select><button class="secondary" id="backupBtn" data-i18n="backup">هەناردەی داتا</button></div>
+</header>
+<div class="layout">
+<aside><nav class="nav">
+ <button class="active" data-page="dashboard"><span class="ico">▦</span><span data-i18n="dashboard">داشبۆرد</span></button>
+ <button data-page="pos"><span class="ico">🛒</span><span data-i18n="cashier">کاشێر / فرۆشتن</span></button>
+ <button data-page="inventory"><span class="ico">📦</span><span data-i18n="inventory">کۆگا و کاڵاکان</span></button>
+ <button data-page="repairs"><span class="ico">🔧</span><span data-i18n="repairs">چاککردنەوە</span></button>
+ <button data-page="expenses"><span class="ico">💸</span><span data-i18n="expenses">خەرجییەکان</span></button>
+ <button data-page="reports"><span class="ico">📊</span><span data-i18n="reports">ڕاپۆرت</span></button>
+ <button data-page="settings"><span class="ico">⚙️</span><span data-i18n="settings">ڕێکخستن</span></button>
+</nav></aside>
+<main>
+<section id="dashboard" class="page active">
+ <div class="page-title"><h2 data-i18n="dashboard">داشبۆرد</h2><span class="muted" id="today"></span></div>
+ <div class="grid stats">
+  <div class="stat"><small data-i18n="todaySales">فرۆشتنی ئەمڕۆ</small><strong id="dSales">0</strong><div class="hint" data-i18n="salesCount">ژمارەی فرۆشتن</div></div>
+  <div class="stat"><small data-i18n="todayProfit">قازانجی ئەمڕۆ</small><strong id="dProfit">0</strong><div class="hint" data-i18n="estimated">هەژمارکراو</div></div>
+  <div class="stat"><small data-i18n="stockItems">کاڵای کۆگا</small><strong id="dStock">0</strong><div class="hint" data-i18n="productsCount">کۆی کاڵاکان</div></div>
+  <div class="stat"><small data-i18n="openRepairs">چاککردنەوەی کراوە</small><strong id="dRepairs">0</strong><div class="hint" data-i18n="waitingJobs">کارە تەواونەبووەکان</div></div>
+ </div>
+ <div class="card"><h3 data-i18n="quickStart">دەستپێکی خێرا</h3><p class="muted" data-i18n="quickText">بۆ دەستپێکردن، کاڵا زیاد بکە و پاشان لە بەشی کاشێر فرۆشتن تۆمار بکە.</p><div class="actions"><button data-go="inventory" data-i18n="addProduct">+ زیادکردنی کاڵا</button><button class="secondary" data-go="pos" data-i18n="newSale">فرۆشتنی نوێ</button><button class="secondary" data-go="repairs" data-i18n="newRepair">تۆمارکردنی چاککردنەوە</button></div></div>
+</section>
+<section id="pos" class="page">
+ <div class="page-title"><h2 data-i18n="cashier">کاشێر / فرۆشتن</h2><span class="pill" data-i18n="iqd">دیناری عێراقی (IQD)</span></div>
+ <div class="grid pos-grid">
+  <div class="card"><input id="productSearch" class="search" data-ph="searchProducts" placeholder="گەڕان بە ناوی کاڵا..."><div id="productGrid" class="grid products"></div></div>
+  <div class="card"><h3 data-i18n="currentBill">وەسڵی ئێستا</h3><label class="muted" data-i18n="customerName">ناوی کڕیار (ئارەزوومەندانە)</label><input id="saleCustomer" class="search" placeholder="ناوی کڕیار"><div id="cart"></div>
+   <div class="totals"><div class="total-row"><span data-i18n="subtotal">کۆی نرخ</span><b id="subtotal">0</b></div><div class="total-row"><label data-i18n="discount">داشکاندن (IQD)</label><input id="discount" type="number" min="0" value="0" style="width:120px"></div><div class="total-row grand"><span data-i18n="total">کۆی گشتی</span><strong id="grandTotal">0</strong></div></div>
+   <div class="actions"><button class="success" id="completeSale" data-i18n="completeSale">تەواوکردنی فرۆشتن و چاپی وەسڵ</button><button class="secondary" id="clearCart" data-i18n="clear">پاککردنەوە</button></div>
+  </div>
+ </div>
+</section>
+<section id="inventory" class="page">
+ <div class="page-title"><h2 data-i18n="inventory">کۆگا و کاڵاکان</h2></div>
+ <div class="card"><h3 data-i18n="addEditProduct">زیادکردن / دەستکاریکردنی کاڵا</h3><form id="productForm" class="form-grid">
+  <input type="hidden" id="pId"><label><span data-i18n="productName">ناوی کاڵا</span><input id="pName" required></label>
+  <label><span data-i18n="category">جۆر</span><select id="pCategory"><option value="Mobile">مۆبایل</option><option value="Part">پارچە</option><option value="Accessory">ئاکسسوارات</option><option value="Service">خزمەتگوزاری</option><option value="Other">تر</option></select></label>
+  <label><span data-i18n="buyPrice">نرخی کڕین</span><input id="pBuy" type="number" min="0" required></label>
+  <label><span data-i18n="sellPrice">نرخی فرۆشتن</span><input id="pSell" type="number" min="0" required></label>
+  <label><span data-i18n="quantity">دانە</span><input id="pQty" type="number" min="0" step="1" value="1" required></label>
+  <label><span data-i18n="sku">کۆدی کاڵا (ئارەزوومەندانە)</span><input id="pSku"></label>
+  <div class="actions wide"><button type="submit" data-i18n="saveProduct">پاشەکەوتکردنی کاڵا</button><button type="button" class="secondary" id="resetProduct" data-i18n="reset">نوێکردنەوە</button></div>
+ </form></div>
+ <div class="card" style="margin-top:14px"><input id="inventorySearch" class="search" data-ph="searchProducts" placeholder="گەڕان..."><div class="table-wrap"><table><thead><tr><th data-i18n="productName">کاڵا</th><th data-i18n="category">جۆر</th><th data-i18n="buyPrice">کڕین</th><th data-i18n="sellPrice">فرۆشتن</th><th data-i18n="quantity">دانە</th><th data-i18n="actions">کردار</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div>
+</section>
+<section id="repairs" class="page">
+ <div class="page-title"><h2 data-i18n="repairs">چاککردنەوە</h2></div>
+ <div class="card"><h3 data-i18n="newRepair">تۆمارکردنی چاککردنەوە</h3><form id="repairForm" class="form-grid">
+  <label><span data-i18n="customerName">ناوی کڕیار</span><input id="rCustomer" required></label><label><span data-i18n="phone">ژمارەی مۆبایل</span><input id="rPhone"></label>
+  <label><span data-i18n="device">جۆر و مۆدێلی مۆبایل</span><input id="rDevice" required></label><label><span data-i18n="problem">کێشەی مۆبایل</span><input id="rProblem" required></label>
+  <label><span data-i18n="repairCost">نرخی چاککردنەوە</span><input id="rCost" type="number" min="0" value="0"></label><label><span data-i18n="repairStatus">دۆخ</span><select id="rStatus"><option value="waiting">چاوەڕوان</option><option value="working">لەسەر کار</option><option value="done">تەواوبوو</option><option value="delivered">گەڕێندرایەوە</option></select></label>
+  <label class="wide"><span data-i18n="notes">تێبینی</span><textarea id="rNotes" rows="2"></textarea></label><div class="actions wide"><button type="submit" data-i18n="saveRepair">پاشەکەوتکردن</button></div>
+ </form></div>
+ <div class="card" style="margin-top:14px"><div class="table-wrap"><table><thead><tr><th data-i18n="customerName">کڕیار</th><th data-i18n="device">مۆبایل</th><th data-i18n="problem">کێشە</th><th data-i18n="repairCost">نرخ</th><th data-i18n="repairStatus">دۆخ</th><th data-i18n="actions">کردار</th></tr></thead><tbody id="repairRows"></tbody></table></div></div>
+</section>
+<section id="expenses" class="page">
+ <div class="page-title"><h2 data-i18n="expenses">خەرجییەکان</h2></div>
+ <div class="card"><form id="expenseForm" class="form-grid"><label><span data-i18n="expenseTitle">ناوی خەرجی</span><input id="eTitle" required></label><label><span data-i18n="amount">بڕ (IQD)</span><input id="eAmount" type="number" min="1" required></label><label class="wide"><span data-i18n="notes">تێبینی</span><input id="eNote"></label><div class="actions wide"><button data-i18n="saveExpense">تۆمارکردنی خەرجی</button></div></form></div>
+ <div class="card" style="margin-top:14px"><div class="table-wrap"><table><thead><tr><th data-i18n="date">بەروار</th><th data-i18n="expenseTitle">خەرجی</th><th data-i18n="amount">بڕ</th><th data-i18n="actions">کردار</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+</section>
+<section id="reports" class="page">
+ <div class="page-title"><h2 data-i18n="reports">ڕاپۆرت</h2><button class="secondary" id="exportCsv" data-i18n="exportCsv">هەناردەی فرۆشتن CSV</button></div>
+ <div class="grid stats"><div class="stat"><small data-i18n="allSales">کۆی فرۆشتن</small><strong id="allSales">0</strong></div><div class="stat"><small data-i18n="grossProfit">قازانجی فرۆشتن</small><strong id="grossProfit">0</strong></div><div class="stat"><small data-i18n="allExpenses">کۆی خەرجی</small><strong id="allExpenses">0</strong></div><div class="stat"><small data-i18n="netProfit">قازانجی خاوێن (تخمینی)</small><strong id="netProfit">0</strong></div></div>
+ <div class="card"><h3 data-i18n="recentSales">فرۆشتنەکانی دوایی</h3><div class="table-wrap"><table><thead><tr><th data-i18n="date">بەروار</th><th data-i18n="customerName">کڕیار</th><th data-i18n="total">کۆی گشتی</th><th data-i18n="profit">قازانج</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
+</section>
+<section id="settings" class="page">
+ <div class="page-title"><h2 data-i18n="settings">ڕێکخستن</h2></div>
+ <div class="card"><h3 data-i18n="shopInfo">زانیاری دوکان</h3><form id="settingsForm" class="form-grid"><label><span data-i18n="shopName">ناوی دوکان</span><input id="shopName" value="HAZHAR FIX"></label><label><span data-i18n="shopPhone">ژمارەی دوکان</span><input id="shopPhone"></label><label class="wide"><span data-i18n="shopAddress">ناونیشان</span><input id="shopAddress"></label><div class="actions wide"><button data-i18n="saveSettings">پاشەکەوتکردن</button></div></form></div>
+ <div class="card" style="margin-top:14px"><h3 data-i18n="dataManagement">بەڕێوەبردنی داتا</h3><p class="muted" data-i18n="dataWarning">داتاکان لەسەر ئەم ئامێرە و لەناو وێبگەڕەکەدا دەپارێزرێن. پاککردنەوەی داتاکان گەڕانەوەی نییە.</p><div class="actions"><button class="secondary" id="importBtn" data-i18n="importData">هێنانەناوەوەی Backup</button><input type="file" id="importFile" accept="application/json" hidden><button class="danger" id="wipeBtn" data-i18n="wipe">سڕینەوەی هەموو داتا</button></div></div>
+</section>
+<footer>HAZHAR FIX POS · Offline-ready · Data stored in this browser</footer>
+</main></div>
+<div id="receipt"></div>
+<script>
+const translations={
+ku:{subtitle:"سیستەمی کاشێر و بەڕێوەبردنی دوکان",backup:"هەناردەی داتا",dashboard:"داشبۆرد",cashier:"کاشێر / فرۆشتن",inventory:"کۆگا و کاڵاکان",repairs:"چاککردنەوە",expenses:"خەرجییەکان",reports:"ڕاپۆرت",settings:"ڕێکخستن",todaySales:"فرۆشتنی ئەمڕۆ",salesCount:"ژمارەی فرۆشتن",todayProfit:"قازانجی ئەمڕۆ",estimated:"هەژمارکراو",stockItems:"کاڵای کۆگا",productsCount:"کۆی کاڵاکان",openRepairs:"چاککردنەوەی کراوە",waitingJobs:"کارە تەواونەبووەکان",quickStart:"دەستپێکی خێرا",quickText:"بۆ دەستپێکردن، کاڵا زیاد بکە و پاشان لە بەشی کاشێر فرۆشتن تۆمار بکە.",addProduct:"+ زیادکردنی کاڵا",newSale:"فرۆشتنی نوێ",newRepair:"تۆمارکردنی چاککردنەوە",iqd:"دیناری عێراقی (IQD)",searchProducts:"گەڕان بە ناوی کاڵا...",currentBill:"وەسڵی ئێستا",customerName:"ناوی کڕیار",subtotal:"کۆی نرخ",discount:"داشکاندن (IQD)",total:"کۆی گشتی",completeSale:"تەواوکردنی فرۆشتن و چاپی وەسڵ",clear:"پاککردنەوە",addEditProduct:"زیادکردن / دەستکاریکردنی کاڵا",productName:"ناوی کاڵا",category:"جۆر",buyPrice:"نرخی کڕین",sellPrice:"نرخی فرۆشتن",quantity:"دانە",sku:"کۆدی کاڵا",saveProduct:"پاشەکەوتکردنی کاڵا",reset:"نوێکردنەوە",actions:"کردار",phone:"ژمارەی مۆبایل",device:"جۆر و مۆدێلی مۆبایل",problem:"کێشەی مۆبایل",repairCost:"نرخی چاککردنەوە",repairStatus:"دۆخ",notes:"تێبینی",saveRepair:"پاشەکەوتکردن",expenseTitle:"ناوی خەرجی",amount:"بڕ (IQD)",saveExpense:"تۆمارکردنی خەرجی",date:"بەروار",exportCsv:"هەناردەی فرۆشتن CSV",allSales:"کۆی فرۆشتن",grossProfit:"قازانجی فرۆشتن",allExpenses:"کۆی خەرجی",netProfit:"قازانجی خاوێن (تخمینی)",recentSales:"فرۆشتنەکانی دوایی",profit:"قازانج",shopInfo:"زانیاری دوکان",shopName:"ناوی دوکان",shopPhone:"ژمارەی دوکان",shopAddress:"ناونیشان",saveSettings:"پاشەکەوتکردن",dataManagement:"بەڕێوەبردنی داتا",dataWarning:"داتاکان لەسەر ئەم ئامێرە و لەناو وێبگەڕەکەدا دەپارێزرێن. پاککردنەوەی داتاکان گەڕانەوەی نییە.",importData:"هێنانەناوەوەی Backup",wipe:"سڕینەوەی هەموو داتا",empty:"هیچ تۆمارێک نییە",edit:"دەستکاری",delete:"سڕینەوە",stock:"کۆگا",status_waiting:"چاوەڕوان",status_working:"لەسەر کار",status_done:"تەواوبوو",status_delivered:"گەڕێندرایەوە",sold:"فرۆشرا",saved:"پاشەکەوت کرا",confirmDelete:"دڵنیایت لە سڕینەوە؟",noStock:"کاڵا لە کۆگا بەردەست نییە",saleDone:"فرۆشتن تۆمار کرا",discountError:"داشکاندن نابێت زیاتر بێت لە کۆی نرخ",backupDone:"Backup هەناردە کرا",importOk:"داتا هێنرایەوە",wipeAsk:"دڵنیایت؟ هەموو داتاکان دەسڕدرێنەوە.",noItems:"هیچ کاڵایەک نییە",print:"چاپکردن",bill:"وەسڵ",shop:"دوکان",thankYou:"سوپاس بۆ کڕینتان",repairAdded:"چاککردنەوە تۆمار کرا",expenseAdded:"خەرجی تۆمار کرا",selectProduct:"کاڵا هەڵبژێرە",cash:"نەقد",noSales:"هێشتا فرۆشتن نییە"},
+ar:{subtitle:"نظام الكاشير وإدارة المتجر",backup:"تصدير البيانات",dashboard:"لوحة التحكم",cashier:"الكاشير / المبيعات",inventory:"المخزون والمنتجات",repairs:"الصيانة",expenses:"المصروفات",reports:"التقارير",settings:"الإعدادات",todaySales:"مبيعات اليوم",salesCount:"عدد المبيعات",todayProfit:"ربح اليوم",estimated:"تقديري",stockItems:"منتجات المخزون",productsCount:"إجمالي المنتجات",openRepairs:"طلبات صيانة مفتوحة",waitingJobs:"طلبات غير مكتملة",quickStart:"بداية سريعة",quickText:"أضف المنتجات أولاً ثم سجّل المبيعات من قسم الكاشير.",addProduct:"+ إضافة منتج",newSale:"بيع جديد",newRepair:"تسجيل صيانة",iqd:"الدينار العراقي (IQD)",searchProducts:"ابحث عن منتج...",currentBill:"الفاتورة الحالية",customerName:"اسم الزبون",subtotal:"المجموع",discount:"الخصم (IQD)",total:"الإجمالي",completeSale:"إتمام البيع وطباعة الفاتورة",clear:"مسح",addEditProduct:"إضافة / تعديل منتج",productName:"اسم المنتج",category:"الفئة",buyPrice:"سعر الشراء",sellPrice:"سعر البيع",quantity:"الكمية",sku:"رمز المنتج",saveProduct:"حفظ المنتج",reset:"إعادة ضبط",actions:"إجراءات",phone:"رقم الهاتف",device:"نوع وموديل الهاتف",problem:"مشكلة الهاتف",repairCost:"تكلفة الصيانة",repairStatus:"الحالة",notes:"ملاحظات",saveRepair:"حفظ",expenseTitle:"اسم المصروف",amount:"المبلغ (IQD)",saveExpense:"تسجيل المصروف",date:"التاريخ",exportCsv:"تصدير المبيعات CSV",allSales:"إجمالي المبيعات",grossProfit:"ربح المبيعات",allExpenses:"إجمالي المصروفات",netProfit:"صافي الربح (تقديري)",recentSales:"أحدث المبيعات",profit:"الربح",shopInfo:"معلومات المتجر",shopName:"اسم المتجر",shopPhone:"هاتف المتجر",shopAddress:"العنوان",saveSettings:"حفظ الإعدادات",dataManagement:"إدارة البيانات",dataWarning:"تُحفظ البيانات على هذا الجهاز داخل المتصفح. حذف البيانات لا يمكن التراجع عنه.",importData:"استيراد نسخة احتياطية",wipe:"حذف جميع البيانات",empty:"لا توجد سجلات",edit:"تعديل",delete:"حذف",stock:"المخزون",status_waiting:"قيد الانتظار",status_working:"قيد العمل",status_done:"مكتمل",status_delivered:"تم التسليم",sold:"مباع",saved:"تم الحفظ",confirmDelete:"هل أنت متأكد من الحذف؟",noStock:"الكمية غير متوفرة",saleDone:"تم تسجيل البيع",discountError:"الخصم أكبر من المجموع",backupDone:"تم تصدير النسخة",importOk:"تم استيراد البيانات",wipeAsk:"هل أنت متأكد؟ سيتم حذف كل البيانات.",noItems:"لا توجد منتجات",print:"طباعة",bill:"فاتورة",shop:"المتجر",thankYou:"شكراً لتسوقكم",repairAdded:"تم تسجيل الصيانة",expenseAdded:"تم تسجيل المصروف",selectProduct:"اختر منتجاً",cash:"نقداً",noSales:"لا توجد مبيعات بعد"},
+en:{subtitle:"Cashier and store management system",backup:"Export backup",dashboard:"Dashboard",cashier:"Cashier / Sales",inventory:"Inventory",repairs:"Repairs",expenses:"Expenses",reports:"Reports",settings:"Settings",todaySales:"Today's sales",salesCount:"Number of sales",todayProfit:"Today's profit",estimated:"Estimated",stockItems:"Stock items",productsCount:"Total products",openRepairs:"Open repairs",waitingJobs:"Unfinished jobs",quickStart:"Quick start",quickText:"Add products first, then record sales in the cashier section.",addProduct:"+ Add product",newSale:"New sale",newRepair:"New repair",iqd:"Iraqi Dinar (IQD)",searchProducts:"Search products...",currentBill:"Current bill",customerName:"Customer name",subtotal:"Subtotal",discount:"Discount (IQD)",total:"Total",completeSale:"Complete sale & print receipt",clear:"Clear",addEditProduct:"Add / edit product",productName:"Product name",category:"Category",buyPrice:"Purchase price",sellPrice:"Selling price",quantity:"Quantity",sku:"Product code",saveProduct:"Save product",reset:"Reset",actions:"Actions",phone:"Phone number",device:"Phone make and model",problem:"Device problem",repairCost:"Repair cost",repairStatus:"Status",notes:"Notes",saveRepair:"Save repair",expenseTitle:"Expense name",amount:"Amount (IQD)",saveExpense:"Save expense",date:"Date",exportCsv:"Export sales CSV",allSales:"Total sales",grossProfit:"Sales profit",allExpenses:"Total expenses",netProfit:"Net profit (estimated)",recentSales:"Recent sales",profit:"Profit",shopInfo:"Store information",shopName:"Store name",shopPhone:"Store phone",shopAddress:"Address",saveSettings:"Save settings",dataManagement:"Data management",dataWarning:"Data is stored in this browser on this device. Deletion cannot be undone.",importData:"Import backup",wipe:"Delete all data",empty:"No records",edit:"Edit",delete:"Delete",stock:"Stock",status_waiting:"Waiting",status_working:"In progress",status_done:"Completed",status_delivered:"Delivered",sold:"Sold",saved:"Saved",confirmDelete:"Are you sure you want to delete this?",noStock:"Not enough stock",saleDone:"Sale recorded",discountError:"Discount cannot exceed subtotal",backupDone:"Backup exported",importOk:"Data imported",wipeAsk:"Are you sure? All data will be deleted.",noItems:"No products yet",print:"Print",bill:"Receipt",shop:"Store",thankYou:"Thank you for your purchase",repairAdded:"Repair recorded",expenseAdded:"Expense recorded",selectProduct:"Select a product",cash:"Cash",noSales:"No sales yet"}
+};
+const $=id=>document.getElementById(id), key="hazharFixPOS_v1";
+let state={products:[],sales:[],repairs:[],expenses:[],settings:{shopName:"HAZHAR FIX",shopPhone:"",shopAddress:""}},cart=[],lang="ku";
+try{state={...state,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
+const t=k=>translations[lang][k]||translations.en[k]||k;
+const money=n=>new Intl.NumberFormat(lang==="en"?"en-US":lang==="ar"?"ar-IQ":"en-US",{maximumFractionDigits:0}).format(Math.round(Number(n)||0))+" IQD";
+const today=()=>new Date().toISOString().slice(0,10);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(key,JSON.stringify(state));renderAll()}
+function emptyRow(cols){return `<tr><td colspan="${cols}" class="empty">${t("empty")}</td></tr>`}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";$("language").value=l;document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));renderAll()}
+$("language").addEventListener("change",e=>setLang(e.target.value));
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="pos")renderProducts()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+function renderDashboard(){
+ const todays=state.sales.filter(s=>s.date.slice(0,10)===today()),sales=todays.reduce((a,s)=>a+s.total,0),profit=todays.reduce((a,s)=>a+s.profit,0);
+ $("today").textContent=new Date().toLocaleDateString(lang==="en"?"en-US":lang==="ar"?"ar-IQ":"ku");
+ $("dSales").textContent=money(sales);$("dProfit").textContent=money(profit);$("dStock").textContent=state.products.reduce((a,p)=>a+(+p.qty||0),0);$("dRepairs").textContent=state.repairs.filter(r=>!["done","delivered"].includes(r.status)).length;
+}
+function renderProducts(){
+ const q=$("productSearch").value.toLowerCase();let arr=state.products.filter(p=>p.name.toLowerCase().includes(q)||String(p.sku||"").toLowerCase().includes(q));
+ $("productGrid").innerHTML=arr.length?arr.map(p=>`<button class="product" data-add="${p.id}" ${p.qty<=0?"disabled":""}><small>${safe(p.category)}</small><b>${safe(p.name)}</b><span class="price">${money(p.sell)}</span><small>${t("stock")}: ${p.qty}</small></button>`).join(""):`<div class="empty">${t("noItems")}</div>`;
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addCart(b.dataset.add));
+}
+$("productSearch").oninput=renderProducts;
+function addCart(id){let p=state.products.find(x=>x.id===id);if(!p)return;let c=cart.find(x=>x.id===id);if((c?.qty||0)>=p.qty){alert(t("noStock"));return}if(c)c.qty++;else cart.push({id:p.id,name:p.name,price:+p.sell,buy:+p.buy,qty:1});renderCart()}
+function renderCart(){
+ $("cart").innerHTML=cart.length?cart.map(c=>`<div class="cart-line"><div><b>${safe(c.name)}</b><div class="muted">${money(c.price)} × ${c.qty}</div></div><div class="qty"><button class="secondary" data-minus="${c.id}">−</button><b>${c.qty}</b><button data-plus="${c.id}">+</button><button class="danger" data-remove="${c.id}">×</button></div></div>`).join(""):`<div class="empty">${t("empty")}</div>`;
+ document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{let c=cart.find(x=>x.id===b.dataset.minus);if(c.qty>1)c.qty--;else cart=cart.filter(x=>x.id!==c.id);renderCart()});
+ document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{let c=cart.find(x=>x.id===b.dataset.plus),p=state.products.find(x=>x.id===c.id);if(c.qty>=p.qty)alert(t("noStock"));else c.qty++;renderCart()});
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.remove);renderCart()});
+ const sub=cart.reduce((a,c)=>a+c.price*c.qty,0),disc=Math.max(0,+$("discount").value||0);$("subtotal").textContent=money(sub);$("grandTotal").textContent=money(Math.max(0,sub-disc));
+}
+$("discount").oninput=renderCart;$("clearCart").onclick=()=>{cart=[];$("discount").value=0;renderCart()};
+$("completeSale").onclick=()=>{
+ if(!cart.length){alert(t("selectProduct"));return}
+ let sub=cart.reduce((a,c)=>a+c.price*c.qty,0),disc=Math.max(0,+$("discount").value||0);if(disc>sub){alert(t("discountError"));return}
+ for(const c of cart){let p=state.products.find(x=>x.id===c.id);if(!p||p.qty<c.qty){alert(t("noStock"));return}}
+ cart.forEach(c=>{let p=state.products.find(x=>x.id===c.id);p.qty-=c.qty});
+ let sale={id:Date.now().toString(),date:new Date().toISOString(),customer:$("saleCustomer").value||"",items:cart.map(c=>({...c})),subtotal:sub,discount:disc,total:sub-disc,profit:cart.reduce((a,c)=>a+(c.price-c.buy)*c.qty,0)-disc};
+ state.sales.unshift(sale);save();printReceipt(sale);cart=[];$("discount").value=0;$("saleCustomer").value="";renderCart();alert(t("saleDone"));
+};
+function printReceipt(s){
+ const shop=state.settings;$("receipt").innerHTML=`<h2>${safe(shop.shopName||"HAZHAR FIX")}</h2><div style="text-align:center">${safe(shop.shopAddress||"")}</div><div style="text-align:center">${safe(shop.shopPhone||"")}</div><hr><div class="rline"><span>${t("bill")} #${s.id.slice(-6)}</span><span>${new Date(s.date).toLocaleString()}</span></div><div>${t("customerName")}: ${safe(s.customer||"-")}</div><table><thead><tr><th>${t("productName")}</th><th>Qty</th><th>${t("total")}</th></tr></thead><tbody>${s.items.map(i=>`<tr><td>${safe(i.name)}</td><td>${i.qty}</td><td>${money(i.price*i.qty)}</td></tr>`).join("")}</tbody></table><div class="rline"><span>${t("subtotal")}</span><b>${money(s.subtotal)}</b></div><div class="rline"><span>${t("discount")}</span><b>${money(s.discount)}</b></div><div class="rline" style="font-size:19px"><b>${t("total")}</b><b>${money(s.total)}</b></div><hr><p style="text-align:center">${t("thankYou")}</p>`;window.print();
+};
+$("productForm").onsubmit=e=>{e.preventDefault();let id=$("pId").value||Date.now().toString(),p={id,name:$("pName").value.trim(),category:$("pCategory").value,buy:+$("pBuy").value,sell:+$("pSell").value,qty:+$("pQty").value,sku:$("pSku").value.trim()};let i=state.products.findIndex(x=>x.id===id);if(i>=0)state.products[i]=p;else state.products.push(p);e.target.reset();$("pId").value="";$("pQty").value=1;save()};
+$("resetProduct").onclick=()=>{$("productForm").reset();$("pId").value="";$("pQty").value=1};
+function renderInventory(){let q=$("inventorySearch").value.toLowerCase(),arr=state.products.filter(p=>p.name.toLowerCase().includes(q));$("inventoryRows").innerHTML=arr.length?arr.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.category)}</td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td>${p.qty}</td><td><button class="secondary" data-editp="${p.id}">${t("edit")}</button> <button class="danger" data-delp="${p.id}">${t("delete")}</button></td></tr>`).join(""):emptyRow(6);
+ document.querySelectorAll("[data-editp]").forEach(b=>b.onclick=()=>{let p=state.products.find(x=>x.id===b.dataset.editp);$("pId").value=p.id;$("pName").value=p.name;$("pCategory").value=p.category;$("pBuy").value=p.buy;$("pSell").value=p.sell;$("pQty").value=p.qty;$("pSku").value=p.sku||"";window.scrollTo({top:0,behavior:"smooth"})});
+ document.querySelectorAll("[data-delp]").forEach(b=>b.onclick=()=>{if(confirm(t("confirmDelete"))){state.products=state.products.filter(p=>p.id!==b.dataset.delp);save()}});
+}
+$("inventorySearch").oninput=renderInventory;
+$("repairForm").onsubmit=e=>{e.preventDefault();state.repairs.unshift({id:Date.now().toString(),customer:$("rCustomer").value,phone:$("rPhone").value,device:$("rDevice").value,problem:$("rProblem").value,cost:+$("rCost").value,status:$("rStatus").value,notes:$("rNotes").value,date:new Date().toISOString()});e.target.reset();save();alert(t("repairAdded"))};
+function renderRepairs(){$("repairRows").innerHTML=state.repairs.length?state.repairs.map(r=>`<tr><td>${safe(r.customer)}<br><small>${safe(r.phone)}</small></td><td>${safe(r.device)}</td><td>${safe(r.problem)}</td><td>${money(r.cost)}</td><td><select data-status="${r.id}"><option value="waiting" ${r.status==="waiting"?"selected":""}>${t("status_waiting")}</option><option value="working" ${r.status==="working"?"selected":""}>${t("status_working")}</option><option value="done" ${r.status==="done"?"selected":""}>${t("status_done")}</option><option value="delivered" ${r.status==="delivered"?"selected":""}>${t("status_delivered")}</option></select></td><td><button class="danger" data-delr="${r.id}">${t("delete")}</button></td></tr>`).join(""):emptyRow(6);
+ document.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{let r=state.repairs.find(x=>x.id===s.dataset.status);r.status=s.value;save()});
+ document.querySelectorAll("[data-delr]").forEach(b=>b.onclick=()=>{if(confirm(t("confirmDelete"))){state.repairs=state.repairs.filter(r=>r.id!==b.dataset.delr);save()}});
+}
+$("expenseForm").onsubmit=e=>{e.preventDefault();state.expenses.unshift({id:Date.now().toString(),title:$("eTitle").value,amount:+$("eAmount").value,note:$("eNote").value,date:new Date().toISOString()});e.target.reset();save();alert(t("expenseAdded"))};
+function renderExpenses(){$("expenseRows").innerHTML=state.expenses.length?state.expenses.map(x=>`<tr><td>${new Date(x.date).toLocaleDateString()}</td><td>${safe(x.title)}</td><td>${money(x.amount)}</td><td><button class="danger" data-dele="${x.id}">${t("delete")}</button></td></tr>`).join(""):emptyRow(4);document.querySelectorAll("[data-dele]").forEach(b=>b.onclick=()=>{if(confirm(t("confirmDelete"))){state.expenses=state.expenses.filter(x=>x.id!==b.dataset.dele);save()}})}
+function renderReports(){let sales=state.sales.reduce((a,s)=>a+s.total,0),profit=state.sales.reduce((a,s)=>a+s.profit,0),exp=state.expenses.reduce((a,x)=>a+x.amount,0);$("allSales").textContent=money(sales);$("grossProfit").textContent=money(profit);$("allExpenses").textContent=money(exp);$("netProfit").textContent=money(profit-exp);$("salesRows").innerHTML=state.sales.length?state.sales.slice(0,60).map(s=>`<tr><td>${new Date(s.date).toLocaleString()}</td><td>${safe(s.customer||"-")}</td><td>${money(s.total)}</td><td>${money(s.profit)}</td></tr>`).join(""):emptyRow(4)}
+function renderAll(){renderDashboard();renderProducts();renderCart();renderInventory();renderRepairs();renderExpenses();renderReports();$("shopName").value=state.settings.shopName||"HAZHAR FIX";$("shopPhone").value=state.settings.shopPhone||"";$("shopAddress").value=state.settings.shopAddress||""}
+$("settingsForm").onsubmit=e=>{e.preventDefault();state.settings={shopName:$("shopName").value,shopPhone:$("shopPhone").value,shopAddress:$("shopAddress").value};save();alert(t("saved"))};
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$("backupBtn").onclick=()=>{download("hazhar-fix-backup.json",JSON.stringify(state,null,2),"application/json");alert(t("backupDone"))};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.products)||!Array.isArray(obj.sales))throw Error();state={...state,...obj};save();alert(t("importOk"))}catch(err){alert("Invalid backup file")}e.target.value=""};
+$("wipeBtn").onclick=()=>{if(confirm(t("wipeAsk"))){state={products:[],sales:[],repairs:[],expenses:[],settings:{shopName:"HAZHAR FIX",shopPhone:"",shopAddress:""}};cart=[];save()}};
+$("exportCsv").onclick=()=>{let rows=[["Date","Customer","Total IQD","Profit IQD"],...state.sales.map(s=>[s.date,s.customer,s.total,s.profit])];let csv="\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");download("hazhar-fix-sales.csv",csv,"text/csv;charset=utf-8")};
+setLang("ku");renderAll();
+</script>
+</body>
+</html>
