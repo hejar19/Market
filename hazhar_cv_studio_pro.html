@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111318">
+<title>HAZHAR CV STUDIO</title>
+<style>
+:root{--gold:#f7c928;--gold2:#e6a900;--ink:#111318;--paper:#f4f4f1;--muted:#777;--line:#deded8}
+*{box-sizing:border-box}
+body{margin:0;background:#e8e9ec;color:#202127;font-family:Tahoma,Arial,sans-serif}
+.topbar{background:linear-gradient(110deg,#101116,#252831);color:#fff;padding:17px clamp(15px,3vw,38px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 5px 22px #0002}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;background:var(--gold);color:#111;display:grid;place-items:center;font-weight:1000;font-size:20px;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}.brand h1{font-size:17px;letter-spacing:1.4px;margin:0}.brand small{display:block;color:#bfc1c8;font-size:10px;margin-top:4px;letter-spacing:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:7px;padding:11px 16px;font: bold 12px Tahoma;cursor:pointer;transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(1.06)}.primary{background:var(--gold);color:#151515}.darkbtn{background:#393d47;color:#fff}.lightbtn{background:#f0f0f0;color:#202127}
+main{max-width:1500px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:22px;align-items:start}
+.editor{background:#fff;border:1px solid #e5e5e5;border-radius:13px;overflow:hidden;box-shadow:0 8px 30px #1719230b}
+.editor-head{padding:18px 20px;background:#fafafa;border-bottom:1px solid #eee}.editor-head h2{margin:0;font-size:17px}.editor-head p{margin:6px 0 0;color:#777;font-size:11px}
+.formbody{padding:17px 20px}.group{margin-bottom:20px}.group-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:bold;color:#202127;margin:0 0 12px}.group-title:before{content:"";width:4px;height:15px;background:var(--gold);border-radius:3px}
+.field{margin-bottom:11px}.field label{display:block;font-size:11px;color:#60616a;font-weight:bold;margin-bottom:5px}
+input,textarea{width:100%;border:1px solid #dedfe3;border-radius:7px;padding:10px 11px;font:12px Tahoma;background:#fcfcfd;color:#222;outline:none}
+input:focus,textarea:focus{border-color:#d4a900;box-shadow:0 0 0 3px #f7c92822}textarea{min-height:70px;resize:vertical;line-height:1.7}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.upload{border:1px dashed #c8c9ce;background:#fafafa;border-radius:8px;padding:11px}
+.help{font-size:10px;color:#85858b;line-height:1.8;margin:8px 0 0}
+.preview-area{min-width:0}.preview-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px;gap:12px}.preview-title h2{font-size:15px;margin:0}.preview-title span{font-size:10px;color:#777}
+.paper-scroll{overflow:auto;padding:5px 5px 22px}
+.cv{width:794px;min-height:1123px;margin:0 auto;background:var(--paper);display:grid;grid-template-columns:245px 1fr;direction:ltr;position:relative;overflow:hidden;box-shadow:0 12px 35px #14161c25;color:#202127}
+.cv:before{content:"";position:absolute;top:0;left:0;width:100%;height:13px;background:var(--gold);z-index:5}
+.sidebar{position:relative;background:linear-gradient(160deg,#ffcf20,#f2b900 70%,#e7a900);padding:250px 25px 42px;direction:ltr;z-index:1}
+.sidebar:before{content:"";position:absolute;left:0;top:13px;width:100%;height:175px;background:#15161b;clip-path:polygon(0 0,100% 0,72% 65%,0 100%)}
+.sidebar:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:100px;background:#17181d;clip-path:polygon(0 100%,0 75%,10% 55%,10% 100%)}
+.photo-frame{position:absolute;z-index:3;top:37px;left:35px;width:170px;height:170px;padding:7px;background:var(--gold);transform:rotate(-4deg);clip-path:polygon(0 0,80% 0,100% 50%,50% 100%,0 50%)}
+.photo{width:100%;height:100%;object-fit:cover;background:#ddd;clip-path:polygon(0 0,80% 0,100% 50%,50% 100%,0 50%)}
+.side-section{position:relative;z-index:2;margin:0 0 34px}.side-section h3{font-size:19px;margin:0 0 13px;font-weight:900;letter-spacing:.3px;color:#151515;text-transform:uppercase}.side-section p,.side-section li{font-size:12px;line-height:1.8;margin:5px 0;overflow-wrap:anywhere}.side-section ul{padding-left:17px;margin:0}.side-section li::marker{color:#17181d}
+.content{position:relative;direction:ltr;padding:77px 48px 65px 43px;background:linear-gradient(135deg,#f8f8f6,#ecece9)}
+.content:after{content:"";position:absolute;right:0;bottom:0;width:175px;height:245px;background:#17181d;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.content:before{content:"";position:absolute;right:0;top:280px;width:45px;height:190px;background:#202127;clip-path:polygon(100% 0,100% 100%,0 75%,0 25%)}
+.nameplate{position:relative;z-index:2;background:#17181d;color:#fff;margin:0 -48px 38px -43px;padding:19px 43px 17px;border-bottom:8px solid var(--gold)}
+.nameplate:after{content:"";position:absolute;right:0;bottom:-8px;width:22px;height:8px;background:#fff}
+.nameplate h1{font-size:30px;line-height:1.2;margin:0 0 5px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;overflow-wrap:anywhere}.nameplate p{font-size:12px;color:#d8d8d8;margin:0;text-transform:uppercase;letter-spacing:1px}
+.cv-section{position:relative;z-index:2;margin:0 0 31px}.cv-section h2{font-size:20px;text-transform:uppercase;margin:0 0 13px;padding-bottom:8px;border-bottom:1px solid #d2d2ce;letter-spacing:.4px}.cv-section>p{font-size:12px;line-height:1.9;color:#666;margin:0;white-space:pre-line}
+.entry{margin:0 0 15px;padding:0 0 0 15px;border-left:3px solid var(--gold)}.entry strong{font-size:13px;text-transform:uppercase}.entry small{display:block;color:#777;margin:4px 0;font-size:10px}.entry p{font-size:11px;line-height:1.7;color:#666;margin:3px 0}
+.social{display:flex;gap:13px;margin-top:30px;position:relative;z-index:2}.social span{width:25px;height:25px;border:1px solid #555;border-radius:50%;display:grid;place-items:center;font:bold 11px Arial;color:#333}
+@media(max-width:900px){main{grid-template-columns:1fr}.paper-scroll{padding-left:0;padding-right:0}.preview-title{padding:0 3px}}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:white}.topbar,.editor,.preview-title{display:none!important}
+ main{display:block;margin:0;padding:0}.paper-scroll{padding:0;overflow:visible}
+ .cv{width:210mm;min-height:297mm;margin:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">H</div><div><h1>HAZHAR CV STUDIO</h1><small>PROFESSIONAL RESUME BUILDER</small></div></div>
+ <div class="actions">
+  <button class="darkbtn" onclick="resetForm()">پاککردنەوەی فۆڕم</button>
+  <button class="primary" onclick="window.print()">چاپکردن / دەرکردنی PDF　↗</button>
+ </div>
+</header>
+<main>
+<section class="editor">
+ <div class="editor-head"><h2>دروستکردنی سیڤی</h2><p>زانیارییەکان بنووسە؛ پێشبینینەکە بە خێرایی نوێ دەبێتەوە.</p></div>
+ <div class="formbody">
+  <div class="group">
+   <h3 class="group-title">وێنە و ناسنامە</h3>
+   <div class="field upload"><label>وێنەی کەسی هەڵبژێرە</label><input id="photoInput" type="file" accept="image/*"></div>
+   <div class="two"><div class="field"><label>ناوی تەواو</label><input id="name" value="Angela SIMONS"></div><div class="field"><label>پیشە / پلە</label><input id="job" value="Product Manager"></div></div>
+   <div class="field"><label>دەربارەی من</label><textarea id="about">Creative and organized professional with strong communication, planning and problem-solving skills.</textarea></div>
+  </div>
+  <div class="group">
+   <h3 class="group-title">زانیاری پەیوەندی</h3>
+   <div class="field"><label>ئیمەیڵ</label><input id="email" value="simons@mail.com"></div>
+   <div class="two"><div class="field"><label>ژمارەی مۆبایل</label><input id="phone" value="123-456-789"></div><div class="field"><label>وێبسایت</label><input id="address" value="simons.com"></div></div>
+  </div>
+  <div class="group">
+   <h3 class="group-title">تواناکان</h3>
+   <div class="field"><label>هەر توانایەک لە هێڵێکی جیاواز</label><textarea id="skills">Product creation
+Business analytics
+Marketing
+Team work</textarea></div>
+  </div>
+  <div class="group">
+   <h3 class="group-title">خوێندن</h3>
+   <div class="field"><label>ناو | ساڵ | وردەکاری — هەر خوێندنێک لە هێڵێکدا</label><textarea id="education">First Business School | 2018 - 2020 | Business Administration
+Second Business School | 2016 - 2018 | Management</textarea></div>
+  </div>
+  <div class="group">
+   <h3 class="group-title">ئەزموونی کار</h3>
+   <div class="field"><label>ناونیشانی کار | ساڵ | وردەکاری — هەر کارێک لە هێڵێکدا</label><textarea id="experience">Product Manager | 2021 - 2025 | Managed product planning and team projects.
+Marketing Assistant | 2018 - 2021 | Supported campaigns and customer research.</textarea></div>
+  </div>
+  <p class="help">تێبینی: بۆ PDF دوگمەی چاپکردن هەڵبژێرە، پاشان لە هەڵبژاردەکانی چاپ «Save as PDF» دیاری بکە.</p>
+ </div>
+</section>
+<section class="preview-area">
+ <div class="preview-title"><h2>پێشبینینی سیڤی</h2><span>A4 · PROFESSIONAL TEMPLATE</span></div>
+ <div class="paper-scroll">
+  <article class="cv" id="cv">
+   <aside class="sidebar">
+    <div class="photo-frame"><img class="photo" id="photoPreview" alt="Profile photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='100%25' height='100%25' fill='%23d9d9d9'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' font-size='20' fill='%23777' font-family='Arial'%3EPHOTO%3C/text%3E%3C/svg%3E"></div>
+    <section class="side-section"><h3>Contacts</h3><p id="outEmail">✉ simons@mail.com</p><p id="outPhone">▣ 123-456-789</p><p id="outAddress">⌂ simons.com</p></section>
+    <section class="side-section"><h3>Skills</h3><ul id="outSkills"></ul></section>
+   </aside>
+   <div class="content">
+    <div class="nameplate"><h1 id="outName">Angela SIMONS</h1><p id="outJob">Product Manager</p></div>
+    <section class="cv-section"><h2>About Me</h2><p id="outAbout"></p></section>
+    <section class="cv-section"><h2>Education</h2><div id="outEducation"></div></section>
+    <section class="cv-section"><h2>Experience</h2><div id="outExperience"></div></section>
+    <div class="social"><span>in</span><span>f</span><span>◎</span></div>
+   </div>
+  </article>
+ </div>
+</section>
+</main>
+<script>
+const ids=['name','job','about','email','phone','address','skills','education','experience'];
+function val(id){return document.getElementById(id).value.trim()}
+function lines(id){return val(id).split('\n').map(x=>x.trim()).filter(Boolean)}
+function render(){
+ document.getElementById('outName').textContent=val('name')||'YOUR NAME';
+ document.getElementById('outJob').textContent=val('job');
+ document.getElementById('outAbout').textContent=val('about');
+ document.getElementById('outEmail').textContent='✉ '+val('email');
+ document.getElementById('outPhone').textContent='▣ '+val('phone');
+ document.getElementById('outAddress').textContent='⌂ '+val('address');
+ const skillList=document.getElementById('outSkills');skillList.replaceChildren();
+ lines('skills').forEach(s=>{const li=document.createElement('li');li.textContent=s;skillList.appendChild(li)});
+ [['education','outEducation'],['experience','outExperience']].forEach(([id,targetId])=>{
+  const target=document.getElementById(targetId);target.replaceChildren();
+  lines(id).forEach(line=>{const parts=line.split('|').map(x=>x.trim());const div=document.createElement('div');div.className='entry';
+   const strong=document.createElement('strong');strong.textContent=parts[0]||'';div.appendChild(strong);
+   if(parts[1]){const small=document.createElement('small');small.textContent=parts[1];div.appendChild(small)}
+   if(parts[2]){const p=document.createElement('p');p.textContent=parts[2];div.appendChild(p)}
+   target.appendChild(div);
+  });
+ });
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(f){const reader=new FileReader();reader.onload=()=>document.getElementById('photoPreview').src=reader.result;reader.readAsDataURL(f)}});
+function resetForm(){if(confirm('دڵنیایت دەتەوێت هەموو زانیارییەکان پاک بکەیتەوە؟')){ids.forEach(id=>document.getElementById(id).value='');document.getElementById('photoInput').value='';document.getElementById('photoPreview').src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23d9d9d9%22/%3E%3Ctext x=%2250%25%22 y=%2252%25%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23777%22%3EPHOTO%3C/text%3E%3C/svg%3E';render()}}
+render();
+</script>
+</body>
+</html>
