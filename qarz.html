@@ -5,6 +5,11 @@
 <title>قەرز</title>
 <meta name="claude:search" content="ئەپەکێ تۆمارکرنا قەرزان ب کوردیا بادینی. تو دشێی قەرزێن دایی و ڤەگرتی تۆمار بکەی، پارە ڤەدان ببینی، ڕاپۆرت و قەرزێن دواکەفتی ببینی. ڕەنگێ سەوزێ کاڵ و کارتێن گۆشەخڕ هەنە، و دۆخێ تاریکی هەیە. وەک ئەپێن دەفتەرا قەرزان یان debt tracker.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="قەرز">
+<meta name="theme-color" content="#f0f1e4">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f0f1e4;--card:#fff;--ink:#1f2218;--mute:#8a8c7c;--lime:#e4f56a;--soft:#d4d6b4;--line:#e3e5d3;--red:#e5484d;--green:#3aa655;--onlime:#1f2218;
@@ -214,6 +219,7 @@ else{if(v!==L.first){L.v='';L.first='';L.mode='set1';L.title='ڕەقەمەکێ �
 pinSet(v);lockHide();draw()}}
 function pinTgl(){pinGet()?showLock('off','ڕەقەمێ نهێنی بنڤێسە ژ بۆ ڤەمرادنێ'):showLock('set1','ڕەقەمەکێ ٤ ژمارەیی دانێ')}
 document.body.insertAdjacentHTML('beforeend','<div class="lock" id="lock"></div>');
+try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#e4f56a';x.fillRect(0,0,180,180);x.fillStyle='#1f2218';x.font='800 64px Tahoma,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('قەرز',90,95);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}
 load();theme();draw();
 if(pinGet())showLock('unlock','ڕەقەمێ نهێنی بنڤێسە');
 </script>
