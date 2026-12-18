@@ -1,227 +1,169 @@
-<!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<!doctype html>
+<html lang="ku" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>قەرز</title>
-<meta name="claude:search" content="ئەپەکێ تۆمارکرنا قەرزان ب کوردیا بادینی. تو دشێی قەرزێن دایی و ڤەگرتی تۆمار بکەی، پارە ڤەدان ببینی، ڕاپۆرت و قەرزێن دواکەفتی ببینی. ڕەنگێ سەوزێ کاڵ و کارتێن گۆشەخڕ هەنە، و دۆخێ تاریکی هەیە. وەک ئەپێن دەفتەرا قەرزان یان debt tracker.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="قەرز">
-<meta name="theme-color" content="#f0f1e4">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>قەرزین من | My Debt Manager</title>
 <style>
-:root{--bg:#f0f1e4;--card:#fff;--ink:#1f2218;--mute:#8a8c7c;--lime:#e4f56a;--soft:#d4d6b4;--line:#e3e5d3;--red:#e5484d;--green:#3aa655;--onlime:#1f2218;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16180f;--card:#22251a;--ink:#f0f1e4;--mute:#9a9d88;--lime:#d6ec4c;--soft:#2e3224;--line:#33372a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16180f;--card:#22251a;--ink:#f0f1e4;--mute:#9a9d88;--lime:#d6ec4c;--soft:#2e3224;--line:#33372a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,system-ui,sans-serif;min-height:100vh}
-#app{max-width:520px;margin:0 auto;padding:16px 16px 130px}
-button,input,select{font:inherit;color:inherit}
-button{border:0;background:none;cursor:pointer}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.logo{width:48px;height:48px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:800;color:var(--onlime);font-size:15px}
-.ib{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px}
-.seg{display:flex;background:var(--card);border-radius:28px;padding:5px;gap:4px;margin-bottom:12px}
-.seg button{flex:1;padding:12px 6px;border-radius:24px;font-weight:600;color:var(--mute)}
-.seg button.on{background:var(--lime);color:var(--onlime);font-weight:800}
-.bal{background:var(--soft);border-radius:32px;padding:16px 18px 26px;margin-bottom:14px}
-.bal .cur{display:flex;gap:4px;background:rgba(0,0,0,.08);border-radius:22px;padding:4px;width:fit-content;margin:0 auto 14px}
-.bal .cur button{padding:8px 14px;border-radius:18px;font-size:14px;color:var(--mute)}
-.bal .cur button.on{background:var(--ink);color:var(--bg);font-weight:600}
-.num{text-align:center;font-size:52px;font-weight:300;direction:ltr}
-.num i{font-size:20px;font-style:normal;font-weight:600;margin-inline-start:8px}
-.eye{font-size:20px;padding:4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.cd{background:var(--card);border-radius:30px;padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-align:start;position:relative}
-.cd .ic{width:48px;height:48px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:21px}
-.cd b{font-size:16px}.cd small{color:var(--mute);display:block;margin-top:2px}
-.cd .bd{position:absolute;top:14px;inset-inline-end:14px;background:var(--red);color:#fff;border-radius:12px;padding:1px 9px;font-size:13px}
-.cta{width:100%;background:var(--lime);color:var(--onlime);border-radius:30px;padding:16px;font-weight:800;font-size:17px}
-.h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.h h2{margin:0;font-size:20px}
-.it{background:var(--card);border-radius:22px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
-.it small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.am{font-weight:800;direction:ltr;white-space:nowrap}.am i{font-style:normal;font-size:12px;color:var(--mute)}
-.red{color:var(--red)!important}.gr{color:var(--green)}
-.empty{text-align:center;color:var(--mute);padding:50px 0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
-.chips button{background:var(--card);border-radius:20px;padding:10px 16px;white-space:nowrap;color:var(--mute)}
-.chips button.on{background:var(--lime);color:var(--onlime);font-weight:600}
-.search{width:100%;padding:14px 18px;border-radius:28px;border:1.5px solid var(--line);background:transparent;margin-bottom:10px}
-.nav{position:fixed;bottom:0;inset-inline:0;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
-.pill{max-width:488px;margin:0 auto;background:var(--card);border-radius:44px;display:flex;justify-content:space-around;align-items:center;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);pointer-events:auto}
-.pill button{padding:10px 18px;border-radius:30px;color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px}
-.pill button.on{background:var(--soft);color:var(--ink);font-weight:800}
-.pill .hm{background:var(--lime);width:68px;height:68px;border-radius:50%;min-width:0;padding:0;font-size:28px;color:var(--onlime)}
-.pill span{font-size:20px}
-.set{background:var(--card);border-radius:28px;margin-bottom:16px;overflow:hidden}
-.set>div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);cursor:pointer}
-.set>div:last-child{border:0}.set b{display:block}.set small{color:var(--mute)}.set .g{flex:1}
-.lbl{color:var(--mute);margin:6px 8px 8px}
-.tg{width:52px;height:30px;border-radius:15px;background:var(--soft);position:relative;transition:.2s;flex:none}
-.tg:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
-.tg.on{background:var(--green)}.tg.on:after{inset-inline-start:25px}
-.dng{display:block;margin:20px auto;color:var(--red);font-weight:600;padding:12px}
-.prof{background:var(--card);border-radius:30px;padding:18px;margin-bottom:14px;display:flex;gap:14px;align-items:center}
-.prof .logo{width:60px;height:60px;font-size:20px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:20}
-.ov.on{display:flex}
-.sh{background:var(--bg);width:100%;max-width:520px;margin:0 auto;border-radius:32px 32px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
-.sh h3{margin:0 0 14px;font-size:20px}
-.f{display:block;margin-bottom:12px}.f span{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
-.f input,.f select{width:100%;padding:13px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--card)}
-.row{display:flex;gap:10px}.row .f{flex:1}
-.bars{margin:8px 0 14px}.bar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin:4px 0 10px}.bar div{height:100%;background:var(--lime)}
-.pg{height:6px;background:var(--soft);border-radius:3px;margin:10px 0;overflow:hidden}.pg div{height:100%;background:var(--green)}
-.two{display:flex;gap:10px;margin-top:10px}.two button{flex:1;padding:14px;border-radius:24px;background:var(--card);font-weight:600}
-.two .d{color:var(--red)}
-.lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-.dots{display:flex;gap:14px;margin:6px 0}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.dots i.on{background:var(--ink)}
-.kp{display:grid;grid-template-columns:repeat(3,76px);gap:14px;direction:ltr}.kp button{height:76px;border-radius:50%;background:var(--card);font-size:26px;font-weight:600}
-#stmt{display:none}
-@media print{body>*:not(#stmt){display:none!important}body{background:#fff}#stmt{display:block!important;color:#000;background:#fff;padding:20px}#stmt table{width:100%;border-collapse:collapse;margin:10px 0}#stmt th,#stmt td{border:1px solid #999;padding:6px 10px;text-align:start}#stmt h1{margin:0 0 6px}}
+:root{--bg:#071b1b;--panel:#102e2c;--panel2:#17413c;--line:#285a50;--text:#f1fff9;--muted:#a7c9bc;--blue:#42d6b0;--cyan:#8af0d5;--green:#42c995;--red:#ff7582;--gold:#f2c66d;--shadow:0 16px 40px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#18564b 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;background:var(--blue);color:#041426;font-weight:750}button.secondary{background:#235047;color:var(--text);border:1px solid var(--line)}button.danger{background:#552532;color:#ffdce0;border:1px solid #8d3b4b}button.good{background:#17684f;color:#d7fff0}button.small{padding:6px 9px;font-size:12px}
+header{padding:22px clamp(14px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff16;background:#071b1bcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#2dbd98,#b3f6df);display:grid;place-items:center;color:#031426;font-weight:950;font-size:20px;box-shadow:0 8px 24px #2dbd9855}.brand h1{margin:0;font-size:18px;letter-spacing:.7px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}select,input,textarea{background:#0a2423;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;outline:none;width:100%}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #42d6b020}
+main{max-width:1450px;margin:auto;padding:24px clamp(12px,3vw,34px) 50px}.notice{padding:11px 14px;border:1px solid #28628c;background:#103c35;color:#d5fff0;border-radius:12px;margin-bottom:18px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat,.panel{background:linear-gradient(145deg,#122641,#0d1d33);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:clamp(19px,2.5vw,27px);margin-top:8px;overflow-wrap:anywhere}.stat .hint{font-size:11px;color:var(--muted);margin-top:4px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}.tab{white-space:nowrap;background:#173d37;color:#d7eee6;border:1px solid var(--line)}.tab.active{background:var(--blue);color:#031426;border-color:var(--blue)}
+.panel{padding:18px;margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted)}.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}.toolbar>*{flex:1;min-width:150px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:11px 12px;text-align:start;border-bottom:1px solid #263d5d;font-size:13px}th{color:#b4d6c9;background:#0b2523;font-size:12px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:#1b5147;color:#c7ffeb}.pill.green{background:#124738;color:#9cf0d0}.pill.red{background:#4b2530;color:#ffbdc6}.pill.gold{background:#493b1c;color:#ffe09b}
+.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:25px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.footer{text-align:center;color:#7086a2;font-size:11px;padding:15px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#dff7ff;color:#06213b;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:20;font-weight:700;max-width:90%;display:none}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:540px){header{align-items:flex-start;flex-direction:column}.header-actions{width:100%}.header-actions>*{flex:1}.grid{grid-template-columns:1fr}.stat{padding:13px}.panel{padding:13px}main{padding-top:15px}}
+@media print{body{background:white;color:#111}.no-print,header,.tabs,.notice,.footer{display:none!important}main{padding:0;max-width:none}.panel,.stat{box-shadow:none;background:white;color:#111;border:1px solid #bbb}.muted,.stat .label{color:#555}table{min-width:0}th{background:#eee;color:#111}th,td{color:#111;border-color:#ccc}}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div class="nav"><div class="pill" id="nav"></div></div>
-<div class="ov" id="ov" onclick="if(event.target===this)closeSh()"><div class="sh" id="sh"></div></div>
+<header>
+ <div class="brand"><div class="logo">ق</div><div><h1>قەرزین من</h1><p>MY DEBT MANAGER · بەڕێوەبردنی قەرز</p></div></div>
+ <div class="header-actions no-print">
+  <select id="language" aria-label="Language"><option value="ku">کوردی</option><option value="ar">العربية</option><option value="en">English</option></select>
+  <button class="secondary" id="exportBtn">Backup</button>
+  <button class="secondary" id="importBtn">Restore</button>
+  <input id="importFile" type="file" accept="application/json" class="hidden">
+ </div>
+</header>
+<main>
+ <div class="notice" id="privacyNotice">زانیارییەکان تەنها لەسەر ئەم ئامێرە و لە ناو وێبگەڕەکەتدا هەڵدەگیرێن. بەردەوام Backup وەربگرە.</div>
+ <section class="stats">
+  <div class="stat"><div class="label" data-i18n="receivable">قەرزی لای من</div><strong id="receivableIQD">0 د.ع</strong><div class="hint" id="receivableUSD">0 USD</div></div>
+  <div class="stat"><div class="label" data-i18n="payable">قەرزی من</div><strong id="payableIQD">0 د.ع</strong><div class="hint" id="payableUSD">0 USD</div></div>
+  <div class="stat"><div class="label" data-i18n="received">پارەی وەرگیراو</div><strong id="receivedTotal">0</strong><div class="hint" data-i18n="payments">کۆی پارەدانەکان</div></div>
+  <div class="stat"><div class="label" data-i18n="people">کۆی کەسەکان</div><strong id="peopleTotal">0</strong><div class="hint" data-i18n="registered">کەسی تۆمارکراو</div></div>
+ </section>
+ <nav class="tabs no-print">
+  <button class="tab active" data-tab="dashboard" data-i18n="dashboard">پوختە</button>
+  <button class="tab" data-tab="add" data-i18n="addDebt">زیادکردنی قەرز</button>
+  <button class="tab" data-tab="people" data-i18n="peopleTab">کەسەکان</button>
+  <button class="tab" data-tab="transactions" data-i18n="transactions">مامەڵەکان</button>
+  <button class="tab" data-tab="reports" data-i18n="reports">ڕاپۆرت</button>
+ </nav>
+ <section id="dashboard" class="page">
+  <div class="panel"><h2 data-i18n="recent">دوایین مامەڵەکان</h2><div class="table-wrap"><table><thead><tr><th data-i18n="date">بەروار</th><th data-i18n="person">کەس</th><th data-i18n="type">جۆر</th><th data-i18n="amount">بڕ</th><th data-i18n="remaining">ماوە</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+ </section>
+ <section id="add" class="page hidden">
+  <div class="two">
+   <div class="panel"><h2 data-i18n="recordDebt">تۆمارکردنی قەرز</h2>
+    <form id="debtForm">
+     <div class="grid">
+      <div class="field"><label data-i18n="personName">ناوی کەس</label><input id="debtPerson" required maxlength="80" placeholder="ناوی تەواو"></div>
+      <div class="field"><label data-i18n="phone">ژمارەی مۆبایل</label><input id="debtPhone" maxlength="30" inputmode="tel"></div>
+      <div class="field"><label data-i18n="debtDirection">جۆری قەرز</label><select id="debtType"><option value="receivable">قەرزی لای منە (ئەو قەرزارە)</option><option value="payable">من قەرزارم</option></select></div>
+      <div class="field"><label data-i18n="currency">دراو</label><select id="debtCurrency"><option value="IQD">IQD – دینار</option><option value="USD">USD – دۆلار</option></select></div>
+      <div class="field"><label data-i18n="amount">بڕی قەرز</label><input id="debtAmount" type="number" min="0.01" step="0.01" required></div>
+      <div class="field"><label data-i18n="date">بەروار</label><input id="debtDate" type="date" required></div>
+      <div class="field"><label data-i18n="dueDate">بەرواری دانەوە</label><input id="debtDue" type="date"></div>
+      <div class="field full"><label data-i18n="note">تێبینی</label><textarea id="debtNote" rows="2" maxlength="300"></textarea></div>
+     </div><div class="actions"><button type="submit" data-i18n="saveDebt">تۆمارکردنی قەرز</button></div>
+    </form>
+   </div>
+   <div class="panel"><h2 data-i18n="paymentTitle">تۆمارکردنی پارەدان</h2>
+    <form id="paymentForm"><div class="grid">
+     <div class="field full"><label data-i18n="selectDebt">قەرز هەڵبژێرە</label><select id="paymentDebt" required></select></div>
+     <div class="field"><label data-i18n="paymentAmount">بڕی پارەدان</label><input id="paymentAmount" type="number" min="0.01" step="0.01" required></div>
+     <div class="field"><label data-i18n="date">بەروار</label><input id="paymentDate" type="date" required></div>
+     <div class="field full"><label data-i18n="note">تێبینی</label><input id="paymentNote" maxlength="200"></div>
+    </div><div class="actions"><button type="submit" class="good" data-i18n="savePayment">تۆمارکردنی پارەدان</button></div></form>
+    <p class="muted" style="font-size:12px" data-i18n="paymentHelp">پارەدان لە بڕی ماوەی قەرز کەم دەکرێتەوە.</p>
+   </div>
+  </div>
+ </section>
+ <section id="people" class="page hidden">
+  <div class="panel"><h2 data-i18n="peopleTab">کەسەکان</h2><div class="toolbar"><input id="peopleSearch" data-placeholder="searchPeople" placeholder="گەڕان بە ناو یان ژمارە..."></div><div class="table-wrap"><table><thead><tr><th data-i18n="person">کەس</th><th data-i18n="phone">مۆبایل</th><th data-i18n="debtsCount">ژمارەی قەرز</th><th data-i18n="balance">باڵانس</th></tr></thead><tbody id="peopleRows"></tbody></table></div></div>
+ </section>
+ <section id="transactions" class="page hidden">
+  <div class="panel"><h2 data-i18n="transactions">مامەڵەکان</h2><div class="toolbar"><input id="transactionSearch" data-placeholder="searchTransactions" placeholder="گەڕان بە ناو..."><select id="typeFilter"><option value="all">هەموو جۆرەکان</option><option value="receivable">قەرزی لای من</option><option value="payable">قەرزی من</option></select><select id="statusFilter"><option value="all">هەموو</option><option value="open">ماوەی هەیە</option><option value="paid">تەواو دراوە</option></select></div><div class="table-wrap"><table><thead><tr><th data-i18n="date">بەروار</th><th data-i18n="person">کەس</th><th data-i18n="type">جۆر</th><th data-i18n="amount">قەرزی سەرەتا</th><th data-i18n="paid">دراو</th><th data-i18n="remaining">ماوە</th><th data-i18n="status">دۆخ</th><th class="no-print" data-i18n="actions">کردارەکان</th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
+ </section>
+ <section id="reports" class="page hidden">
+  <div class="panel"><h2 data-i18n="reports">ڕاپۆرت</h2><div class="grid">
+   <div class="stat"><div class="label" data-i18n="openReceivable">قەرزی ماوە لای من</div><strong id="reportRec">0</strong></div>
+   <div class="stat"><div class="label" data-i18n="openPayable">قەرزی ماوەی من</div><strong id="reportPay">0</strong></div>
+   <div class="stat"><div class="label" data-i18n="totalDebts">کۆی قەرزەکان</div><strong id="reportCount">0</strong></div>
+   <div class="stat"><div class="label" data-i18n="overdue">قەرزی دواخراو</div><strong id="reportOverdue">0</strong></div>
+  </div><div class="actions no-print"><button onclick="window.print()" data-i18n="printReport">چاپکردنی ڕاپۆرت</button></div></div>
+ </section>
+ <div class="footer">قەرزین من · MY DEBT MANAGER · Offline local app</div>
+</main>
+<div id="toast" class="toast"></div>
 <script>
-const CUR={IQD:'دینار',USD:'دۆلار',EUR:'یۆرۆ',GBP:'پاوەن'};
-const today=new Date().toISOString().slice(0,10);
-let S={debts:[],cur:'IQD',tab:'owed',hide:false,view:'home',list:null,per:'all',flt:'all',q:'',rem:true,dark:false,arm:null};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Math.round(n).toLocaleString('en-US');
-function load(){try{const r=localStorage.getItem('qarz');if(r){const o=JSON.parse(r);S.debts=o.debts||[];S.dark=!!o.dark;S.rem=o.rem!==false}}catch(e){}}
-function save(){try{localStorage.setItem('qarz',JSON.stringify({debts:S.debts,dark:S.dark,rem:S.rem}))}catch(e){}}
-function theme(){document.documentElement.dataset.theme=S.dark?'dark':'light'}
-const rem=d=>d.amt-d.paid;
-const late=d=>rem(d)>0&&d.due&&d.due<today;
-const sum=(t,c)=>S.debts.filter(d=>d.type===t&&d.cur===c).reduce((a,d)=>a+rem(d),0);
-function items(l){return l.length?l.map(d=>`<div class="it" onclick="det('${d.id}')"><div><b>${esc(d.name)}</b><small class="${late(d)?'red':''}">${late(d)?'دواکەفتی · ':''}${d.due?esc(d.due):(esc(d.note)||'بێ وادە')}</small></div><div class="am ${rem(d)<=0?'gr':''}">${rem(d)<=0?'دایە ڤە ✓':fmt(rem(d))+' <i>'+d.cur+'</i>'}</div></div>`).join(''):'<p class="empty">هێشتا چ قەرز نینن</p>'}
-function home(){
-const t=S.tab,v=sum(t,S.cur),lateN=S.debts.filter(late).length;
-return `<div class="top"><div class="logo">قەرز</div><div style="display:flex;gap:8px"><button class="ib" onclick="tglDark()">${S.dark?'☀️':'🌙'}</button></div></div>
-<div class="seg"><button class="${t==='owe'?'on':''}" onclick="S.tab='owe';draw()">ئەز قەرزارم</button><button class="${t==='owed'?'on':''}" onclick="S.tab='owed';draw()">ئەوێن قەرزارێ منن</button></div>
-<div class="bal"><div style="display:flex;align-items:center;justify-content:space-between"><div class="cur">${Object.keys(CUR).map(c=>`<button class="${S.cur===c?'on':''}" onclick="S.cur='${c}';draw()">${CUR[c]}</button>`).join('')}</div><button class="eye" onclick="S.hide=!S.hide;draw()">${S.hide?'🙈':'👁'}</button></div>
-<div class="num">${S.hide?'•••':fmt(v)}<i>${S.cur}</i></div></div>
-<div class="grid">
-<button class="cd" onclick="openList('owed')"><div class="ic">👥</div><div><b>کێ قەرزارە ل من</b><small>${S.debts.filter(d=>d.type==='owed'&&rem(d)>0).length} کەس</small></div></button>
-<button class="cd" onclick="openList('owe')"><div class="ic">🙋</div><div><b>ئەز قەرزارێ کێمە</b><small>${S.debts.filter(d=>d.type==='owe'&&rem(d)>0).length} کەس</small></div></button>
-<button class="cd" onclick="openList('report')"><div class="ic">📊</div><div><b>ڕاپۆرت</b><small>کورتەیا هەمیێ</small></div></button>
-<button class="cd" onclick="openList('late')">${lateN?`<span class="bd">${lateN}</span>`:''}<div class="ic">⏰</div><div><b>قەرزێن دواکەفتی</b><small>وادە ب دووماهی هاتی</small></div></button></div>
-<button class="cta" onclick="add()">+ قەرزەکا نوی تۆمار بکە</button>`}
-function openList(m){S.list=m;S.view='list';draw()}
-function listV(){
-const m=S.list,T={owed:'کێ قەرزارە ل من',owe:'ئەز قەرزارێ کێمە',late:'قەرزێن دواکەفتی',report:'ڕاپۆرت'}[m];
-let b;
-if(m==='report'){
-b=Object.keys(CUR).map(c=>{const a=sum('owed',c),o=sum('owe',c),mx=Math.max(a,o,1);return `<div class="it" style="display:block;cursor:default"><b>${CUR[c]} (${c})</b><div class="bars"><small>ئەوێن قەرزارێ منن: ${fmt(a)}</small><div class="bar"><div style="width:${a/mx*100}%"></div></div><small>ئەز قەرزارم: ${fmt(o)}</small><div class="bar"><div style="width:${o/mx*100}%;background:var(--red)"></div></div><small>ئاکام: <b class="${a-o>=0?'gr':'red'}" dir="ltr">${fmt(a-o)}</b></small></div></div>`}).join('')+`<p class="empty" style="padding:10px">کۆما قەرزان: ${S.debts.length} · ڤەدایی: ${S.debts.filter(d=>rem(d)<=0).length}</p>`}
-else{const l=S.debts.filter(d=>m==='late'?late(d):d.type===m).sort((a,b)=>(rem(a)<=0)-(rem(b)<=0));b=items(l)}
-return `<div class="h"><button class="ib" onclick="S.view='home';draw()">→</button><h2>${T}</h2></div>${b}`}
-function evs(){
-const e=[];S.debts.forEach(d=>(d.log||[]).forEach(l=>e.push({d,t:l.t,a:l.a,k:l.k})));
-return e.sort((a,b)=>b.t-a.t)}
-function hist(){
-const now=new Date().toISOString(),P={day:10,month:7,year:4};
-let e=evs().filter(x=>{const k=x.k==='pay'?'pay':(x.d.type==='owed'?'lent':'borr');if(S.flt!=='all'&&S.flt!==k)return false;
-const iso=new Date(x.t).toISOString();if(S.per!=='all'&&iso.slice(0,P[S.per])!==now.slice(0,P[S.per]))return false;
-return !S.q||x.d.name.includes(S.q)});
-const F=[['all','هەمی'],['lent','قەرز دایی'],['borr','قەرز ڤەگرتی'],['pay','پارە ڤەدان']],Pe=[['all','هەمی'],['day','ئەڤرو'],['month','ڤی هەیڤێ'],['year','ڤێ سالێ']];
-const txt=x=>x.k==='pay'?(x.d.type==='owed'?`${esc(x.d.name)} پارە دایە ڤە`:`من پارە دایە ڤە ب ${esc(x.d.name)}`):(x.d.type==='owed'?`قەرزەک دا ب ${esc(x.d.name)}`:`قەرزەک ڤەگرت ژ ${esc(x.d.name)}`);
-return `<h2 style="text-align:center;margin:8px 0 14px">مێژوو</h2>
-<input class="search" placeholder="گەڕیان..." value="${esc(S.q)}" oninput="S.q=this.value;draw(1)">
-<div class="chips">${Pe.map(p=>`<button class="${S.per===p[0]?'on':''}" onclick="S.per='${p[0]}';draw()">${p[1]}</button>`).join('')}</div>
-<div class="chips">${F.map(p=>`<button class="${S.flt===p[0]?'on':''}" onclick="S.flt='${p[0]}';draw()">${p[1]}</button>`).join('')}</div>
-${e.length?e.map(x=>`<div class="it" onclick="det('${x.d.id}')"><div><b>${txt(x)}</b><small>${new Date(x.t).toLocaleDateString('en-GB')}</small></div><div class="am ${x.k==='pay'?'gr':''}">${fmt(x.a)} <i>${x.d.cur}</i></div></div>`).join(''):'<p class="empty">چ مامەڵە نەهاتنە دیتن</p>'}`}
-function acct(){
-const row=(i,t,s,x,f)=>`<div onclick="${f||''}"><span style="font-size:22px">${i}</span><div class="g"><b>${t}</b><small>${s}</small></div>${x||''}</div>`;
-return `<div class="prof"><div class="logo">من</div><div><b style="font-size:18px">هەژمارا من</b><small style="color:var(--mute)">داتا د ناڤ وی ئامیرێ تەدا دهێنە هەلگرتن</small></div></div>
-<div class="lbl">ڕێکخستن</div><div class="set">
-${row('🌐','زمانێ ئەپێ','کوردی بادینی','','')}
-${row('💵','دراوەکان','4 جۆر','','')}
-${row('🔒','ڕەقەمێ نهێنی','دەمێ ئەپ ڤەدکەی دهێتە خواستن','<div class="tg '+(pinGet()?'on':'')+'"></div>','pinTgl()')}
-${row('🌙','دۆخێ تاریکی','','<div class="tg '+(S.dark?'on':'')+'"></div>','tglDark()')}</div>
-<div class="lbl">ئاگەهدارکرن</div><div class="set">
-${row('🔔','ئاگەهدارییا وادەیا قەرزی','دەمێ وادە نێزیک ببیت','<div class="tg '+(S.rem?'on':'')+'"></div>','S.rem=!S.rem;save();draw()')}</div>
-<div class="lbl">هاریکاری</div><div class="set">
-${row('❓','پرسیارێن زێدە','','','info(1)')}
-${row('ℹ️','دەربارەی ئەپێ','','','info(2)')}</div>
-<button class="dng" onclick="wipe()">${S.arm==='w'?'دڵنیایی؟ دووبارە لێبدە ژ بۆ سڕینێ':'🗑 سڕینەڤەیا هەژمارێ'}</button>`}
-function draw(keep){
-const v=S.view,a=$('#app');
-if(keep){const el=$('.search');const pos=el?el.selectionStart:0;a.innerHTML=hist();const n=$('.search');n.focus();n.setSelectionRange(pos,pos)}
-else a.innerHTML=v==='home'?home():v==='list'?listV():v==='hist'?hist():acct();
-const n=(k,i,t)=>`<button class="${v===k||(k==='home'&&v==='list')?'on':''}" onclick="S.view='${k}';draw()"><span>${i}</span>${t}</button>`;
-$('#nav').innerHTML=n('hist','🕘','مێژوو')+`<button class="hm" onclick="S.view='home';draw()">⌂</button>`+n('acct','👤','هەژمارا من');
-if(v==='home'){$('#nav .hm').classList.add('on')}
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+let debts=JSON.parse(localStorage.getItem('hf_debts_v1')||'[]');
+let payments=JSON.parse(localStorage.getItem('hf_payments_v1')||'[]');
+let language=localStorage.getItem('hf_lang')||'ku';
+const words={
+ ku:{receivable:'قەرزی لای من',payable:'قەرزی من',received:'پارەی وەرگیراو',payments:'کۆی پارەدانەکان',people:'کۆی کەسەکان',registered:'کەسی تۆمارکراو',dashboard:'پوختە',addDebt:'زیادکردنی قەرز',peopleTab:'کەسەکان',transactions:'مامەڵەکان',reports:'ڕاپۆرت',recent:'دوایین مامەڵەکان',date:'بەروار',person:'کەس',type:'جۆر',amount:'بڕ',remaining:'ماوە',recordDebt:'تۆمارکردنی قەرز',personName:'ناوی کەس',phone:'ژمارەی مۆبایل',debtDirection:'جۆری قەرز',currency:'دراو',dueDate:'بەرواری دانەوە',note:'تێبینی',saveDebt:'تۆمارکردنی قەرز',paymentTitle:'تۆمارکردنی پارەدان',selectDebt:'قەرز هەڵبژێرە',paymentAmount:'بڕی پارەدان',savePayment:'تۆمارکردنی پارەدان',paymentHelp:'پارەدان لە بڕی ماوەی قەرز کەم دەکرێتەوە.',searchPeople:'گەڕان بە ناو یان ژمارە...',debtsCount:'ژمارەی قەرز',balance:'باڵانس',searchTransactions:'گەڕان بە ناو...',paid:'دراو',status:'دۆخ',actions:'کردارەکان',openReceivable:'قەرزی ماوە لای من',openPayable:'قەرزی ماوەی من',totalDebts:'کۆی قەرزەکان',overdue:'قەرزی دواخراو',printReport:'چاپکردنی ڕاپۆرت',all:'هەموو',open:'ماوەی هەیە',closed:'تەواو دراوە',debtIn:'قەرزی لای من',debtOut:'قەرزی من',noData:'هیچ داتایەک نییە',saved:'بە سەرکەوتوویی تۆمارکرا',badPayment:'بڕی پارەدان نابێت لە ماوە زیاتر بێت',confirmDelete:'دڵنیایت لە سڕینەوەی ئەم قەرزە؟',delete:'سڕینەوە',receipt:'پسووڵە',backupDone:'Backup بە سەرکەوتوویی داگیرا',restoreDone:'داتاکان گەڕێنرانەوە',invalidFile:'فایلی Backup دروست نییە',overdueTag:'دواخراو',due:'کاتی دانەوە',principal:'سەرەتا'},
+ ar:{receivable:'ديون لي',payable:'ديون عليّ',received:'المبالغ المستلمة',payments:'إجمالي الدفعات',people:'عدد الأشخاص',registered:'أشخاص مسجلون',dashboard:'الملخص',addDebt:'إضافة دين',peopleTab:'الأشخاص',transactions:'المعاملات',reports:'التقارير',recent:'أحدث المعاملات',date:'التاريخ',person:'الشخص',type:'النوع',amount:'المبلغ',remaining:'المتبقي',recordDebt:'تسجيل دين',personName:'اسم الشخص',phone:'رقم الهاتف',debtDirection:'نوع الدين',currency:'العملة',dueDate:'تاريخ الاستحقاق',note:'ملاحظة',saveDebt:'حفظ الدين',paymentTitle:'تسجيل دفعة',selectDebt:'اختر الدين',paymentAmount:'مبلغ الدفعة',savePayment:'حفظ الدفعة',paymentHelp:'يتم خصم الدفعة من الرصيد المتبقي.',searchPeople:'ابحث بالاسم أو الرقم...',debtsCount:'عدد الديون',balance:'الرصيد',searchTransactions:'ابحث بالاسم...',paid:'المدفوع',status:'الحالة',actions:'إجراءات',openReceivable:'المتبقي لي',openPayable:'المتبقي عليّ',totalDebts:'إجمالي الديون',overdue:'ديون متأخرة',printReport:'طباعة التقرير',all:'الكل',open:'غير مكتمل',closed:'مدفوع بالكامل',debtIn:'دين لي',debtOut:'دين عليّ',noData:'لا توجد بيانات',saved:'تم الحفظ بنجاح',badPayment:'الدفعة أكبر من المبلغ المتبقي',confirmDelete:'هل تريد حذف هذا الدين؟',delete:'حذف',receipt:'إيصال',backupDone:'تم تنزيل النسخة الاحتياطية',restoreDone:'تمت استعادة البيانات',invalidFile:'ملف النسخة الاحتياطية غير صالح',overdueTag:'متأخر',due:'الاستحقاق',principal:'الأصل'},
+ en:{receivable:'Money owed to me',payable:'Money I owe',received:'Payments received',payments:'Total payments',people:'People',registered:'Registered people',dashboard:'Overview',addDebt:'Add debt',peopleTab:'People',transactions:'Transactions',reports:'Reports',recent:'Recent transactions',date:'Date',person:'Person',type:'Type',amount:'Amount',remaining:'Remaining',recordDebt:'Record a debt',personName:'Person name',phone:'Phone number',debtDirection:'Debt direction',currency:'Currency',dueDate:'Due date',note:'Note',saveDebt:'Save debt',paymentTitle:'Record a payment',selectDebt:'Select debt',paymentAmount:'Payment amount',savePayment:'Save payment',paymentHelp:'Payments are deducted from the remaining balance.',searchPeople:'Search name or phone...',debtsCount:'Debt count',balance:'Balance',searchTransactions:'Search name...',paid:'Paid',status:'Status',actions:'Actions',openReceivable:'Outstanding owed to me',openPayable:'Outstanding I owe',totalDebts:'Total debts',overdue:'Overdue debts',printReport:'Print report',all:'All',open:'Open',closed:'Fully paid',debtIn:'Owed to me',debtOut:'I owe',noData:'No data yet',saved:'Saved successfully',badPayment:'Payment cannot exceed remaining balance',confirmDelete:'Delete this debt?',delete:'Delete',receipt:'Receipt',backupDone:'Backup downloaded',restoreDone:'Data restored',invalidFile:'Invalid backup file',overdueTag:'Overdue',due:'Due',principal:'Principal'}
+};
+const t=k=>(words[language]||words.ku)[k]||k;
+function persist(){localStorage.setItem('hf_debts_v1',JSON.stringify(debts));localStorage.setItem('hf_payments_v1',JSON.stringify(payments));}
+function money(n,c){return new Intl.NumberFormat(language==='en'?'en-US':language==='ar'?'ar-IQ':'en-US',{maximumFractionDigits:2}).format(Number(n)||0)+' '+c;}
+function paidFor(id){return payments.filter(p=>p.debtId===id).reduce((s,p)=>s+Number(p.amount),0)}
+function remaining(d){return Math.max(0,Number(d.amount)-paidFor(d.id))}
+function showToast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const rec={IQD:0,USD:0},pay={IQD:0,USD:0},got={IQD:0,USD:0};
+ debts.forEach(d=>{(d.type==='receivable'?rec:pay)[d.currency]+=remaining(d)});
+ payments.forEach(p=>{const d=debts.find(x=>x.id===p.debtId);if(d)got[d.currency]+=Number(p.amount)});
+ $('receivableIQD').textContent=money(rec.IQD,'IQD');$('receivableUSD').textContent=money(rec.USD,'USD');
+ $('payableIQD').textContent=money(pay.IQD,'IQD');$('payableUSD').textContent=money(pay.USD,'USD');
+ $('receivedTotal').textContent=money(got.IQD,'IQD')+' / '+money(got.USD,'USD');
+ $('peopleTotal').textContent=new Set(debts.map(d=>d.person.toLowerCase())).size;
+ renderRecent();renderPeople();renderTransactions();renderPaymentOptions();renderReports();
 }
-function tglDark(){S.dark=!S.dark;theme();save();draw()}
-function openSh(h){$('#sh').innerHTML=h;$('#ov').classList.add('on')}
-function closeSh(){$('#ov').classList.remove('on')}
-function info(n){openSh(n===1?'<h3>پرسیارێن زێدە</h3><p><b>داتا کیڤە دهێنە هەلگرتن؟</b><br>د ناڤ وی وێبگەڕێ تەدا. ئەگەر داتایێن وێبگەڕێ بسڕی، قەرز دێ ژ ناڤچن.</p><p><b>چاوا پارە ڤەدانێ تۆمار بکەم؟</b><br>لسەر قەرزی ڤەکە و بلند بکە: ژمارەیێ بنڤێسە و «پارە ڤەدان» لێبدە.</p>':'<h3>دەربارەی ئەپێ</h3><p>قەرز: ئەپەکێ سادە بۆ تۆمارکرنا قەرزێن تە، چ یێن تە دایین و چ یێن تە ڤەگرتین.</p>')}
-function add(){
-openSh(`<h3>قەرزەکا نوی</h3>
-<div class="seg" style="margin-bottom:12px"><button id="t1" class="on" onclick="setT('owed')">من قەرز دایە</button><button id="t2" onclick="setT('owe')">من قەرز ڤەگرتیە</button></div>
-<label class="f"><span>ناڤ</span><input id="fn" placeholder="ناڤێ کەسی"></label>
-<div class="row"><label class="f"><span>بڕ</span><input id="fa" type="number" inputmode="decimal" placeholder="0"></label>
-<label class="f"><span>دراو</span><select id="fc">${Object.keys(CUR).map(c=>`<option value="${c}" ${c===S.cur?'selected':''}>${CUR[c]}</option>`).join('')}</select></label></div>
-<label class="f"><span>وادە (ئارەزوومەندانە)</span><input id="fd" type="date"></label>
-<label class="f"><span>تێبینی</span><input id="fo" placeholder="ب چ بۆنەیێ؟"></label>
-<p id="er" class="red" style="margin:0 0 8px"></p><button class="cta" onclick="saveD()">تۆمار بکە</button>`);window._t='owed'}
-function setT(t){window._t=t;$('#t1').classList.toggle('on',t==='owed');$('#t2').classList.toggle('on',t==='owe')}
-function saveD(){
-const n=$('#fn').value.trim(),a=parseFloat($('#fa').value);
-if(!n||!(a>0)){$('#er').textContent='ناڤ و بڕەکێ دروست بنڤێسە.';return}
-S.debts.push({id:'d'+Date.now(),name:n,amt:a,paid:0,cur:$('#fc').value,type:window._t,due:$('#fd').value,note:$('#fo').value.trim(),log:[{t:Date.now(),a:a,k:'new'}]});
-S.tab=window._t;S.cur=$('#fc').value;save();closeSh();S.view='home';draw()}
-function det(id){
-const d=S.debts.find(x=>x.id===id);if(!d)return;const r=rem(d);
-openSh(`<h3 style="display:flex;justify-content:space-between;align-items:center">${esc(d.name)}<button style="font-size:14px;background:var(--lime);color:var(--onlime);border-radius:18px;padding:6px 14px;font-weight:700" onclick="pdf('${id}')">📄 PDF</button></h3><p style="margin:0;color:var(--mute)">${d.type==='owed'?'قەرزارە ل من':'ئەز قەرزارم'}${d.due?' · وادە: '+esc(d.due):''}${d.note?'<br>'+esc(d.note):''}</p>
-<div class="pg"><div style="width:${d.paid/d.amt*100}%"></div></div>
-<p style="margin:0 0 12px">ماوە: <b class="am">${fmt(r)} ${d.cur}</b> ژ ${fmt(d.amt)}</p>
-${r>0?`<label class="f"><span>بڕێ پارە ڤەدانێ</span><input id="pa" type="number" inputmode="decimal" placeholder="0"></label><button class="cta" onclick="pay('${id}',0)">پارە ڤەدان</button><div class="two"><button onclick="pay('${id}',1)">هەمی ڤەدایە</button><button class="d" onclick="del('${id}')" id="dl">سڕینەڤە</button></div>`:`<p class="gr" style="font-weight:800">ئەڤ قەرزە هاتیە ڤەدان ✓</p><div class="two"><button class="d" onclick="del('${id}')" id="dl">سڕینەڤە</button></div>`}`)}
-function pay(id,all){
-const d=S.debts.find(x=>x.id===id);let x=all?rem(d):parseFloat($('#pa').value);
-if(!(x>0))return;x=Math.min(x,rem(d));d.paid+=x;d.log.push({t:Date.now(),a:x,k:'pay'});save();closeSh();draw()}
-function del(id){const b=$('#dl');if(S.arm!==id){S.arm=id;b.textContent='دڵنیایی؟ دووبارە لێبدە';return}
-S.debts=S.debts.filter(x=>x.id!==id);S.arm=null;save();closeSh();draw()}
-function wipe(){if(S.arm!=='w'){S.arm='w';draw();return}S.debts=[];S.arm=null;save();draw()}
-function pdf(id){
-const d=S.debts.find(x=>x.id===id);if(!d)return;
-const ds=S.debts.filter(x=>x.name===d.name),rows=[];
-ds.forEach(x=>(x.log||[]).forEach(l=>rows.push({t:l.t,k:l.k,a:l.a,c:x.cur,ty:x.type})));rows.sort((a,b)=>a.t-b.t);
-const dt=t=>new Date(t).toLocaleDateString('en-GB'),lb=r=>r.k==='pay'?'پارە ڤەدان':(r.ty==='owed'?'قەرز دایە':'قەرز ڤەگرت');
-const h=`<h1>حسابێ ${esc(d.name)}</h1><p>رێکەفت: ${dt(Date.now())}</p>
-<table><tr><th>جۆر</th><th>بڕێ قەرزی</th><th>ڤەدایی</th><th>ماوە</th></tr>${ds.map(x=>`<tr><td>${x.type==='owed'?'قەرزارە ل من':'ئەز قەرزارم'}</td><td>${fmt(x.amt)} ${x.cur}</td><td>${fmt(x.paid)} ${x.cur}</td><td><b>${fmt(rem(x))} ${x.cur}</b></td></tr>`).join('')}</table>
-<h3>مامەڵە</h3><table><tr><th>رێکەفت</th><th>جۆر</th><th>بڕ</th></tr>${rows.map(r=>`<tr><td>${dt(r.t)}</td><td>${lb(r)}</td><td>${fmt(r.a)} ${r.c}</td></tr>`).join('')}</table>`;
-let e=$('#stmt');if(!e){document.body.insertAdjacentHTML('beforeend','<div id="stmt"></div>');e=$('#stmt')}
-e.innerHTML=h;closeSh();setTimeout(()=>{try{window.print()}catch(x){}},150)}
-let L={mode:'',v:'',first:'',title:''};
-const enc=p=>btoa('qarz'+p);
-function pinGet(){try{return localStorage.getItem('qarzpin')}catch(e){return null}}
-function pinSet(p){try{p?localStorage.setItem('qarzpin',enc(p)):localStorage.removeItem('qarzpin')}catch(e){}}
-function lockHide(){$('#lock').style.display='none'}
-function lockDraw(msg){const e=$('#lock');e.style.display='flex';
-e.innerHTML=`<div style="font-size:40px">🔒</div><h3 style="margin:10px 0">${L.title}</h3><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<L.v.length?'on':''}"></i>`).join('')}</div><p class="red" style="min-height:24px;margin:0 0 10px">${msg||''}</p><div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="pk('${n}')">${n}</button>`).join('')}<button onclick="${L.mode==='unlock'?'':'lockHide()'}">${L.mode==='unlock'?'':'✕'}</button><button onclick="pk('0')">0</button><button onclick="pk('b')">⌫</button></div>`}
-function showLock(m,t){L={mode:m,v:'',first:'',title:t};lockDraw()}
-function pk(k){if(k==='b')L.v=L.v.slice(0,-1);else if(L.v.length<4)L.v+=k;lockDraw();if(L.v.length===4)setTimeout(pinDone,120)}
-function pinDone(){const v=L.v;
-if(L.mode==='unlock'||L.mode==='off'){if(enc(v)!==pinGet()){L.v='';lockDraw('ڕەقەم خەلەتە');return}
-if(L.mode==='off')pinSet(null);lockHide();draw()}
-else if(L.mode==='set1'){L.first=v;L.v='';L.mode='set2';L.title='دووبارە ڕەقەمی بنڤێسە';lockDraw()}
-else{if(v!==L.first){L.v='';L.first='';L.mode='set1';L.title='ڕەقەمەکێ ٤ ژمارەیی دانێ';lockDraw('نەگونجان، ژ نوی ڤە دەست پێ بکە');return}
-pinSet(v);lockHide();draw()}}
-function pinTgl(){pinGet()?showLock('off','ڕەقەمێ نهێنی بنڤێسە ژ بۆ ڤەمرادنێ'):showLock('set1','ڕەقەمەکێ ٤ ژمارەیی دانێ')}
-document.body.insertAdjacentHTML('beforeend','<div class="lock" id="lock"></div>');
-try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#e4f56a';x.fillRect(0,0,180,180);x.fillStyle='#1f2218';x.font='800 64px Tahoma,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('قەرز',90,95);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}
-load();theme();draw();
-if(pinGet())showLock('unlock','ڕەقەمێ نهێنی بنڤێسە');
+function renderRecent(){
+ const rows=[...debts].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,8);
+ $('recentRows').innerHTML=rows.length?rows.map(d=>`<tr><td>${escapeHTML(d.date)}</td><td>${escapeHTML(d.person)}</td><td><span class="pill ${d.type==='receivable'?'green':'red'}">${t(d.type==='receivable'?'debtIn':'debtOut')}</span></td><td>${money(d.amount,d.currency)}</td><td>${money(remaining(d),d.currency)}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${t('noData')}</td></tr>`;
+}
+function renderPeople(){
+ const q=$('peopleSearch').value.toLowerCase();const map=new Map();
+ debts.forEach(d=>{let k=d.person.toLowerCase();if(!map.has(k))map.set(k,{name:d.person,phone:d.phone||'',count:0,bal:0,currency:d.currency});let x=map.get(k);x.count++;if(x.currency===d.currency)x.bal+=remaining(d);else x.bal=null});
+ const list=[...map.values()].filter(p=>(p.name+' '+p.phone).toLowerCase().includes(q));
+ $('peopleRows').innerHTML=list.length?list.map(p=>`<tr><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.phone||'—')}</td><td>${p.count}</td><td>${p.bal===null?'—':money(p.bal,p.currency)}</td></tr>`).join(''):`<tr><td colspan="4" class="empty">${t('noData')}</td></tr>`;
+}
+function renderTransactions(){
+ const q=$('transactionSearch').value.toLowerCase(),tf=$('typeFilter').value,sf=$('statusFilter').value;
+ const list=[...debts].sort((a,b)=>b.date.localeCompare(a.date)).filter(d=>(d.person+' '+(d.phone||'')).toLowerCase().includes(q)&&(tf==='all'||tf===d.type)&&(sf==='all'||(sf==='open'?remaining(d)>0:remaining(d)===0)));
+ $('transactionRows').innerHTML=list.length?list.map(d=>{let r=remaining(d),p=paidFor(d.id),over=d.due&&d.due<today()&&r>0;return `<tr><td>${escapeHTML(d.date)}</td><td>${escapeHTML(d.person)}${over?' <span class="pill gold">'+t('overdueTag')+'</span>':''}</td><td>${t(d.type==='receivable'?'debtIn':'debtOut')}</td><td>${money(d.amount,d.currency)}</td><td>${money(p,d.currency)}</td><td><b>${money(r,d.currency)}</b></td><td><span class="pill ${r===0?'green':'red'}">${r===0?t('closed'):t('open')}</span></td><td class="no-print"><button class="small secondary" onclick="receipt('${d.id}')">${t('receipt')}</button> <button class="small danger" onclick="deleteDebt('${d.id}')">${t('delete')}</button></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${t('noData')}</td></tr>`;
+}
+function renderPaymentOptions(){
+ const sel=$('paymentDebt'),old=sel.value;const open=debts.filter(d=>remaining(d)>0);
+ sel.innerHTML='<option value="">—</option>'+open.map(d=>`<option value="${d.id}">${escapeHTML(d.person)} · ${money(remaining(d),d.currency)} · ${t(d.type==='receivable'?'debtIn':'debtOut')}</option>`).join('');
+ if(open.some(d=>d.id===old))sel.value=old;
+}
+function renderReports(){
+ const r={IQD:0,USD:0},p={IQD:0,USD:0};let over=0;
+ debts.forEach(d=>{r[d.currency]+=d.type==='receivable'?remaining(d):0;p[d.currency]+=d.type==='payable'?remaining(d):0;if(d.due&&d.due<today()&&remaining(d)>0)over++});
+ $('reportRec').textContent=money(r.IQD,'IQD')+' / '+money(r.USD,'USD');$('reportPay').textContent=money(p.IQD,'IQD')+' / '+money(p.USD,'USD');$('reportCount').textContent=debts.length;$('reportOverdue').textContent=over;
+}
+function setTab(tab){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+$('debtDate').value=today();$('paymentDate').value=today();
+$('debtForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('debtAmount').value);if(!Number.isFinite(amount)||amount<=0)return;debts.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),person:$('debtPerson').value.trim(),phone:$('debtPhone').value.trim(),type:$('debtType').value,currency:$('debtCurrency').value,amount,date:$('debtDate').value,due:$('debtDue').value,note:$('debtNote').value.trim(),createdAt:new Date().toISOString()});persist();e.target.reset();$('debtDate').value=today();render();showToast(t('saved'));});
+$('paymentForm').addEventListener('submit',e=>{e.preventDefault();const d=debts.find(x=>x.id===$('paymentDebt').value),amount=Number($('paymentAmount').value);if(!d||amount<=0)return;if(amount>remaining(d)+0.000001){showToast(t('badPayment'));return}payments.push({id:String(Date.now()),debtId:d.id,amount,date:$('paymentDate').value,note:$('paymentNote').value.trim()});persist();e.target.reset();$('paymentDate').value=today();render();showToast(t('saved'));});
+$('peopleSearch').addEventListener('input',renderPeople);['transactionSearch','typeFilter','statusFilter'].forEach(id=>$(id).addEventListener('input',renderTransactions));
+function deleteDebt(id){if(!confirm(t('confirmDelete')))return;debts=debts.filter(d=>d.id!==id);payments=payments.filter(p=>p.debtId!==id);persist();render()}
+function receipt(id){const d=debts.find(x=>x.id===id);if(!d)return;const ps=payments.filter(p=>p.debtId===id);const w=window.open('','_blank');if(!w){showToast('Allow pop-ups to print');return}w.document.write(`<html><head><meta charset="utf-8"><title>HAZHAR FIX Receipt</title><style>body{font-family:Arial;padding:28px;max-width:650px;margin:auto;color:#111}h2{text-align:center}hr{border:0;border-top:1px solid #aaa}table{width:100%;border-collapse:collapse}td{padding:9px;border-bottom:1px solid #ddd}.right{text-align:right}</style></head><body><h2>قەرزین من</h2><h3>${t('receipt')}</h3><hr><p>${t('person')}: ${escapeHTML(d.person)}</p><p>${t('phone')}: ${escapeHTML(d.phone||'—')}</p><p>${t('date')}: ${escapeHTML(d.date)}</p><p>${t('type')}: ${t(d.type==='receivable'?'debtIn':'debtOut')}</p><table><tr><td>${t('principal')}</td><td class="right">${money(d.amount,d.currency)}</td></tr><tr><td>${t('paid')}</td><td class="right">${money(paidFor(id),d.currency)}</td></tr><tr><td><b>${t('remaining')}</b></td><td class="right"><b>${money(remaining(d),d.currency)}</b></td></tr></table><p>${t('note')}: ${escapeHTML(d.note||'—')}</p><hr><p style="text-align:center">قەرزین من</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,debts,payments,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hazhar-fix-debt-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);showToast(t('backupDone'))});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.debts)||!Array.isArray(data.payments))throw Error();debts=data.debts;payments=data.payments;persist();render();showToast(t('restoreDone'))}catch(_){showToast(t('invalidFile'))}e.target.value=''});
+function applyLanguage(){document.documentElement.lang=language;document.documentElement.dir=language==='en'?'ltr':'rtl';$('language').value=language;document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));$('privacyNotice').textContent=language==='en'?'Your data is stored only in this browser on this device. Export backups regularly.':language==='ar'?'يتم حفظ بياناتك محلياً في هذا المتصفح وعلى هذا الجهاز فقط. احتفظ بنسخ احتياطية بانتظام.':'زانیارییەکان تەنها لەسەر ئەم ئامێرە و لە ناو وێبگەڕەکەتدا هەڵدەگیرێن. بەردەوام Backup وەربگرە.';render()}
+$('language').addEventListener('change',e=>{language=e.target.value;localStorage.setItem('hf_lang',language);applyLanguage()});
+applyLanguage();
 </script>
 </body>
 </html>
