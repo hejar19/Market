@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>HAZHAR FIX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04070f">
+<style>
+:root{--n:#2ea8ff;--n2:#7fd8ff;--s:#c9d3e3;--bg:#04070f;--ln:rgba(120,175,255,.24);--red:#ff5d7a;--grn:#3df2b0;--amb:#ffc24d;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:#e8eefb;font:16px/1.7 "Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,"Droid Arabic Naskh",sans-serif;background:radial-gradient(900px 520px at 90% -10%,#10307a,transparent 60%),radial-gradient(700px 500px at 0 100%,#0a1f55,transparent 55%),var(--bg) fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,button,.nv,label,th{font-family:"Noto Kufi Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+h2{margin:6px 0 12px;font-size:20px}h3{margin:14px 0 6px;font-size:16px}
+.metal{background:linear-gradient(180deg,#fff,#a9b6cc 55%,#e9eef7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(145deg,rgba(30,50,100,.5),rgba(8,14,32,.62));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14),0 0 24px rgba(46,168,255,.08)}
+.card{padding:14px 16px;margin-bottom:12px}
+.t3{transition:transform .35s,box-shadow .35s}
+.t3:hover{transform:perspective(900px) rotateX(4deg) rotateY(-5deg) translateZ(8px);box-shadow:0 28px 50px rgba(0,0,0,.6),0 0 30px rgba(46,168,255,.3)}
+.brand{font:700 24px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.16em;direction:ltr;display:inline-block}
+.sub{color:var(--s);font-size:14px;margin-bottom:10px}
+nav{position:fixed;z-index:5;display:flex;gap:2px;padding:6px;background:rgba(6,12,28,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--ln)}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--s);padding:7px 2px;border-radius:12px;font-size:11px;cursor:pointer;transition:.25s}
+.nv.on{color:#fff;background:linear-gradient(145deg,rgba(46,168,255,.35),rgba(46,168,255,.1));box-shadow:0 0 18px rgba(46,168,255,.4)}
+@media(max-width:799px){nav{inset:auto 8px calc(8px + env(safe-area-inset-bottom)) 8px;border-radius:18px}}
+@media(min-width:800px){nav{top:16px;right:16px;bottom:16px;width:200px;flex-direction:column;border-radius:20px;padding:14px 10px;justify-content:flex-start}.nv{flex:none;flex-direction:row;gap:10px;font-size:15px;padding:11px 12px}#app{padding-right:220px}}
+#main{max-width:980px;margin:0 auto;padding:16px 14px 110px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{padding:14px 16px;position:relative;overflow:hidden}
+.st svg{color:var(--n2);filter:drop-shadow(0 0 6px var(--n))}
+.st b{display:block;font:700 20px/1.4 "Noto Kufi Arabic",sans-serif;color:#fff;text-shadow:0 0 14px rgba(46,168,255,.7);word-break:break-word}
+.mu{color:var(--s);font-size:15px}.rd{color:var(--red)}.gn{color:var(--grn)}
+.rw{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.fn{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0}
+.pl{font-size:14px;color:var(--s);border-inline-start:2px solid var(--n);padding-inline-start:8px;margin:2px 0}
+.bd{font:600 13px "Noto Kufi Arabic",sans-serif;padding:1px 10px;border-radius:20px;border:1px solid;white-space:nowrap}
+.bd.paid{color:var(--grn)}.bd.part{color:var(--amb)}.bd.unpaid{color:var(--red)}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;border-radius:12px;padding:9px 18px;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(180deg,#52bbff,#1673d6);box-shadow:0 6px 16px rgba(22,115,214,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.s{background:linear-gradient(180deg,#dfe6f2,#8f9db5);color:#0b1630;box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 1px 0 #fff}
+.btn.r{background:linear-gradient(180deg,#ff7d93,#cc2a4a);box-shadow:0 6px 14px rgba(204,42,74,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+input,select,textarea{font:inherit;color:#fff;background:rgba(5,10,24,.7);border:1px solid var(--ln);border-radius:12px;padding:9px 12px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--n);outline-offset:2px;box-shadow:0 0 14px rgba(46,168,255,.5)}
+.fd{margin-bottom:10px}.fd label{display:block;font-size:14px;color:var(--s)}
+.er{color:var(--red);min-height:24px;margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1 1 200px}.tools select{width:auto}
+.empty{text-align:center;color:var(--s);padding:34px 12px;border:2px dashed var(--ln);border-radius:16px}
+.donut{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;margin:auto;box-shadow:0 0 26px rgba(46,168,255,.4)}
+.donut b{width:90px;height:90px;border-radius:50%;background:#070d1f;display:grid;place-items:center;font:700 20px "Noto Kufi Arabic",sans-serif}
+.bars{display:flex;gap:10px;align-items:flex-end;height:150px}
+.col{flex:1;text-align:center}.bs{height:120px;display:flex;gap:3px;align-items:flex-end;justify-content:center}
+.bs i{width:42%;border-radius:6px 6px 0 0;min-height:2px;transition:height .8s}
+.b1{background:linear-gradient(180deg,var(--n2),#1673d6);box-shadow:0 0 10px var(--n)}.b2{background:linear-gradient(180deg,#fff,#8f9db5)}
+.lg{display:flex;gap:14px;font-size:14px;color:var(--s);margin-top:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px}
+.tw{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{border:1px solid var(--ln);padding:5px 8px;text-align:right}.tb th{background:rgba(46,168,255,.15)}
+.rpv h1{font-size:20px;margin:0}
+#ov{position:fixed;inset:0;background:rgba(2,5,14,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:14px}
+#ov.on{display:flex}#dlg{max-width:480px;width:100%;max-height:92%;overflow:auto;padding:18px;animation:pop .25s}
+@keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#0b1630;padding:9px 18px;border-radius:14px;z-index:30;display:none;font-size:15px;box-shadow:0 0 20px var(--n)}
+#lg{min-height:100vh;display:grid;place-items:center;padding:16px}#lgc{width:100%;max-width:380px;padding:26px 22px}
+#pa{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;color:#000;background:#fff;padding:16px}body{background:#fff!important;padding:0}#pa .tb th,#pa .tb td{border:1px solid #444}#pa .tb th{background:#eee}#pa h1{font-size:26px;text-align:center;margin:0}#pa h2{text-align:center}.sg{display:flex;justify-content:space-around;margin-top:60px}.sg span{border-top:1px solid #000;padding-top:4px;min-width:140px;text-align:center}}
+</style>
+</head>
+<body>
+<div id="lg">
+  <div id="lgc" class="glass">
+    <div style="text-align:center"><div class="brand metal">HAZHAR FIX</div><div class="sub">بەڕێڤەبەرێ قەرزان</div></div>
+    <h2 id="lt" class="metal" style="text-align:center"></h2>
+    <div class="fd"><label for="lu">ناڤێ بکارهێنەری</label><input id="lu" autocomplete="username"></div>
+    <div class="fd"><label for="lp">پاسوۆرد</label><input id="lp" type="password" autocomplete="current-password"></div>
+    <p class="er" id="le"></p>
+    <button class="btn" id="lb" style="width:100%"></button>
+    <p class="mu" id="ln" style="font-size:13px;text-align:center"></p>
+  </div>
+</div>
+<div id="app" hidden>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div id="ov"><div id="dlg" class="glass"></div></div>
+<div id="toast" role="status"></div>
+<div id="pa"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,"0"),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=x=>"<bdi>"+x+"</bdi>",f=n=>N(Number(n||0).toLocaleString("en-US"))+" دینار";
+const iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),td=()=>iso(new Date());
+const IC={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",users:"M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0112 0v1M17 4a4 4 0 010 7M22 21v-1a6 6 0 00-4-5.6",debt:"M5 3h11a3 3 0 013 3v15H8a3 3 0 01-3-3zM9 8h6M9 12h6",pay:"M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5h4a1.8 1.8 0 010 3.5h-3a1.8 1.8 0 000 3.5h4M12 7v2M12 17v2",rep:"M5 20V10M12 20V4M19 20v-7",set:"M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6",al:"M12 3l10 18H2zM12 10v5M12 18v.5"};
+const ic=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
+const SL={paid:"هەمی هاتیە دان",part:"پشکەک هاتیە دان",unpaid:"نەهاتیە دان"};
+const PN={day:"ڕۆژانە",week:"هەفتیانە",month:"هەیڤانە",year:"سالانە",all:"هەمی دەم"};
+const NV=[["home","سەرەکی","home"],["customers","کریار","users"],["debts","قەرز","debt"],["payments","پارەدان","pay"],["reports","ڕاپۆرت","rep"],["settings","ڕێکخستن","set"]];
+
+let DB={customers:[],debts:[],payments:[],user:null,seq:1},V="home",VP=0,Q="",FL="all",REP={per:"month",d:td(),c:""};
+
+/* IndexedDB */
+let dbp;const open=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open("hazharfix",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+async function load(){try{const d=await open();const v=await new Promise(ok=>{const q=d.transaction("kv").objectStore("kv").get("db");q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)});if(v)DB=Object.assign(DB,v)}catch(_){}}
+async function save(){try{const d=await open();await new Promise((ok,no)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(DB,"db");t.oncomplete=ok;t.onerror=()=>no(t.error)})}catch(_){toast("هەلگرتنا داتایان سەرنەکەفت")}}
+async function hs(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("hf:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(_){let h=5381;for(const c of "hf:"+s)h=(h*33^c.charCodeAt(0))>>>0;return"x"+h}}
+
+/* helpers */
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.k);toast.k=setTimeout(()=>t.style.display="none",2400)}
+const M=h=>{$("#dlg").innerHTML=h;$("#ov").classList.add("on")},CM=()=>$("#ov").classList.remove("on");
+const ask=(m,fn)=>{M(`<h2>${m}</h2><div class="ac"><button class="btn r" id="yy">بەلێ، ئەنجامبدە</button><button class="btn s" data-a="cm">ڤەگەڕ</button></div>`);$("#yy").onclick=()=>{CM();fn()}};
+const V$=i=>$("#"+i).value.trim(),er=m=>{$("#er").textContent=m},done=m=>{save();CM();render();toast(m)};
+const fld=(i,l,v,t="text",x="")=>`<div class="fd"><label for="${i}">${l}</label><input id="${i}" type="${t}" value="${E(v)}" ${x}></div>`;
+const cust=id=>DB.customers.find(c=>c.id===id)||{name:"—",phone:""},dOf=id=>DB.debts.find(d=>d.id===id)||{};
+const paid=id=>sum(DB.payments.filter(p=>p.debt===id),"amt"),rem=d=>d.amt-paid(d.id);
+const stat=d=>rem(d)<=0?"paid":paid(d.id)>0?"part":"unpaid",over=d=>rem(d)>0&&d.due&&d.due<td();
+const empty=m=>`<div class="empty">${m}</div>`;
+function dl(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+const pr=h=>{$("#pa").innerHTML=h;window.print()};
+const tb=(h,r)=>r.length?`<div class="tw"><table class="tb"><tr>${h.map(x=>"<th>"+x+"</th>").join("")}</tr>${r.map(x=>"<tr>"+x.map(y=>"<td>"+y+"</td>").join("")+"</tr>").join("")}</table></div>`:"<p class='mu'>چ تۆمار نینن.</p>";
+
+/* views */
+function home(){
+  const T=sum(DB.debts,"amt"),P=sum(DB.payments,"amt"),od=DB.debts.filter(over),pc=T?Math.round(P/T*100):0;
+  const cs=[["کۆمێ قەرزان",f(T),"debt"],["کۆمێ پارێ وەرگرتی",f(P),"pay"],["قەرزێ مای",f(T-P),"rep"],["ژمارا کریاران",N(DB.customers.length),"users"],["قەرزێن دەمبووری",N(od.length)+" • "+f(od.reduce((a,d)=>a+rem(d),0)),"al"]];
+  const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(d.getFullYear()+"-"+p2(d.getMonth()+1))}
+  const dm=ms.map(m=>sum(DB.debts.filter(x=>x.date.startsWith(m)),"amt")),pm=ms.map(m=>sum(DB.payments.filter(x=>x.date.startsWith(m)),"amt")),mx=Math.max(1,...dm,...pm);
+  return `<div class="rw"><div><div class="brand metal">HAZHAR FIX</div><div class="sub">بەڕێڤەبەرێ قەرزان</div></div></div>
+  <div class="g">${cs.map(c=>`<div class="glass st t3">${ic(c[2])}<div class="mu">${c[0]}</div><b>${c[1]}</b></div>`).join("")}</div>
+  <div class="g" style="margin-top:12px"><div class="glass card"><h3>ڕێژەیا پارێ وەرگرتی</h3><div class="donut" style="background:conic-gradient(var(--n) 0 ${pc}%,rgba(255,255,255,.12) 0)"><b>${N(pc+"%")}</b></div></div>
+  <div class="glass card"><h3>شەش هەیڤێن دویماهیێ</h3><div class="bars">${ms.map((m,i)=>`<div class="col"><div class="bs"><i class="b1" style="height:${dm[i]/mx*100}%"></i><i class="b2" style="height:${pm[i]/mx*100}%"></i></div><small>${N(m.slice(5))}</small></div>`).join("")}</div><div class="lg"><span><i class="b1"></i>قەرز</span><span><i class="b2"></i>پارەدان</span></div></div></div>
+  <h2 class="metal" style="margin-top:12px">قەرزێن دەمبووری</h2>${od.length?od.slice(0,5).map(dcard).join(""):empty("چ قەرزێن دەمبووری نینن.")}`;
+}
+function ccard(c){const ds=DB.debts.filter(d=>d.cust===c.id),r=ds.reduce((a,d)=>a+rem(d),0);
+  return `<div class="glass card t3"><div class="rw"><div><b>${E(c.name)}</b><div class="mu">${N(E(c.phone))}</div><div class="mu">${E(c.addr||"")}</div></div><b class="${r>0?"rd":"gn"}">${f(r)}</b></div><div class="mu">ژمارا قەرزان: ${N(ds.length)}</div>
+  <div class="ac"><button class="btn" data-a="cd" data-i="${c.id}">مێژوویا قەرزان</button><button class="btn s" data-a="editc" data-i="${c.id}">گوهارتن</button><button class="btn r" data-a="delc" data-i="${c.id}">ژێبرن</button></div></div>`}
+function clist(){const t=Q.trim().toLowerCase();return DB.customers.filter(c=>!t||(c.name+" "+c.phone).toLowerCase().includes(t)).map(ccard).join("")||empty("هێشتا چ کریار نەهاتینە تۆمارکرن. کریارەکێ نوی زێدە بکە.")}
+function customers(){return `<h2 class="metal">کریار</h2><div class="tools"><input id="sq" type="search" placeholder="ب ناڤ یان ژمارا تەلەفونێ بگەڕە" value="${E(Q)}"><button class="btn" data-a="addc">+ کریارەکێ نوی</button></div><div id="lst">${clist()}</div>`}
+function cdetail(){const c=DB.customers.find(x=>x.id===VP);if(!c)return customers();const ds=DB.debts.filter(d=>d.cust===c.id),T=sum(ds,"amt"),P=ds.reduce((a,d)=>a+paid(d.id),0);
+  return `<div class="ac" style="margin:0 0 8px"><button class="btn s" data-a="bk">ڤەگەڕ</button></div><h2 class="metal">${E(c.name)}</h2><div class="mu">${N(E(c.phone))} • ${E(c.addr||"")}</div>
+  <div class="g" style="margin:12px 0"><div class="glass st"><div class="mu">کۆمێ قەرزان</div><b>${f(T)}</b></div><div class="glass st"><div class="mu">هاتیە دان</div><b>${f(P)}</b></div><div class="glass st"><div class="mu">ماوە</div><b>${f(T-P)}</b></div></div>
+  <div class="ac" style="margin:0 0 12px"><button class="btn" data-a="addd" data-i="${c.id}">+ قەرزەک زێدە بکە</button><button class="btn s" data-a="stmt" data-i="${c.id}">چاپکرنا حیسابی</button></div>${ds.sort((a,b)=>b.id-a.id).map(dcard).join("")||empty("ئەڤ کریارە چ قەرز نینن.")}`}
+function dcard(d){const c=cust(d.cust),pd=paid(d.id),r=d.amt-pd,s=stat(d),ps=DB.payments.filter(x=>x.debt===d.id).sort((a,b)=>a.id-b.id);
+  return `<div class="glass card t3"><div class="rw"><div><b>${E(c.name)}</b><div class="mu">${N(E(c.phone))}</div></div><span class="bd ${s}">${SL[s]}</span></div><div class="mu">${E(d.desc||"")}</div>
+  <div class="fn"><span>قەرز: ${f(d.amt)}</span><span>هاتیە دان: ${f(pd)}</span><b class="${r>0?"rd":"gn"}">ماوە: ${f(r)}</b></div>
+  <div class="mu">ڕێکەفت: ${N(d.date)}${d.due?" • دەمێ دانێ: "+N(d.due):""}${over(d)?' <b class="rd">• دەمێ وی بووری</b>':""}</div>
+  ${ps.map(x=>`<div class="pl">${N(x.date)} — ${f(x.amt)}</div>`).join("")}
+  <div class="ac">${r>0?`<button class="btn" data-a="pay" data-i="${d.id}">پارەدان</button>`:""}<button class="btn s" data-a="editd" data-i="${d.id}">گوهارتن</button><button class="btn r" data-a="deld" data-i="${d.id}">ژێبرن</button></div></div>`}
+function dlist(){const t=Q.trim().toLowerCase();return DB.debts.filter(d=>{const c=cust(d.cust);return(FL==="all"||(FL==="over"?over(d):stat(d)===FL))&&(!t||(c.name+" "+c.phone+" "+d.amt).toLowerCase().includes(t))}).sort((a,b)=>b.id-a.id).map(dcard).join("")||empty("چ قەرز نەهاتنە دیتن.")}
+function debts(){return `<h2 class="metal">قەرز</h2><div class="tools"><input id="sq" type="search" placeholder="ب ناڤ، تەلەفون یان بڕێ قەرزی بگەڕە" value="${E(Q)}"><select id="fl">${[["all","هەمی"],["paid","هەمی هاتیە دان"],["unpaid","نەهاتیە دان"],["part","پشکەک هاتیە دان"],["over","دەمبووری"]].map(o=>`<option value="${o[0]}"${FL===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select><button class="btn" data-a="addd">+ قەرزەکێ نوی</button></div><div id="lst">${dlist()}</div>`}
+function payments(){const l=DB.payments.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id-a.id).map(x=>{const d=dOf(x.debt);return `<div class="glass card t3"><div class="rw"><b>${E(cust(d.cust).name)}</b><b class="gn">${f(x.amt)}</b></div><div class="mu">${N(x.date)} • ${E(d.desc||"")}</div><div class="mu">ماوە ل سەر ڤی قەرزی: ${f(rem(d))}</div><div class="ac"><button class="btn" data-a="rcpt" data-i="${x.id}">چاپکرنا وەسڵێ</button><button class="btn r" data-a="delp" data-i="${x.id}">ژێبرن</button></div></div>`}).join("");
+  return `<h2 class="metal">مێژوویا پارەدانان</h2>${l||empty("هێشتا چ پارەدان نەهاتینە تۆمارکرن.")}`}
+function range(per,a){const d=new Date(a+"T00:00:00");let s,t;
+  if(per==="day")s=t=a;else if(per==="week"){const x=new Date(d);x.setDate(d.getDate()-(d.getDay()+1)%7);const y=new Date(x);y.setDate(x.getDate()+6);s=iso(x);t=iso(y)}
+  else if(per==="month"){s=a.slice(0,8)+"01";t=iso(new Date(d.getFullYear(),d.getMonth()+1,0))}else if(per==="year"){s=a.slice(0,4)+"-01-01";t=a.slice(0,4)+"-12-31"}else{s="0000-00-00";t="9999-99-99"}
+  return[s,t]}
+function rep(per,a,cid){const[s,t]=range(per,a||td()),I=x=>x>=s&&x<=t,ds=DB.debts.filter(x=>I(x.date)&&(!cid||x.cust===cid)),ps=DB.payments.filter(x=>I(x.date)&&(!cid||dOf(x.debt).cust===cid)),R=DB.debts.filter(x=>!cid||x.cust===cid).reduce((z,d)=>z+rem(d),0);
+  return `<h1>HAZHAR FIX</h1><h2>ڕاپۆرتا ${PN[per]}</h2><p>کریار: ${cid?E(cust(cid).name):"هەمی کریار"} • ${per==="all"?PN.all:N(s)+" — "+N(t)}</p>`+
+  tb(["قەرزێ نوی","پارێ وەرگرتی","قەرزێ مای (ئێستا)"],[[f(sum(ds,"amt")),f(sum(ps,"amt")),f(R)]])+"<h3>قەرز</h3>"+
+  tb(["ڕێکەفت","کریار","وەسف","بڕ","ماوە","دۆخ"],ds.map(d=>[N(d.date),E(cust(d.cust).name),E(d.desc||""),f(d.amt),f(rem(d)),SL[stat(d)]]))+"<h3>پارەدان</h3>"+
+  tb(["ڕێکەفت","کریار","وەسف","بڕ"],ps.map(x=>[N(x.date),E(cust(dOf(x.debt).cust).name),E(dOf(x.debt).desc||""),f(x.amt)]))}
+const rcur=()=>rep(REP.per,REP.d||td(),+REP.c||0);
+function reports(){return `<h2 class="metal">ڕاپۆرت</h2><div class="glass card"><div class="g"><div class="fd"><label>جۆرێ ڕاپۆرتێ</label><select data-r="per">${Object.keys(PN).map(k=>`<option value="${k}"${REP.per===k?" selected":""}>${PN[k]}</option>`).join("")}</select></div><div class="fd"><label>ڕێکەفت</label><input type="date" data-r="d" value="${REP.d}"></div><div class="fd"><label>کریار</label><select data-r="c"><option value="">هەمی کریار</option>${DB.customers.map(c=>`<option value="${c.id}"${+REP.c===c.id?" selected":""}>${E(c.name)}</option>`).join("")}</select></div></div><div class="ac"><button class="btn" data-a="rp">چاپکرن / پی دی ئێف</button><button class="btn s" data-a="rx">ئێکسڵ</button></div></div><div class="glass card rpv">${rcur()}</div>`}
+function settings(){return `<h2 class="metal">ڕێکخستن</h2><div class="glass card"><h3>گوهارتنا پاسوۆردی</h3>${fld("p0","پاسوۆردێ کەڤن","","password")}${fld("p1","پاسوۆردێ نوی","","password")}${fld("p2","دووبارەکرنا پاسوۆردێ نوی","","password")}<p class="er" id="er"></p><button class="btn" data-a="chpw">پاراستن</button></div>
+  <div class="glass card"><h3>پاشکەفتن و ڤەگەڕاندنا داتایان</h3><p class="mu">پاشکەفتەکێ ژ هەمی داتایان هەلبگرە، یان داتایێن پێشتر ڤەگەڕینە.</p><div class="ac"><button class="btn" data-a="bak">هەلگرتنا پاشکەفتێ</button><button class="btn s" data-a="rst">ڤەگەڕاندنا داتایان</button></div><input type="file" id="rf" accept=".json,application/json" hidden></div>
+  <div class="glass card"><button class="btn r" data-a="out">دەرکەفتن</button></div>`}
+const VW={home,customers,cdetail,debts,payments,reports,settings};
+function render(){document.querySelectorAll(".nv").forEach(b=>b.classList.toggle("on",b.dataset.v===V||(V==="cdetail"&&b.dataset.v==="customers")));$("#main").innerHTML=VW[V]()}
+function go(v,p){V=v;VP=p||0;Q="";render();scrollTo(0,0)}
+
+/* forms */
+function cf(id){const c=id?DB.customers.find(x=>x.id===id):{name:"",phone:"",addr:""};
+  M(`<h2>${id?"گوهارتنا زانیارییێن کریاری":"کریارەکێ نوی"}</h2>${fld("fn","ناڤ",c.name)}${fld("fp","ژمارا تەلەفونێ",c.phone,"tel")}${fld("fa","ناڤنیشان",c.addr||"")}<p class="er" id="er"></p><div class="ac"><button class="btn" id="sv">پاراستن</button><button class="btn s" data-a="cm">ڤەگەڕ</button></div>`);
+  $("#sv").onclick=()=>{const n=V$("fn"),p=V$("fp");if(!n)return er("ناڤ پێدڤییە.");if(!p)return er("ژمارا تەلەفونێ پێدڤییە.");
+    if(id)Object.assign(c,{name:n,phone:p,addr:V$("fa")});else DB.customers.push({id:DB.seq++,name:n,phone:p,addr:V$("fa")});done("هاتە پاراستن")}}
+function df(id,cid){if(!DB.customers.length)return toast("ئێکەم کریارەکێ زێدە بکە.");
+  const d=id?dOf(id):{cust:cid||(V==="cdetail"?VP:DB.customers[0].id),amt:"",date:td(),due:"",desc:""};
+  M(`<h2>${id?"گوهارتنا قەرزی":"قەرزەکێ نوی"}</h2><div class="fd"><label for="fc">کریار</label><select id="fc">${DB.customers.map(c=>`<option value="${c.id}"${c.id===d.cust?" selected":""}>${E(c.name)}</option>`).join("")}</select></div>${fld("fm","بڕێ قەرزی (دینار)",d.amt,"number",'min="1" step="1" inputmode="numeric"')}${fld("fd","ڕێکەفتا قەرزی",d.date,"date")}${fld("fu","دەمێ دانێ",d.due||"","date")}${fld("fx","وەسف",d.desc||"")}<p class="er" id="er"></p><div class="ac"><button class="btn" id="sv">پاراستن</button><button class="btn s" data-a="cm">ڤەگەڕ</button></div>`);
+  $("#sv").onclick=()=>{const a=Math.round(+V$("fm")),dt=V$("fd"),du=V$("fu");if(!(a>0))return er("بڕێ قەرزی دڤێت ژ سفرێ مەزنتر بیت.");if(!dt)return er("ڕێکەفتا قەرزی پێدڤییە.");if(du&&du<dt)return er("دەمێ دانێ دڤێت پشتی ڕێکەفتا قەرزی بیت.");if(id&&a<paid(id))return er("بڕ نابیت ژ پارێ هاتیە دان کێمتر بیت.");
+    const o={cust:+V$("fc"),amt:a,date:dt,due:du,desc:V$("fx")};if(id)Object.assign(d,o);else DB.debts.push(Object.assign({id:DB.seq++},o));done("هاتە پاراستن")}}
+function pf(did){const d=dOf(did),r=rem(d);
+  M(`<h2>پارەدان</h2><p class="mu">${E(cust(d.cust).name)} — ماوە: ${f(r)}</p>${fld("pm","بڕێ پارەدانێ (دینار)",r,"number",'min="1" step="1" inputmode="numeric"')}${fld("pd","ڕێکەفتا پارەدانێ",td(),"date")}<p class="er" id="er"></p><div class="ac"><button class="btn" id="sv">تۆمارکرن</button><button class="btn s" id="fb">هەمی ماوی</button><button class="btn s" data-a="cm">ڤەگەڕ</button></div>`);
+  $("#fb").onclick=()=>$("#pm").value=r;
+  $("#sv").onclick=()=>{const a=Math.round(+V$("pm")),dt=V$("pd");if(!(a>0&&a<=r))return er("بڕ دڤێت ژ سفرێ مەزنتر بیت و ژ قەرزێ ماوی زێدەتر نەبیت.");if(!dt)return er("ڕێکەفت پێدڤییە.");
+    const id=DB.seq++;DB.payments.push({id,debt:did,amt:a,date:dt});save();render();M(`<h2>پارەدان هاتە تۆمارکرن</h2><p class="mu">ماوە: ${f(rem(d))}</p><div class="ac"><button class="btn" data-a="rcpt" data-i="${id}">چاپکرنا وەسڵێ</button><button class="btn s" data-a="cm">داخستن</button></div>`)}}
+function rcpt(id){const x=DB.payments.find(y=>y.id===id),d=dOf(x.debt),c=cust(d.cust),pt=sum(DB.payments.filter(y=>y.debt===d.id&&y.id<=id),"amt"),r=(a,b)=>`<tr><th>${a}</th><td>${b}</td></tr>`;
+  pr(`<h1>HAZHAR FIX</h1><h2>وەسڵا پارەدانێ</h2><table class="tb">${r("ژمارا وەسڵێ",N(x.id))}${r("ڕێکەفت",N(x.date))}${r("ناڤێ کریاری",E(c.name))}${r("ژمارا تەلەفونێ",N(E(c.phone)))}${r("وەسفا قەرزی",E(d.desc||"—"))}${r("بڕێ قەرزی",f(d.amt))}${r("بڕێ پارەدانێ",f(x.amt))}${r("کۆمێ هاتیە دان",f(pt))}${r("قەرزێ مای",f(d.amt-pt))}</table><div class="sg"><span>ئیمزایا وەرگری</span><span>ئیمزایا کریاری</span></div>`)}
+
+/* actions */
+const A={cm:CM,addc:()=>cf(),editc:i=>cf(i),cd:i=>go("cdetail",i),bk:()=>go("customers"),addd:i=>df(0,i),editd:i=>df(i),pay:i=>pf(i),rcpt,
+  delc:i=>ask("ئەڤ کریارە و هەمی قەرز و پارەدانێن وی دێ هێنە ژێبرن. دڵنیایی؟",()=>{const ids=DB.debts.filter(d=>d.cust===i).map(d=>d.id);DB.payments=DB.payments.filter(p=>!ids.includes(p.debt));DB.debts=DB.debts.filter(d=>d.cust!==i);DB.customers=DB.customers.filter(c=>c.id!==i);if(V==="cdetail")V="customers";save();render();toast("کریار هاتە ژێبرن")}),
+  deld:i=>ask("ئەڤ قەرزە و پارەدانێن وی دێ هێنە ژێبرن. دڵنیایی؟",()=>{DB.payments=DB.payments.filter(p=>p.debt!==i);DB.debts=DB.debts.filter(d=>d.id!==i);save();render();toast("قەرز هاتە ژێبرن")}),
+  delp:i=>ask("ئەڤ پارەدانە دێ هێتە ژێبرن. دڵنیایی؟",()=>{DB.payments=DB.payments.filter(p=>p.id!==i);save();render();toast("پارەدان هاتە ژێبرن")}),
+  stmt:i=>pr(rep("all",td(),i)),rp:()=>pr(rcur()),
+  rx:()=>dl(new Blob(["\ufeff<html dir='rtl'><head><meta charset='utf-8'></head><body>"+rcur()+"</body></html>"],{type:"application/vnd.ms-excel"}),"HAZHAR_FIX_"+REP.per+"_"+td()+".xls"),
+  bak:()=>{dl(new Blob([JSON.stringify(DB)],{type:"application/json"}),"HAZHAR_FIX_backup_"+td()+".json");toast("پاشکەفت هاتە هەلگرتن")},
+  rst:()=>$("#rf").click(),out:()=>location.reload(),
+  chpw:async()=>{const o=$("#p0").value,n=$("#p1").value;if(await hs(o)!==DB.user.h)return er("پاسوۆردێ کەڤن خەلەتە.");if(n.length<4)return er("پاسوۆردێ نوی دڤێت لایێ کێم ٤ پیت بیت.");if(n!==$("#p2").value)return er("پاسوۆردێن نوی وەک ئێک نینن.");DB.user.h=await hs(n);await save();render();toast("پاسوۆرد هاتە گوهارتن")}};
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](+t.dataset.i||0)});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.id==="sq"){Q=t.value;$("#lst").innerHTML=V==="customers"?clist():dlist()}else if(t.id==="fl"){FL=t.value;$("#lst").innerHTML=dlist()}else if(t.dataset.r){REP[t.dataset.r]=t.value;render()}});
+document.addEventListener("change",ev=>{if(ev.target.id!=="rf")return;const fl=ev.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!Array.isArray(o.customers)||!Array.isArray(o.debts)||!Array.isArray(o.payments)||!o.user)throw 0;ask("هەمی داتایێن ئێستا دێ ب داتایێن پاشکەفتێ هێنە گوهارتن. دڵنیایی؟",()=>{DB=Object.assign({seq:1},o);save();render();toast("داتا هاتنە ڤەگەڕاندن")})}catch(_){toast("ئەڤ پەڕگە پاشکەفتەکا دروست نینە")}};rd.readAsText(fl)});
+$("#ov").addEventListener("click",ev=>{if(ev.target.id==="ov")CM()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")CM()});
+
+/* login */
+async function enter(){const u=$("#lu").value.trim(),p=$("#lp").value,e=$("#le");
+  if(!u||p.length<4){e.textContent="ناڤێ بکارهێنەری و پاسوۆردێ (لایێ کێم ٤ پیت) بنڤێسە.";return}
+  const h=await hs(p);
+  if(!DB.user){DB.user={u,h};await save()}else if(DB.user.u!==u||DB.user.h!==h){e.textContent="ناڤێ بکارهێنەری یان پاسوۆرد خەلەتە.";return}
+  $("#lg").hidden=true;$("#app").hidden=false;$("#lp").value="";go("home")}
+(async()=>{await load();const nw=!DB.user;
+  $("#lt").textContent=nw?"ئەکاونتەکێ چێبکە":"چوونە ژوور";$("#lb").textContent=nw?"چێکرن و چوونە ژوور":"چوونە ژوور";
+  $("#ln").textContent=nw?"ئەڤ زانیارییە دێ ل سەر ڤی ئامیری هێتە هەلگرتن.":"";
+  $("#nav").innerHTML=NV.map(n=>`<button class="nv" data-v="${n[0]}">${ic(n[2])}<span>${n[1]}</span></button>`).join("");
+  $("#nav").addEventListener("click",ev=>{const b=ev.target.closest(".nv");if(b)go(b.dataset.v)});
+  $("#lb").onclick=enter;$("#lp").addEventListener("keydown",ev=>{if(ev.key==="Enter")enter()});
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}})();
+</script>
+</body>
+</html>
