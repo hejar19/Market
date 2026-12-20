@@ -66,7 +66,7 @@ input:focus,button:focus-visible{outline:2px solid #2f6bf0;outline-offset:2px}
 <body>
 <button id="tg" aria-label="گوهارتنا دۆخێ ڤەکری و دارک"></button>
 <main id="main">
-  <div><div class="brand metal">HAZHAR FIX</div><div class="sub">ئەنجامێن یاریان</div></div>
+  <div><div class="brand metal">HAZHAR FIX</div><div class="sub">ئەنجامێن یاریان • ڤەرژنا ٤</div></div>
   <div class="chips" id="tabs"></div>
   <div class="glass db" id="dbar"></div>
   <div class="tools"><input id="sq" type="search" placeholder="ب ناڤێ تیمێ یان لیگێ بگەڕە"><button class="btn g" data-a="rf" id="rfb"></button><button class="btn s" data-a="au" id="aub"></button></div>
@@ -104,15 +104,26 @@ function parse(ev,sp,lg){const c=(ev.competitions||[])[0];if(!c)return null;cons
   const st=ev.status||c.status||{},ty=st.type||{},tm=(x,id)=>({id:sp+x.team.id,n:x.team.displayName||x.team.name||"",l:x.team.logo||"",s:x.score==null?"":(x.score.displayValue||x.score),w:!!x.winner});
   return{id:sp+ev.id,sp,lg:lg||"یاریێن دی",date:ev.date,state:ty.state||"pre",name:ty.name||"",detail:ty.shortDetail||ty.detail||"",clock:st.displayClock||"",h:tm(h),a:tm(a),venue:(c.venue&&c.venue.fullName)||"",
    goals:(c.details||[]).filter(d=>d.scoringPlay).map(d=>({t:(d.clock&&d.clock.displayValue)||"",p:((d.athletesInvolved||[])[0]||{}).displayName||"",tid:d.team?sp+d.team.id:"",og:!!d.ownGoal,pk:!!d.penaltyKick}))}}
-const ft=async(u,ms=15000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}};
-async function load(sp,d0){const T=SPT[sp],a=k8(addD(d0,-1)),b=k8(addD(d0,1));
-  const res=await Promise.allSettled(T.L.map(l=>ft(BASE+sp+"/"+l[0]+"/scoreboard?dates="+a+"-"+b+"&limit=1000")));
-  if(!res.some(r=>r.status==="fulfilled"))throw new Error("net");
-  const mp=new Map();res.forEach((r,i)=>{if(r.status!=="fulfilled")return;((r.value&&r.value.events)||[]).forEach(ev=>{const m=parse(ev,sp,T.L[i][1]);if(m&&!mp.has(m.id))mp.set(m.id,m)})});
+const ft=(u,ms=15000)=>{let t;return Promise.race([fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),new Promise((_,no)=>{t=setTimeout(()=>no(new Error("timeout")),ms)})]).finally(()=>clearTimeout(t))};
+const TS={soccer:"Soccer",basketball:"Basketball",hockey:"Ice Hockey",baseball:"Baseball",football:"American Football"};
+function parseT(e,sp){if(!e.strHomeTeam||!e.strAwayTeam)return null;const s=e.strStatus||"",pp=/postp/i.test(s),cn=/cancel|abandon/i.test(s),fin=/finish|^ft$|^aet$|^pen|^aot$|final|ended/i.test(s),pre=!fin&&!pp&&!cn&&(/not started|^ns$|scheduled|tbd/i.test(s)||(!s&&e.intHomeScore==null));
+  let ts=e.strTimestamp||(e.dateEvent+"T"+(e.strTime||"00:00:00"));if(!/(Z|[+-]\d\d:?\d\d)$/i.test(ts))ts+="Z";
+  return{id:sp+"t"+e.idEvent,sp,lg:e.strLeague||"یاریێن دی",date:ts,state:fin||pp||cn?"post":pre?"pre":"in",name:pp?"STATUS_POSTPONED":cn?"STATUS_CANCELED":"",detail:s,clock:e.strProgress||s,
+   h:{id:sp+"t"+e.idHomeTeam,n:e.strHomeTeam,l:e.strHomeTeamBadge||"",s:e.intHomeScore==null?"":String(e.intHomeScore),w:false},a:{id:sp+"t"+e.idAwayTeam,n:e.strAwayTeam,l:e.strAwayTeamBadge||"",s:e.intAwayScore==null?"":String(e.intAwayScore),w:false},venue:e.strVenue||"",goals:[]}}
+const PXL=["eng.1","esp.1","ita.1","ger.1","fra.1","uefa.champions","all"],PX=u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u);
+async function loadESPN(sp,d0,px){const T=SPT[sp],L=px&&sp==="soccer"?T.L.filter(l=>PXL.includes(l[0])):T.L,days=[-1,0,1].map(n=>k8(addD(d0,n))),jobs=[];
+  L.forEach((l,i)=>days.forEach(dk=>{const u=BASE+sp+"/"+l[0]+"/scoreboard?dates="+dk+(l[0]==="all"?"&limit=300":"");jobs.push({i,u:px?PX(u):u})}));
+  const res=await Promise.allSettled(jobs.map(j=>ft(j.u)));if(!res.some(r=>r.status==="fulfilled"))throw res[0].reason||new Error("net");
+  const mp=new Map();res.forEach((r,n)=>{if(r.status!=="fulfilled")return;((r.value&&r.value.events)||[]).forEach(ev=>{const m=parse(ev,sp,L[jobs[n].i][1]);if(m&&!mp.has(m.id))mp.set(m.id,m)})});
   const key=ymd(d0);return[...mp.values()].filter(m=>ld(m.date)===key)}
+async function loadTS(sp,d0){const res=await Promise.allSettled([-1,0,1].map(n=>ymd(addD(d0,n))).map(d=>ft("https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d="+d+"&s="+encodeURIComponent(TS[sp]))));
+  if(!res.some(r=>r.status==="fulfilled"))throw res[0].reason||new Error("net");const mp=new Map();
+  res.forEach(r=>{if(r.status!=="fulfilled")return;((r.value&&r.value.events)||[]).forEach(e=>{const m=parseT(e,sp);if(m&&!mp.has(m.id))mp.set(m.id,m)})});
+  const key=ymd(d0);return[...mp.values()].filter(m=>ld(m.date)===key)}
+async function load(sp,d0){const w=e=>(e&&e.message)||"net";let a,b;try{return{m:await loadESPN(sp,d0),src:1}}catch(e1){a=w(e1)}try{return{m:await loadTS(sp,d0),src:2}}catch(e2){b=w(e2)}try{return{m:await loadESPN(sp,d0,true),src:3}}catch(e3){const e=new Error(a);e.second=b+" | C: "+w(e3);throw e}}
 async function refresh(silent){const tk=++RQ,sp=SP,d=new Date(D),ck="hf_c_"+sp+"_"+ymd(d);if(!silent){META.loading=true;META.err=false;draw()}
-  try{const r=await load(sp,d);if(tk!==RQ)return;M=r;META={t:Date.now(),cached:false,err:false,loading:false};LS.set(ck,{t:META.t,m:r})}
-  catch(_){if(tk!==RQ)return;const c=LS.get(ck,null);if(c&&c.m){M=c.m;META={t:c.t,cached:true,err:false,loading:false}}else{M=[];META={t:0,cached:false,err:true,loading:false}}}
+  try{const r=await load(sp,d);if(tk!==RQ)return;M=r.m;META={t:Date.now(),cached:false,err:false,loading:false,src:r.src};LS.set(ck,{t:META.t,m:r.m,src:r.src})}
+  catch(e){if(tk!==RQ)return;const c=LS.get(ck,null);if(c&&c.m){M=c.m;META={t:c.t,cached:true,err:false,loading:false,src:c.src}}else{M=[];META={t:0,cached:false,err:true,loading:false,why:"A: "+((e&&e.message)||e)+" | B: "+((e&&e.second)||"-")}}}
   draw()}
 
 /* status */
@@ -128,7 +139,7 @@ function tm(x){return `<div class="tm${x.w?" w":""}"><img src="${E(x.l)}" alt=""
 function card(m,c){const col=SCL(m),pre=m.state==="pre"&&!/POSTPONED|CANCEL/.test(m.name);
   return `<div class="glass cc mc" style="--c:${col}" data-a="op" data-i="${E(m.id)}">${tm(m.h)}<div>${pre?`<div class="sc t">${hm(m.date)}</div>`:`<div class="sc">${E(m.h.s)} - ${E(m.a.s)}</div>`}<span class="sb" style="--c:${col}">${m.state==="in"?'<i class="dot"></i>':""}${stx(m)}</span></div>${tm(m.a)}</div>`}
 function listHTML(){if(META.loading)return'<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
-  if(META.err)return`<div class="empty er">نەشێین ئەنجامان ئینین.<br>ئینتەرنێتا خۆ پشکنە و دووبارە هەول بدە.<div style="margin-top:10px"><button class="btn" data-a="rf">دووبارە هەول بدە</button></div></div>`;
+  if(META.err)return`<div class="empty er">نەشێین ئەنجامان ئینین.<br>ئینتەرنێتا خۆ پشکنە و دووبارە هەول بدە.<div class="mu" dir="ltr" style="margin-top:8px;font-size:12px">${E(META.why||"")}</div><div style="margin-top:10px"><button class="btn" data-a="rf">دووبارە هەول بدە</button></div></div>`;
   const v=view();if(!v.length)return`<div class="empty">${M.length?"چ یاری ب ڤان فلتەران نەهاتنە دیتن.":"چ یاری ل ڤێ ڕۆژێ نینن."}</div>`;
   const g=new Map();v.forEach(m=>{if(!g.has(m.lg))g.set(m.lg,[]);g.get(m.lg).push(m)});let i=0;
   return[...g.entries()].map(([n,l])=>`<div class="lgh" style="--c:${PAL[(i++)%6]}"><span>${E(n)}</span><span>${l.length}</span></div>`+l.map(card).join("")).join("")}
@@ -138,7 +149,7 @@ function draw(){
   $("#dbar").innerHTML=`<button class="ib" data-a="dp" aria-label="ڕۆژا بەری">${ic("r")}</button><div class="dc"><b>${lab}</b><input type="date" id="dpk" value="${ymd(D)}"></div><button class="ib" data-a="dn" aria-label="ڕۆژا پشتی">${ic("l")}</button>${df!==0?'<button class="btn" data-a="td">ئەڤرۆ</button>':""}`;
   $("#flt").innerHTML=FLT.map(f=>`<button class="chip" data-a="fl" data-k="${f[0]}" aria-pressed="${FS===f[0]}">${f[1]}</button>`).join("");
   $("#rfb").innerHTML=ic("rf",18)+"نوی بکە";$("#aub").textContent="نویکرنا ب خۆ: "+(AUTO?"چالاک":"داخستی");
-  const live=M.filter(m=>m.state==="in").length;$("#sum").textContent=META.loading?"":M.length+" یاری • "+live+" ڕاستەوخۆ"+(META.t?" • نوی کرن: "+hm(META.t):"")+(META.cached?" • (داتایێن کەڤن، ئینتەرنێت نینە)":"");
+  const live=M.filter(m=>m.state==="in").length;$("#sum").textContent=META.loading?"":M.length+" یاری • "+live+" ڕاستەوخۆ"+(META.t?" • نوی کرن: "+hm(META.t):"")+(META.cached?" • (داتایێن کەڤن، ئینتەرنێت نینە)":"")+(META.src>1?" • (سەرچاڤێ "+(META.src===2?"دووەم":"سێیەم")+")":"");
   $("#lst").innerHTML=listHTML()}
 function detail(id){const m=M.find(x=>x.id===id);if(!m)return;const col=SCL(m),pre=m.state==="pre"&&!/POSTPONED|CANCEL/.test(m.name),nm=t=>t===m.h.id?m.h.n:t===m.a.id?m.a.n:"";
   $("#dlg").innerHTML=`<h2 class="metal" style="margin:0">${E(m.lg)}</h2><div class="mu">${ymd(new Date(m.date))} • ${hm(m.date)}</div>
