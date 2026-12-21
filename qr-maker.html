@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Maker</title>
+<meta name="claude:search" content="A QR code maker app. Type a phone number, link, Wi-Fi details or a social media username. The QR is solid rainbow-coloured with the matching logo (phone, Wi-Fi, Snapchat, Instagram, WhatsApp and more) in the middle. Save by long-press or share.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f0ff;--pane:#fff;--txt:#1b1446;--mut:#6b6591;--line:#d9d2f5;--acc:#7c3aed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0a2b;--pane:#1a1445;--txt:#f1eeff;--mut:#a9a2d6;--line:#33297a;--acc:#a78bfa}}
+:root[data-theme="dark"]{--bg:#0e0a2b;--pane:#1a1445;--txt:#f1eeff;--mut:#a9a2d6;--line:#33297a;--acc:#a78bfa}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:18px;display:flex;justify-content:center}
+main{width:100%;max-width:460px;display:flex;flex-direction:column;gap:14px}
+h1{margin:4px 0 0;font-size:24px;text-align:center;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pane{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+label{font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--txt);padding:7px 12px;border-radius:99px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input{width:100%;font-size:17px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);direction:ltr;text-align:left}
+input:focus{outline:2px solid var(--acc)}
+#out{display:none;text-align:center}
+#out img{width:100%;max-width:380px;border-radius:18px;-webkit-touch-callout:default;user-select:auto}
+.enc{direction:ltr;font-size:13px;color:var(--mut);word-break:break-all;margin:8px 0 0}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin:4px 0 0}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;cursor:pointer;margin-top:8px;width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>QR Code ✨</h1>
+<div class="pane">
+ <label>جورێ QR</label>
+ <div class="chips" id="types"></div>
+ <label id="lbl">ژمارە یان لینک بنڤیسە</label>
+ <input id="v" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="07504018154">
+ <input id="pw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="پاسوۆردا ئینتەرنێتێ" style="display:none">
+</div>
+<div class="pane" id="out">
+ <img id="img" alt="QR code">
+ <p class="enc" id="enc"></p>
+ <button class="btn" id="share" style="display:none">فرێکرن / پاشەکەفتکرن</button>
+ <p class="hint">پەنجێ ل سەر وێنەی ب مینە (long-press) دا پاشەکەفت بکەی</p>
+</div>
+</main>
+<script>
+(function(){
+var TYPES=[["auto","خۆکار"],["phone","ژمارە"],["link","لینک"],["wifi","Wi-Fi"],["wa","WhatsApp"],["ig","Instagram"],["tg","Telegram"],["tt","TikTok"],["sc","Snapchat"],["fb","Facebook"]];
+var HINT={auto:"ژمارە یان لینک بنڤیسە",phone:"ژمارەیا مۆبایلێ (+964...)",link:"لینک، وەک example.com",wifi:"ناڤێ تۆرا Wi-Fi",wa:"ژمارە ب کۆدێ وەڵات، وەک +964750...",ig:"ناڤێ ئەکاونتی، وەک username",tg:"ناڤێ ئەکاونتی، وەک username",tt:"ناڤێ ئەکاونتی، وەک username",sc:"ناڤێ ئەکاونتی، وەک username",fb:"ناڤێ پەیجی یان لینک"};
+var PH={phone:"tel:0750...",wifi:"WIFI"};
+var PATH={
+ phone:"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
+ wifi:"M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z",
+ link:"M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z",
+ tg:"M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"};
+var type="auto",kind="phone";
+var tb=document.getElementById("types"),v=document.getElementById("v"),pw=document.getElementById("pw");
+TYPES.forEach(function(t){var b=document.createElement("button");b.className="chip"+(t[0]=="auto"?" on":"");b.textContent=t[1];
+ b.onclick=function(){type=t[0];[].forEach.call(tb.children,function(c){c.classList.remove("on")});b.classList.add("on");
+ document.getElementById("lbl").textContent=HINT[type];pw.style.display=type=="wifi"?"block":"none";render()};tb.appendChild(b)});
+function user(s){return s.replace(/^@/,"").replace(/\s/g,"")}
+function hostKind(s){s=s.toLowerCase();
+ if(/instagram\.com/.test(s))return"ig";if(/wa\.me|whatsapp\.com/.test(s))return"wa";if(/t\.me|telegram/.test(s))return"tg";
+ if(/tiktok\.com/.test(s))return"tt";if(/snapchat\.com/.test(s))return"sc";if(/facebook\.com|fb\.com|fb\.me/.test(s))return"fb";return"link"}
+function build(){
+ var s=v.value.trim();if(!s)return"";
+ if(type=="wifi"){kind="wifi";var e=function(z){return z.replace(/([\\;,:"])/g,"\\$1")},p=pw.value;
+  return"WIFI:T:"+(p?"WPA":"nopass")+";S:"+e(s)+";P:"+e(p)+";;"}
+ var d=s.replace(/[\s\-()]/g,""),isNum=/^\+?\d{6,15}$/.test(d);
+ if(/^https?:\/\//i.test(s)){kind=hostKind(s);return s}
+ var t=type;if(t=="auto")t=isNum?"phone":"link";
+ kind=t=="phone"||t=="wa"||t=="ig"||t=="tg"||t=="tt"||t=="sc"||t=="fb"?t:"link";
+ if(t=="phone")return"tel:"+d;
+ if(t=="wa")return"https://wa.me/"+d.replace(/^\+/,"").replace(/^00/,"");
+ if(t=="ig")return"https://instagram.com/"+user(s);
+ if(t=="tg")return"https://t.me/"+user(s);
+ if(t=="tt")return"https://tiktok.com/@"+user(s);
+ if(t=="sc")return"https://snapchat.com/add/"+user(s);
+ if(t=="fb")return"https://facebook.com/"+user(s);
+ if(/^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(s)){kind=hostKind(s);return"https://"+s}
+ return s;
+}
+function logo(x,k,cx,cy,B){
+ x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(cx-B/2,cy-B/2,B,B,B*.22):x.rect(cx-B/2,cy-B/2,B,B);x.fill();
+ var r=B*.40,u=r;
+ function circ(c){x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+ function tile(c){x.fillStyle=c;x.beginPath();x.roundRect?x.roundRect(cx-r,cy-r,2*r,2*r,r*.5):x.rect(cx-r,cy-r,2*r,2*r);x.fill()}
+ function icon(p,w,dy){var kk=w/24;x.save();x.translate(cx-12*kk,cy-12*kk+(dy||0)*kk);x.scale(kk,kk);x.fillStyle="#fff";x.fill(new Path2D(p));x.restore()}
+ if(k=="phone"){circ("#16a34a");icon(PATH.phone,r*1.25)}
+ else if(k=="wifi"){circ("#2563eb");icon(PATH.wifi,r*1.4,1)}
+ else if(k=="wa"){circ("#25d366");icon(PATH.phone,r*1.15)}
+ else if(k=="tg"){circ("#27a7e7");icon(PATH.tg,r*1.15)}
+ else if(k=="link"){circ("#7c3aed");icon(PATH.link,r*1.4)}
+ else if(k=="fb"){circ("#1877f2");x.fillStyle="#fff";x.font="bold "+(r*1.6)+"px Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("f",cx+r*.05,cy+r*.12)}
+ else if(k=="ig"){var g=x.createLinearGradient(cx-r,cy+r,cx+r,cy-r);g.addColorStop(0,"#fdc468");g.addColorStop(.45,"#e1306c");g.addColorStop(1,"#5b51d8");tile(g);
+  x.strokeStyle="#fff";x.lineWidth=r*.14;x.beginPath();x.roundRect?x.roundRect(cx-r*.58,cy-r*.58,r*1.16,r*1.16,r*.38):x.rect(cx-r*.58,cy-r*.58,r*1.16,r*1.16);x.stroke();
+  x.beginPath();x.arc(cx,cy,r*.28,0,7);x.stroke();x.fillStyle="#fff";x.beginPath();x.arc(cx+r*.36,cy-r*.36,r*.07,0,7);x.fill()}
+ else if(k=="tt"){tile("#000");
+  [["#25f4ee",-1.6],["#fe2c55",1.6],["#fff",0]].forEach(function(o){var dx=o[1]*B/60;x.strokeStyle=o[0];x.fillStyle=o[0];x.lineWidth=r*.2;x.lineCap="round";
+   x.beginPath();x.arc(cx-r*.2+dx,cy+r*.38,r*.26,0,7);x.fill();
+   x.beginPath();x.moveTo(cx+r*.05+dx,cy+r*.38);x.lineTo(cx+r*.05+dx,cy-r*.5);x.quadraticCurveTo(cx+r*.1+dx,cy-r*.1,cx+r*.5+dx,cy-r*.15);x.stroke()})}
+ else if(k=="sc"){tile("#fffc00");x.fillStyle="#fff";x.strokeStyle="#000";x.lineWidth=u*.07;x.lineJoin="round";
+  x.beginPath();x.arc(cx,cy-.08*u,.42*u,Math.PI,0);x.lineTo(cx+.42*u,cy+.45*u);x.lineTo(cx+.21*u,cy+.35*u);x.lineTo(cx,cy+.45*u);x.lineTo(cx-.21*u,cy+.35*u);x.lineTo(cx-.42*u,cy+.45*u);x.closePath();x.fill();x.stroke();
+  x.fillStyle="#000";[-1,1].forEach(function(sd){x.beginPath();x.arc(cx+sd*.16*u,cy-.08*u,.06*u,0,7);x.fill()})}
+}
+function draw(text){
+ var qr=qrcode(0,"Q");qr.addData(text);qr.make();
+ var N=qr.getModuleCount(),m=3,s=16,W=(N+2*m)*s,k=2,c=document.createElement("canvas");
+ c.width=W*k;c.height=W*k;var x=c.getContext("2d");x.scale(k,k);
+ x.fillStyle="#fff";x.fillRect(0,0,W,W);
+ var o=m*s;
+ for(var r=0;r<N;r++)for(var q=0;q<N;q++)if(qr.isDark(r,q)){
+  x.fillStyle="hsl("+((q*1.0+r*0.6)/(N*1.6)*330+(r%2?0:0))+",85%,36%)";
+  x.fillRect(o+q*s-.25,o+r*s-.25,s+.5,s+.5)}
+ logo(x,kind,W/2,W/2,N*s*.25);
+ return c;
+}
+var cv=null;
+function render(){
+ var out=document.getElementById("out"),text=build();
+ if(!text){out.style.display="none";return}
+ try{cv=draw(text)}catch(e){out.style.display="none";return}
+ document.getElementById("img").src=cv.toDataURL("image/png");
+ document.getElementById("enc").textContent=type=="wifi"?"Wi-Fi: "+v.value.trim():text;
+ out.style.display="flex";
+}
+v.addEventListener("input",render);pw.addEventListener("input",render);
+var sh=document.getElementById("share");
+if(navigator.share&&navigator.canShare){sh.style.display="block";
+ sh.onclick=function(){try{cv.toBlob(function(b){var f=new File([b],"qr-code.png",{type:"image/png"});
+  if(navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){})},"image/png")}catch(e){}}}
+})();
+</script>
+</body>
+</html>
