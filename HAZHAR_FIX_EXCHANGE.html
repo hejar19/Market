@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>HAZHAR FIX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f6ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="گۆڕینا درافی">
+<style>
+:root{--bg:#f3f6ff;--g1:#cfe0ff;--g2:#ffe6c7;--tx:#16213a;--mu:#56638a;--p1:#fff;--p2:#eef3ff;--inp:#fff;--ln:rgba(60,85,150,.2);--nav:rgba(255,255,255,.9);--ed0:#c3cfee;--sh:rgba(40,60,130,.28);--m1:#1d4fd8;--m2:#e07b00;--red:#e0314f;--grn:#0f9d63;--ov:rgba(15,25,60,.55);color-scheme:light}
+html[data-t="dark"]{--bg:#070b18;--g1:#12306f;--g2:#4a2a08;--tx:#eaf0ff;--mu:#aab7d8;--p1:#1b2650;--p2:#0b1124;--inp:#0b1124;--ln:rgba(150,170,255,.28);--nav:rgba(10,14,32,.92);--ed0:#05070f;--sh:rgba(0,0,0,.6);--m1:#fff;--m2:#ffc87a;--red:#ff6b86;--grn:#3df2b0;--ov:rgba(2,4,12,.8);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.65 "Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,"Droid Arabic Naskh",sans-serif;background:radial-gradient(900px 520px at 90% -10%,var(--g1),transparent 60%),radial-gradient(700px 500px at 0 100%,var(--g2),transparent 55%),var(--bg) fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,button,label,.nv,.big{font-family:"Noto Kufi Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+.metal{background:linear-gradient(180deg,var(--m1),var(--m2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{--ed:var(--ed0);background:linear-gradient(145deg,var(--p1),var(--p2));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:18px;box-shadow:0 5px 0 var(--ed),0 18px 34px var(--sh),inset 0 1px 0 rgba(255,255,255,.4)}
+.cc{--ed:color-mix(in srgb,var(--c) 55%,#000);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 18%,var(--p1)),var(--p2));border-color:color-mix(in srgb,var(--c) 40%,transparent);border-top:5px solid var(--c)}
+.card{padding:14px 16px;margin-bottom:14px}
+.sec{margin:6px 0 12px;padding:9px 16px;border-radius:14px;color:#fff;font:600 18px "Noto Kufi Arabic",sans-serif;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,#000),0 10px 18px var(--sh)}
+.brand{font:700 24px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.16em;direction:ltr;display:inline-block;filter:drop-shadow(0 2px 0 #2b45b8) drop-shadow(0 4px 0 #a85d08) drop-shadow(0 10px 10px rgba(0,0,0,.3))}
+.sub{color:var(--mu);font-size:14px;margin-bottom:8px}.mu{color:var(--mu);font-size:14px}
+#main{max-width:620px;margin:0 auto;padding:58px 14px 120px}
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100% - 16px);max-width:560px;display:flex;gap:4px;padding:6px;border-radius:20px;background:var(--nav);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--ln);box-shadow:0 10px 30px var(--sh)}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mu);padding:8px 2px;border-radius:14px;font-size:13px;cursor:pointer;transition:.25s}
+.nv svg{color:var(--c)}.nv.on{color:var(--tx);background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000);transform:translateY(-3px)}
+#tg{position:fixed;z-index:9;top:calc(env(safe-area-inset-top) + 10px);left:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:linear-gradient(145deg,var(--p1),var(--p2));color:var(--tx);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 var(--ed0),0 10px 18px var(--sh)}
+.btn{--e:#1f55c9;border:0;border-radius:12px;padding:9px 16px;font-size:15px;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#5b9bff,#2f6bf0);box-shadow:0 5px 0 var(--e),0 10px 16px var(--sh),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--e),0 3px 6px var(--sh)}
+.btn.s{background:linear-gradient(180deg,#ffbe5c,#f28c1e);--e:#a85d08;color:#2a1600}.btn.w{background:linear-gradient(180deg,#3be07c,#16a34a);--e:#0d6b30}.btn.r{background:linear-gradient(180deg,#ff7d93,#cc2a4a);--e:#8c1530}.btn.p{background:linear-gradient(180deg,#b08cff,#7a3fe6);--e:#4f26a8}
+.ac{display:flex;gap:8px 10px;flex-wrap:wrap;margin-top:10px}
+input,select{font:inherit;color:var(--tx);background:var(--inp);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid #2f6bf0;outline-offset:2px}
+.amt{font:700 30px "Noto Kufi Arabic",sans-serif;text-align:center;direction:ltr}
+.fd{margin-bottom:10px}.fd label{display:block;font-size:14px;color:var(--mu)}
+.sw{display:grid;grid-template-columns:1fr 48px 1fr;gap:8px;align-items:end}
+.ib{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:var(--p1);color:var(--tx);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--ed0);margin-bottom:10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--ln);background:var(--p1);color:var(--tx);border-radius:22px;padding:4px 14px;font-size:14px;cursor:pointer;box-shadow:0 3px 0 var(--ed0)}
+.big{font-size:28px;font-weight:700;direction:ltr;text-align:center;margin:6px 0;word-break:break-word}
+.rl{font-size:13px;color:var(--mu);text-align:center}
+.df{font-size:14px;text-align:center;padding:8px;border-radius:12px;background:var(--p2);margin-bottom:12px}
+.up{color:var(--grn)}.dn{color:var(--red)}
+.g2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.est{font-size:12px;color:var(--mu)}
+.empty{text-align:center;color:var(--mu);padding:28px 12px;border:2px dashed var(--ln);border-radius:16px}
+.hr{display:flex;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px dashed var(--ln);font-size:14px;direction:rtl}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:14px;z-index:60;display:none;font-size:15px;max-width:90%;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="tg" aria-label="گوهارتنا دۆخێ ڤەکری و دارک"></button>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,"0");
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const nd=s=>String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٫]/g,".").replace(/[٬،]/g,",");
+const num=s=>{const v=parseFloat(nd(s).replace(/,/g,"").replace(/[^0-9.]/g,""));return isFinite(v)?v:0};
+const nf=(n,d=2)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d});
+const td=()=>{const d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())};
+const IC={cv:"M7 7h12l-3-3M17 17H5l3 3",rt:"M5 20V10M12 20V4M19 20v-7",hs:"M4 5v14h16M8 14l3-4 3 3 5-6",sun:"M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6L4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 8a4 4 0 100 8 4 4 0 000-8z",moon:"M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z",sw:"M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4"};
+const ic=(k,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
+const CUR=[["USD","دۆلار"],["IQD","دینارێ عراقی"],["EUR","یورۆ"],["TRY","لیرەیا تورکی"],["GBP","پاوەندێ ئینگلیزی"]],CN=Object.fromEntries(CUR),FOR=["USD","EUR","TRY","GBP"];
+/* sample rates (per 100 units, in Iraqi dinar): official fixed 152,000 per 100 USD; Duhok market is an editable sample */
+const DEF=()=>({r:{USD:{off:152000,buy:167500,sell:168000},EUR:{},TRY:{},GBP:{}},upd:"2026-12-22",intl:null,auto:true,spr:500,src:null,hist:[{d:"2026-12-22",off:152000,buy:167500,sell:168000}]});
+let R=Object.assign(DEF(),LS.get("hf_fx",null)||{}),TAB="cv",ST=Object.assign({a:"100",f:"USD",t:"IQD"},LS.get("hf_fxs",{})),THEME=LS.get("hf_t","light");
+if(!R.r||!R.r.USD)R=DEF();["EUR","TRY","GBP"].forEach(c=>{if(!R.r[c])R.r[c]={}});if(!Array.isArray(R.hist))R.hist=[];
+const save=()=>{LS.set("hf_fx",R);LS.set("hf_fxs",ST)};
+
+/* rate logic */
+function per1(c,k){if(c==="IQD")return 1;const v=(R.r[c]||{})[k];if(v>0)return v/100;if(c==="USD")return null;const u=R.r.USD[k],x=R.intl&&R.intl.r&&R.intl.r[c];return(u>0&&x>0)?(u/100)/x:null}
+const isEst=(c,k)=>c!=="USD"&&c!=="IQD"&&((R.auto!==false&&!!R.src)||!((R.r[c]||{})[k]>0))&&per1(c,k)!=null;
+function conv(a,f,t,mode){if(f===t)return{v:a,pf:1,pt:1,kf:"",kt:""};const kf=mode==="off"?"off":"buy",kt=mode==="off"?"off":"sell",pf=per1(f,kf),pt=per1(t,kt);if(!pf||!pt)return null;return{v:a*pf/pt,pf,pt,kf,kt}}
+const fmt=(v,c)=>nf(c==="IQD"?Math.round(v):v,c==="IQD"?0:2)+" "+CN[c];
+function rline(f,t,x,mode){const bits=[];const add=(c,p,k)=>{if(c==="IQD")return;bits.push("100 "+CN[c]+" = "+nf(p*100,0)+" دینار"+(isEst(c,k)?" ~":""))};add(f,x.pf,x.kf);if(t!==f&&f!=="IQD"&&t!=="IQD")add(t,x.pt,x.kt);else if(f==="IQD")add(t,x.pt,x.kt);
+  const side=mode==="off"?"":(f==="IQD"?" (نرخێ فرۆتنێ)":t==="IQD"?" (نرخێ کڕینێ)":" (کڕین و فرۆتن)");return bits.join(" • ")+side}
+function diffHTML(a,f,t){const o=conv(a,f,t,"off"),m=conv(a,f,t,"mkt");if(!o||!m||f===t||!o.v)return"";const d=m.v-o.v,p=d/o.v*100,up=d>=0;return `<div class="df dff">نرخێ بازاڕێ دهۆکێ ژ نرخێ ڕەسمی <b class="${up?"up":"dn"}">${up?"+":"−"}${nf(Math.abs(t==="IQD"?Math.round(d):d),t==="IQD"?0:2)} ${CN[t]} (${up?"+":"−"}${nf(Math.abs(p),1)}%)</b> ${up?"زێدەتر":"کێمتر"}ە</div>`}
+
+/* live update: Duhok market rate + currencies from dolariraq.com, official rate from 964media.com, world cross rates from open.er-api.com */
+const DOLAR="https://dolariraq.com/",DUHOK=DOLAR+"duhok-dollar-rate.html",O964="https://964media.com/",OREST=O964+"wp-json/wp/v2/posts?per_page=6&orderby=date&order=desc&search="+encodeURIComponent("السعر الرسمي");
+const PXY=[u=>u,u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://corsproxy.io/?url="+encodeURIComponent(u)];
+const ftt=(u,ms=12000)=>{let t;return Promise.race([fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}),new Promise((_,no)=>{t=setTimeout(()=>no(new Error("timeout")),ms)})]).finally(()=>clearTimeout(t))};
+async function getText(u){let e;for(const p of PXY){try{const t=await ftt(p(u));if(t&&t.length>500)return t}catch(x){e=x}}throw e||new Error("net")}
+const plain=s=>s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/g," ").replace(/\s+/g," ");
+function parseDolar(s){const t=plain(s),d=t.match(/دهوك[^\d]{0,15}(\d{2,3},\d{3})/),o={mid:d?+d[1].replace(/,/g,""):0,cur:{}};["EUR","GBP","TRY"].forEach(k=>{const m=t.match(new RegExp(k+"[^\\d]{0,40}([\\d,]+(?:\\.\\d+)?)\\s*د\\.ع"));if(m)o.cur[k]=parseFloat(m[1].replace(/,/g,""))});
+  const w=t.match(/آخر (?:قراءة|تحديث)\s*:?\s*([\d\/]+)\s*[—–-]\s*([\d:]+\s*[صم])/);o.when=w?w[1]+" "+w[2]:"";return o}
+function parseOff(s){const t=plain(s),m=t.match(/السعر الرسمي[^\d]{0,80}(\d{2,3}(?:,\d{3})?)\s*(ألف)?\s*دينار/);if(!m)return 0;let v=+m[1].replace(/,/g,"");if(m[2]||v<1000)v*=1000;return v>=100000&&v<=250000?v:0}
+let UPD={s:"idle"};
+async function autoUpdate(){if(UPD.s==="load")return;UPD={s:"load"};if(TAB==="cv")render();
+  const restTxt=t=>{try{return JSON.parse(t).map(p=>((p.excerpt&&p.excerpt.rendered)||"")+" "+((p.content&&p.content.rendered)||"")).join(" ")}catch(_){return t}};
+  const [a,b,c,hm]=await Promise.allSettled([getText(DUHOK),getText(OREST).then(restTxt).then(t=>{if(!parseOff(t))throw new Error("no");return t}).catch(()=>getText(O964)),ft("https://open.er-api.com/v6/latest/USD"),getText(DOLAR)]);
+  if(c.status==="fulfilled"&&c.value&&c.value.rates)R.intl={t:Date.now(),r:{EUR:c.value.rates.EUR,TRY:c.value.rates.TRY,GBP:c.value.rates.GBP}};
+  let info=null;if(a.status==="fulfilled"){const i=parseDolar(a.value);if(i.mid>=100000&&i.mid<=250000)info=i}
+  let home=null;if(hm.status==="fulfilled"){const i=parseDolar(hm.value);if(i.mid>=100000&&i.mid<=250000)home=i}
+  if(info&&home)info.cur=home.cur;else if(!info&&home)info=home;
+  let offOk=false;if(b.status==="fulfilled"){const v=parseOff(b.value);if(v){R.r.USD.off=v;offOk=true}}
+  if(info){const mid=info.mid,half=(R.spr>=0?R.spr:500)/2,u=R.r.USD;u.buy=Math.round(mid-half);u.sell=Math.round(mid+half);
+    ["EUR","TRY","GBP"].forEach(k=>{const x=R.intl&&R.intl.r&&R.intl.r[k];let m=0;if(x>0)m=(mid/100)/x;else if(info.cur[k]>0)m=info.cur[k];if(m>0){const f=100*m/mid;R.r[k]={off:Math.round(u.off*f),buy:Math.round(u.buy*f),sell:Math.round(u.sell*f)}}});
+    R.upd=td();R.src={t:Date.now(),when:info.when,off:offOk};const e={d:R.upd,off:u.off,buy:u.buy,sell:u.sell},i=R.hist.findIndex(x=>x.d===R.upd);if(i>-1)R.hist[i]=e;else R.hist.push(e);UPD={s:"ok"}}
+  else UPD={s:"err"};
+  save();render()}
+function statHTML(){if(R.auto===false)return`<div class="df">نویکرنا ب خۆ داخستیە. نرخ ب دەست دهێنە بکارئینان. ل لاپەڕا «نرخ» چالاک بکە.</div>`;
+  if(UPD.s==="load")return`<div class="df">دێ نرخێن ئەڤرۆ ژ ئینتەرنێتێ هێنە نوی کرن...</div>`;
+  if(UPD.s==="err")return`<div class="df dn">نەشێین نرخێن ڕاستەوخۆ ئینین. نرخێن دوایین (${E(R.upd)}) هاتنە بکارئینان. <button class="chip" data-a="au">دووبارە هەول بدە</button></div>`;
+  if(UPD.s==="ok"&&R.src)return`<div class="df up">✓ نرخێن ئەڤرۆ ب خۆ هاتنە نوی کرن • ${new Date(R.src.t).toTimeString().slice(0,5)}${R.src.when?" • دوایین خواندنا بازاڕێ: "+E(R.src.when):""} <button class="chip" data-a="au">نوی بکە</button></div>`;
+  return`<div class="df"><button class="chip" data-a="au">نرخێن ئەڤرۆ نوی بکە</button></div>`}
+
+/* views */
+const sel=(id,v)=>`<select id="${id}">${CUR.map(c=>`<option value="${c[0]}"${c[0]===v?" selected":""}>${c[1]}</option>`).join("")}</select>`;
+function resCard(mode,a){const x=conv(a,ST.f,ST.t,mode),off=mode==="off",c=off?"#2f7bff":"#ff8a3d";
+  return `<div class="glass cc card" style="--c:${c}"><b>${off?"نرخێ ڕەسمی (جێگیر)":"نرخێ بازاڕێ دهۆکێ"}</b><div class="mu">${off?"بانکێ ناڤەندی یێ عراقێ":"نرخێ دوکانێن ئالوگۆڕێ"}</div>`+
+  (x?`<div class="big" style="color:${c}">${fmt(x.v,ST.t)}</div><div class="rl">${rline(ST.f,ST.t,x,mode)}</div>`:`<div class="empty" style="margin-top:8px">نرخ نەهاتیە دانان. ل لاپەڕا «نرخ» داخل بکە یان نرخێن جیهانی نوی بکە.</div>`)+`</div>`}
+function cv(){const a=num(ST.a),old=R.upd&&(Date.now()-new Date(R.upd+"T12:00:00"))>2*864e5;
+  const q=(ST.f==="IQD"?[50000,100000,250000,1000000]:[50,100,500,1000]).map(n=>`<button class="chip" data-a="q" data-n="${n}">${nf(n,0)}</button>`).join("");
+  return `<div><div class="brand metal">HAZHAR FIX</div><div class="sub">گۆڕینا درافی • نرخێ ڕەسمی و نرخێ بازاڕێ دهۆکێ</div></div>
+  <div class="glass card cc" style="--c:#16b97a"><div class="fd"><label for="am">بڕ</label><input id="am" class="amt" inputmode="decimal" value="${E(ST.a)}"></div>
+  <div class="sw"><div class="fd"><label for="cf">ژ</label>${sel("cf",ST.f)}</div><button class="ib" data-a="sw" aria-label="گوهارتنا ئالیان">${ic("sw")}</button><div class="fd"><label for="ct">بۆ</label>${sel("ct",ST.t)}</div></div><div class="chips">${q}</div></div>
+  ${statHTML()}${resCard("off",a)}${resCard("mkt",a)}${diffHTML(a,ST.f,ST.t)}
+  <div class="ac" style="margin:0 0 10px"><button class="btn w" data-a="cp">کۆپی بکە</button><button class="btn p" data-a="wa">ناردن ب واتسئاپ</button></div>
+  <div class="mu">نرخێن بازاڕێ نوی کرن: <b dir="ltr">${E(R.upd)}</b>${old?' <b class="dn">• نرخ دبیت کۆن بن، نوی بکە</b>':""}</div>`}
+function ratesPg(){const rows=FOR.map((c,i)=>{const o=R.r[c]||{},u=c==="USD",f=(k)=>{const e=isEst(c,k),p=per1(c,k),v=o[k]>0?nf(o[k],0):"";return `<div class="fd"><label>${k==="off"?"نرخێ ڕەسمی":k==="buy"?"کڕین (دوکان ژ تە دکڕیت)":"فرۆتن (دوکان ب تە دفرۆشیت)"}</label><input data-r="${c}.${k}" inputmode="decimal" dir="ltr" value="${v}" placeholder="${p?nf(p*100,0):"-"}">${e?'<div class="est">~ مەزەندەکری ژ نرخێ جیهانی، دشێی ب دەست بنڤێسی</div>':""}</div>`};
+    return `<div class="glass card cc" style="--c:${["#2f7bff","#16b97a","#e24a8d","#8b5cf6"][i]}"><h3 style="margin:0 0 6px">100 ${CN[c]} = ؟ دینار</h3><div class="g2">${f("off")}${f("buy")}${f("sell")}</div></div>`}).join("");
+  const it=R.intl&&R.intl.t?new Date(R.intl.t).toISOString().slice(0,16).replace("T"," "):"";
+  return `<div class="sec" style="--c:#ff8a3d">نرخێن درافان</div><div class="mu" style="margin-bottom:10px">هەمی نرخ بۆ ١٠٠ ئێکەیێ دراڤی ب دینارێ عراقینە. نرخێ بازاڕێ دهۆکێ ژ دوکانا خۆ دەست ب دەست بنڤێسە و «پاراستن» بکە.</div>${rows}
+  <div class="glass card cc" style="--c:#13b5c9"><b>نویکرنا ب خۆ</b><div class="mu">هەر جارەکێ تو بەرنامەیێ ڤەکەی، نرخێ ڕەسمی، نرخێ بازاڕێ دهۆکێ و دراڤێن دی ب خۆ ژ ئینتەرنێتێ دهێنە ئینان.</div><div class="ac"><button class="btn ${R.auto!==false?"w":"s"}" data-a="ao">${R.auto!==false?"چالاکە • بتەپینە دا دابخی":"داخستیە • بتەپینە دا چالاک بکی"}</button><button class="btn" data-a="au">ئێستا نوی بکە</button></div>
+  <div class="fd" style="margin:10px 0 0"><label>جودابوونا کڕین و فرۆتنێ ل دهۆکێ (دینار بۆ ١٠٠ دۆلار)</label><input data-r="s.spr" inputmode="decimal" dir="ltr" value="${nf(R.spr>=0?R.spr:500,0)}"></div></div>
+  <div class="ac"><button class="btn" data-a="sv">پاراستنا نرخان</button><button class="btn w" data-a="ix">نویکرنا نرخێن جیهانی</button><button class="btn s" data-a="rs">ڕێکخستنا بنەڕەتی</button></div>
+  <div class="mu" style="margin-top:10px">${it?"نرخێن جیهانی (بۆ یورۆ و لیرە و پاوەندی) ل "+it+" نوی بووینە.":"نرخێن جیهانی هێشتا نەهاتینە ئینان. یورۆ و لیرە و پاوەند دڤێت نرخ ب دەست بنڤێسی یان نوی بکەی."}</div>
+  <div class="mu" style="margin-top:6px">نرخێن بنەڕەتی (نموونەیی): نرخێ ڕەسمی ١٥٢,٠٠٠ دینار بۆ ١٠٠ دۆلار، و نرخێ بازاڕێ دهۆکێ نێزیکی ١٦٧,٥٠٠ هەتا ١٦٨,٠٠٠ ل دەمێ چێکرنێ (٢٢ـی کانوونا ئێکێ ٢٠٢٦). نرخێ ڕاست ل دوکانا تە دبیت جودا بیت.</div>`}
+function chart(h){if(h.length<2)return"";const W=320,H=120,P=10,vs=h.flatMap(x=>[x.buy,x.sell,x.off]).filter(v=>v>0),mn=Math.min(...vs),mx=Math.max(...vs),y=v=>H-P-((v-mn)/((mx-mn)||1))*(H-2*P),x=i=>P+i*(W-2*P)/(h.length-1),ln=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${h.map((p,i)=>x(i)+","+y(p[k])).join(" ")}"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="direction:ltr">${ln("off","#2f7bff")}${ln("buy","#16b97a")}${ln("sell","#ff8a3d")}</svg><div class="chips" style="justify-content:center"><span style="color:#2f7bff">● ڕەسمی</span><span style="color:#16b97a">● کڕین</span><span style="color:#ff8a3d">● فرۆتن</span></div>`}
+function hist(){const h=R.hist.slice().sort((a,b)=>a.d<b.d?-1:1).slice(-20);
+  return `<div class="sec" style="--c:#8b5cf6">مێژوویا نرخێ دۆلاری</div>`+(h.length?`<div class="glass card cc" style="--c:#8b5cf6">${chart(h)}</div><div class="glass card">${h.slice().reverse().map(x=>`<div class="hr"><b dir="ltr">${E(x.d)}</b><span>ڕەسمی ${nf(x.off,0)}</span><span>کڕین ${nf(x.buy,0)}</span><span>فرۆتن ${nf(x.sell,0)}</span></div>`).join("")}<div class="ac"><button class="btn r" data-a="hc">پاککرنا مێژوویێ</button></div></div>`:`<div class="empty">هێشتا چ مێژوو نینە. دەمێ نرخان دپارێزی، ل ڤێرێ دهێنە تۆمارکرن.</div>`)}
+function render(){document.querySelectorAll(".nv").forEach(b=>b.classList.toggle("on",b.dataset.v===TAB));const m=$("#main");m.innerHTML=TAB==="cv"?cv():TAB==="rt"?ratesPg():hist();
+  if(TAB==="cv")bindCv()}
+function bindCv(){const am=$("#am");am.addEventListener("input",()=>{const p=am.selectionStart,l=am.value.length;let v=nd(am.value).replace(/[^0-9.,]/g,"").replace(/,/g,"");const pt=v.split(".");const g=pt[0].replace(/\B(?=(\d{3})+(?!\d))/g,",")+(pt.length>1?"."+pt.slice(1).join("").slice(0,2):"");am.value=g;ST.a=g;LS.set("hf_fxs",ST);upd()});
+  $("#cf").onchange=e=>{ST.f=e.target.value;LS.set("hf_fxs",ST);render()};$("#ct").onchange=e=>{ST.t=e.target.value;LS.set("hf_fxs",ST);render()}}
+function upd(){const a=num(ST.a),cs=document.querySelectorAll("#main .cc.card");if(cs.length<3){render();return}const tmp=document.createElement("div");tmp.innerHTML=resCard("off",a)+resCard("mkt",a)+diffHTML(a,ST.f,ST.t);const nodes=[...tmp.children];const cur=[...document.querySelectorAll("#main .cc.card")].slice(1,3);cur[0].replaceWith(nodes[0]);cur[1].replaceWith(nodes[1]);const d=document.querySelector("#main .dff");if(d)d.remove();if(nodes[2])document.querySelectorAll("#main .cc.card")[2].after(nodes[2])}
+
+/* actions */
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.k);toast.k=setTimeout(()=>t.style.display="none",2300)}
+function txt(){const a=num(ST.a),o=conv(a,ST.f,ST.t,"off"),m=conv(a,ST.f,ST.t,"mkt"),h=nf(a,2)+" "+CN[ST.f];return "HAZHAR FIX • گۆڕینا درافی\n"+h+(o?"\nنرخێ ڕەسمی: "+fmt(o.v,ST.t):"")+(m?"\nنرخێ بازاڕێ دهۆکێ: "+fmt(m.v,ST.t):"")+"\nنرخێن بازاڕێ نوی کرن: "+R.upd}
+function ratesTxt(){const u=R.r.USD;return "HAZHAR FIX • نرخێن دراڤی ل دهۆکێ\nڕێکەفت: "+R.upd+"\n100 دۆلار:\nنرخێ ڕەسمی: "+nf(u.off,0)+" دینار\nنرخێ بازاڕێ دهۆکێ: کڕین "+nf(u.buy,0)+" • فرۆتن "+nf(u.sell,0)+" دینار"}
+async function copyT(t){try{await navigator.clipboard.writeText(t);toast("هاتە کۆپیکرن")}catch(_){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("هاتە کۆپیکرن")}catch(_){toast("کۆپیکرن سەرنەکەفت")}a.remove()}}
+const ft=(u,ms=12000)=>{let t;return Promise.race([fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),new Promise((_,no)=>{t=setTimeout(()=>no(new Error("timeout")),ms)})]).finally(()=>clearTimeout(t))};
+async function intl(silent){try{const j=await ft("https://open.er-api.com/v6/latest/USD");if(!j||!j.rates)throw 0;R.intl={t:Date.now(),r:{EUR:j.rates.EUR,TRY:j.rates.TRY,GBP:j.rates.GBP}};save();render();if(!silent)toast("نرخێن جیهانی هاتنە نوی کرن")}catch(_){if(!silent)toast("نەشێین نرخێن جیهانی بینین. ئینتەرنێتێ پشکنە.")}}
+function saveRates(){const nr={};let bad=false;FOR.forEach(c=>{nr[c]={};["off","buy","sell"].forEach(k=>{const el=document.querySelector(`[data-r="${c}.${k}"]`);const v=el?num(el.value):0;if(v>0)nr[c][k]=v})});
+  const u=nr.USD;if(!(u.off>0&&u.buy>0&&u.sell>0)){toast("نرخێن دۆلاری (ڕەسمی، کڕین، فرۆتن) دڤێت هەمی بنڤێسی.");return}if(u.sell<u.buy){toast("نرخێ فرۆتنێ دڤێت ژ نرخێ کڕینێ کێمتر نەبیت.");return}
+  const sp=document.querySelector('[data-r="s.spr"]');if(sp)R.spr=num(sp.value);R.auto=false;R.r=nr;R.upd=td();const i=R.hist.findIndex(x=>x.d===R.upd),e={d:R.upd,off:u.off,buy:u.buy,sell:u.sell};if(i>-1)R.hist[i]=e;else R.hist.push(e);if(R.hist.length>200)R.hist=R.hist.slice(-200);save();render();toast("نرخ هاتنە پاراستن. نویکرنا ب خۆ هاتە داخستن، چونکی تە نرخ ب دەست نڤیسین.")}
+const A={cv:()=>{},au:()=>{if(R.auto===false){R.auto=true;save()}autoUpdate()},ao:()=>{R.auto=R.auto===false;save();if(R.auto)autoUpdate();else render();toast(R.auto?"نویکرنا ب خۆ چالاک بوو":"نویکرنا ب خۆ هاتە داخستن")},q:t=>{ST.a=nf(+t.dataset.n,0);save();render()},sw:()=>{const f=ST.f;ST.f=ST.t;ST.t=f;save();render()},
+  cp:()=>copyT(txt()),wa:()=>{window.open("https://wa.me/?text="+encodeURIComponent(txt()+"\n\n"+ratesTxt()),"_blank")||(location.href="https://wa.me/?text="+encodeURIComponent(txt()))},
+  sv:saveRates,ix:()=>intl(false),rs:()=>{if(confirm("هەمی نرخ دێ بزڤڕنە نرخێن بنەڕەتی. دڵنیایی؟")){R=DEF();save();render();toast("نرخ هاتنە ڤەگەڕاندن")}},
+  hc:()=>{if(confirm("مێژوو دێ هێتە ژێبرن. دڵنیایی؟")){R.hist=[];save();render()}}};
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t)});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset&&t.dataset.r){const p=t.value.replace(/[^0-9.٠-٩۰-۹]/g,"");const n=nd(p).replace(/\.(?=.*\.)/g,"");t.value=n?(n.includes(".")?n:Number(n).toLocaleString("en-US")):""}});
+function applyTheme(){const d=THEME==="dark";document.documentElement.dataset.t=d?"dark":"light";$("#tg").innerHTML=ic(d?"sun":"moon");const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#070b18":"#f3f6ff"}
+$("#tg").onclick=()=>{THEME=THEME==="dark"?"light":"dark";LS.set("hf_t",THEME);applyTheme()};
+
+/*INIT*/
+(function(){applyTheme();
+  $("#nav").innerHTML=[["cv","گۆڕین","cv","#2f7bff"],["rt","نرخ","rt","#ff8a3d"],["hs","مێژوو","hs","#8b5cf6"]].map(n=>`<button class="nv" data-v="${n[0]}" style="--c:${n[3]}">${ic(n[2])}<span>${n[1]}</span></button>`).join("");
+  $("#nav").addEventListener("click",ev=>{const b=ev.target.closest(".nv");if(b){TAB=b.dataset.v;render();scrollTo(0,0)}});
+  render();if(R.auto!==false)autoUpdate();else if(!R.intl||Date.now()-R.intl.t>432e5)intl(true);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&R.auto!==false&&UPD.s!=="load"&&(!R.src||Date.now()-R.src.t>6e5))autoUpdate()});
+  try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,"#16b97a");g.addColorStop(1,"#0d6b44");x.fillStyle=g;x.fillRect(0,0,180,180);x.fillStyle="#ffd24a";x.beginPath();x.arc(90,90,62,0,7);x.fill();x.fillStyle="#7a5200";x.font="700 80px Arial";x.textAlign="center";x.textBaseline="middle";x.fillText("$",90,96);const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(_){}
+})();
+</script>
+</body>
+</html>
