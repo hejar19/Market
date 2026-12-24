@@ -56,7 +56,7 @@ pre{white-space:pre-wrap;font-family:inherit;margin:0 0 10px}
 <div class="c">
 <div class="vb" id="cam" hidden><video id="vd" playsinline muted></video><div class="ln"></div></div>
 <canvas id="cv" hidden></canvas>
-<input id="wk" placeholder="ناڤێ کرێکاری"><label><input type="checkbox" id="vn" checked style="width:auto"> ژمارا بن بارکۆدی ژی بپشکنە</label>
+<input id="shop" placeholder="ناڤێ دوکانێ (ل سەر وەسلێ)"><input id="wk" placeholder="ناڤێ کریاری"><label><input type="checkbox" id="vn" checked style="width:auto"> ژمارا بن بارکۆدی ژی بپشکنە</label>
 <div id="ctl" hidden><button class="o" id="tc" hidden>لایت</button><input type="range" id="zm" hidden></div>
 <button id="on">کامێرا ڤەکە</button>
 <button class="o" id="off" hidden>ڕاوەستان</button>
@@ -64,7 +64,7 @@ pre{white-space:pre-wrap;font-family:inherit;margin:0 0 10px}
 <div style="display:flex;gap:8px;margin-top:10px"><input id="mc" inputmode="numeric" placeholder="ژمارا بارکۆدی" style="margin:0"><button id="go">بگەڕێ</button></div>
 </div>
 <div class="c"><h2>حسێب</h2><div id="cart"></div><button class="o" id="clr">حسێبێ ڤالا بکە</button></div>
-<div class="tb"><small>کۆما گشتی</small><b id="tot">0</b>
+<div class="tb"><small>سەرجەم</small><b id="tot">0</b>
 <div class="g2"><div><small>پارێ وەرگرتی</small><input id="rcv" inputmode="decimal"></div><div><small>مایە</small><b id="chg" style="font-size:26px;margin-top:6px">-</b></div></div>
 <button id="pay" style="width:100%;font-size:18px">تەمام</button></div>
 <div class="c"><h2>داشکاندن</h2><div class="g2"><div><label>ژمارە یان %</label><input id="dc" inputmode="decimal"></div><div><label>بێ داشکاندن</label><b id="sb" style="font-size:22px;display:block;margin-top:6px">0</b></div></div></div>
@@ -79,12 +79,12 @@ pre{white-space:pre-wrap;font-family:inherit;margin:0 0 10px}
 <div id="pd" style="margin-bottom:12px"></div>
 <div class="c"><h2>کێم ماینە</h2><div id="lw"></div></div>
 <div class="c"><h2>حسێبێن دویماهیێ</h2><div id="hs"></div></div>
-<div class="c"><h2>PDF یا ئەڤرۆ بۆ هەر کرێکارەکی</h2><div id="wr"></div></div>
+<div class="c"><h2>PDF یا ئەڤرۆ بۆ هەر کریارەکی</h2><div id="wr"></div></div>
 <div class="c"><h2>پاشەکەفتکرنا داتایان</h2><button class="o" id="ex">داگرتن</button> <button class="o" id="csv">Excel (CSV)</button> <button class="o" id="pin">PIN</button> <label class="b o">بارکرن<input id="im" type="file" accept=".json" hidden></label></div>
 </section>
 </main>
 <nav><button class="on" data-v="0">فرۆتن</button><button data-v="1">بەرهەم</button><button data-v="2">ڕاپۆرت</button></nav>
-<div id="rcp" class="ov" hidden><div class="c"><h2>وەسڵ</h2><pre id="rt"></pre><button id="pd1">PDF</button> <button id="sh">ناردن</button> <button class="o" id="pt">چاپ</button> <button class="o" id="cl">داخستن</button></div></div>
+<div id="rcp" class="ov" hidden><div class="c"><h2>وەسلە</h2><pre id="rt"></pre><button id="pd1">PDF</button> <button id="sh">ناردن</button> <button class="o" id="pt">چاپ</button> <button class="o" id="cl">داخستن</button></div></div>
 <div id="chk" class="ov" hidden><div class="c"><h2 id="cq"></h2><div id="co"></div></div></div>
 <div id="toast"></div>
 <script>
@@ -146,21 +146,24 @@ $("rcv").oninput=cg;
 $("pay").onclick=function(){if(!C.length){tw("حسێب ڤالایە",1);return}
 C.forEach(function(x){var p=P[x.c];if(p&&p.s!=null)p.s=Math.max(0,p.s-x.q)});
 var sl={r:parseFloat(nm($("rcv").value)),w:$("wk").value.trim(),t:Date.now(),T:T,B:SB,d:DC,i:C.map(function(x){return{c:x.c,n:x.n,p:x.p,k:x.k,q:x.q}})};S.push(sl);sv();rcpt(sl);C=[];$("rcv").value="";$("dc").value="";rc();hdr()};
-function rcpt(s){LS=s;var L=["Hazhar Phone","کرێکار: "+(s.w||"-"),new Date(s.t).toLocaleString("en-GB"),"------------"];s.i.forEach(function(x){L.push(x.n+"  "+x.q+" x "+f(x.p)+" = "+f(x.p*x.q))});L.push("------------");if(s.d)L.push("داشکاندن: "+f(s.d));L.push("کۆما: "+f(s.T));var r=s.r;if(r!=null&&!isNaN(r)){L.push("وەرگرتی: "+f(r));L.push("مایە: "+f(r-s.T))}L.push("سوپاس!");RT=L.join("\n");$("rt").textContent=RT;$("rcp").hidden=false}
+function rcpt(s){LS=s;var L=[shopName(),"کریار: "+(s.w||"-"),new Date(s.t).toLocaleString("en-GB"),"------------"];s.i.forEach(function(x){L.push(x.n+"  "+x.q+" x "+f(x.p)+" = "+f(x.p*x.q))});L.push("------------");if(s.d)L.push("داشکاندن: "+f(s.d));L.push("سەرجەم: "+f(s.T));var r=s.r;if(r!=null&&!isNaN(r)){L.push("وەرگرتی: "+f(r));L.push("مایە: "+f(r-s.T))}L.push("سوپاس!");RT=L.join("\n");$("rt").textContent=RT;$("rcp").hidden=false}
 var LS=null;
+function shopName(){return $("shop").value.trim()||"Hazhar Phone"}
 function pdf(text,name){if(!window.jspdf){tw("ئینتەرنێتێ پشکنە",1);return}
 var L=text.split("\n"),c=document.createElement("canvas"),x=c.getContext("2d");c.width=600;c.height=L.length*40+60;
 x.fillStyle="#fff";x.fillRect(0,0,600,c.height);x.fillStyle="#000";x.font="24px Tahoma,Arial";x.textAlign="center";x.direction="rtl";
 L.forEach(function(t,i){x.fillText(t,300,50+i*40,570)});
 var H2=80*c.height/600,d=new jspdf.jsPDF({unit:"mm",format:[80,H2],orientation:H2<80?"l":"p"});d.addImage(c.toDataURL("image/png"),"PNG",0,0,80,H2);d.save(name.replace(/[\\\/:*?"<>|]/g,"_")+".pdf")}
-$("pd1").onclick=function(){pdf(RT,"wasl-"+(LS.w||"karker")+"-"+LS.t)};
+$("pd1").onclick=function(){pdf(RT,"wasla-"+(LS.w||"kryar")+"-"+LS.t)};
 function workers(){var box=$("wr"),g={},d=new Date().toDateString();box.textContent="";
 S.forEach(function(s){if(new Date(s.t).toDateString()==d)(g[s.w||"-"]=g[s.w||"-"]||[]).push(s)});
-Object.keys(g).forEach(function(n){var t=0,L=["Hazhar Phone","کرێکار: "+n,new Date().toLocaleDateString("en-GB"),"------------"];
-g[n].forEach(function(s){t+=s.T;L.push(new Date(s.t).toLocaleTimeString("en-GB"));s.i.forEach(function(i){L.push(i.n+"  "+i.q+" x "+f(i.p))});L.push("کۆما: "+f(s.T))});
-L.push("------------","کۆما گشتی: "+f(t));var b=h("button","o",n+" — "+f(t)+" (PDF)");b.style.cssText="width:100%;margin-top:6px";b.onclick=function(){pdf(L.join("\n"),"rapor-"+n)};box.appendChild(b)});
+Object.keys(g).forEach(function(n){var t=0,L=[shopName(),"کریار: "+n,new Date().toLocaleDateString("en-GB"),"------------"];
+g[n].forEach(function(s){t+=s.T;L.push(new Date(s.t).toLocaleTimeString("en-GB"));s.i.forEach(function(i){L.push(i.n+"  "+i.q+" x "+f(i.p))});L.push("سەرجەم: "+f(s.T))});
+L.push("------------","سەرجەم: "+f(t));var b=h("button","o",n+" — "+f(t)+" (PDF)");b.style.cssText="width:100%;margin-top:6px";b.onclick=function(){pdf(L.join("\n"),"rapor-"+n)};box.appendChild(b)});
 if(!box.firstChild)box.appendChild(h("div","mu","ئەڤرۆ چ فرۆتن نینە."))}
 try{$("wk").value=localStorage.getItem("sm-w")||""}catch(e){}
+try{var sn=localStorage.getItem("sm-n");$("shop").value=sn==null?"Hazhar Phone":sn}catch(e){$("shop").value="Hazhar Phone"}
+$("shop").oninput=function(){try{localStorage.setItem("sm-n",$("shop").value)}catch(e){}};
 $("wk").oninput=function(){try{localStorage.setItem("sm-w",$("wk").value)}catch(e){}};
 $("cl").onclick=function(){$("rcp").hidden=true};
 $("pt").onclick=function(){window.print()};
